@@ -700,6 +700,24 @@ link:
 "https://starwars.fandom.com/wiki/Ankus/Legends"
 
 },
+
+{
+
+name:"Anobis",
+
+x:2970,
+
+y:2310,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Anobis"
+
+},
     
 {
 
@@ -1193,6 +1211,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Balamak/Legends"
+
+},
+
+{
+
+name:"Balnab",
+
+x:2958,
+
+y:2291,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Balnab/Legends"
 
 },
 
@@ -7697,6 +7733,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Korriz"
+
+},
+
+{
+
+name:"Korvaii",
+
+x:2986,
+
+y:2356,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Korvaii"
 
 },
 
