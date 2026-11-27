@@ -2042,6 +2042,65 @@ link:
 },
 
 {
+    type:"system",
+
+    name:"Bright Jewel System",
+
+    priority:"medium",
+
+    x:2956,
+
+    y:2333,
+
+    description:"",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Repta",
+                    link:"https://starwars.fandom.com/wiki/Repta"
+                },
+
+                {
+                    name:"Ord Mantell",
+                    link:"https://starwars.fandom.com/wiki/Ord_Mantell/Legends"
+                },
+
+                {
+                    name:"Cairns",
+                    link:"https://starwars.fandom.com/wiki/Cairns"
+                },
+
+                {
+                    name:"Su Exposs",
+                    link:"https://starwars.fandom.com/wiki/Su_Exposs"
+                },
+
+                {
+                    name:"Quatin",
+                    link:"https://starwars.fandom.com/wiki/Quatin"
+                },
+
+                {
+                    name:"Hota",
+                    link:"https://starwars.fandom.com/wiki/Hota"
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+{
 
 name:"Brigia",
 
@@ -6781,6 +6840,25 @@ link:
     ]
 
 },
+
+{
+
+name:"Jarnollen",
+
+x:2952,
+
+y:2303,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Jarnollen"
+
+},
+
     
 {
 
@@ -9503,6 +9581,24 @@ link:
 
 {
 
+name:"Numidian Prime",
+
+x:2973,
+
+y:2341,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Numidian_Prime"
+
+},
+
+{
+
 name:"Nuswatta",
 
 x:3921,
@@ -9698,65 +9794,6 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Ord_Cestus/Legends"
-
-},
-    
-{
-    type:"system",
-
-    name:"Bright Jewel System",
-
-    priority:"medium",
-
-    x:2956,
-
-    y:2333,
-
-    description:"",
-
-    worldGroups:[
-
-        {
-
-            label:"",
-
-            worlds:[
-
-                {
-                    name:"Repta",
-                    link:"https://starwars.fandom.com/wiki/Repta"
-                },
-
-                {
-                    name:"Ord Mantell",
-                    link:"https://starwars.fandom.com/wiki/Ord_Mantell/Legends"
-                },
-
-                {
-                    name:"Cairns",
-                    link:"https://starwars.fandom.com/wiki/Cairns"
-                },
-
-                {
-                    name:"Su Exposs",
-                    link:"https://starwars.fandom.com/wiki/Su_Exposs"
-                },
-
-                {
-                    name:"Quatin",
-                    link:"https://starwars.fandom.com/wiki/Quatin"
-                },
-
-                {
-                    name:"Hota",
-                    link:"https://starwars.fandom.com/wiki/Hota"
-                }
-
-            ]
-
-        }
-
-    ]
 
 },
     
@@ -14053,6 +14090,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Yorgraxx"
+
+},
+
+{
+
+name:"Yout 12",
+
+x:2944,
+
+y:2351,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Yout_12"
 
 },
 
