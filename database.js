@@ -3350,7 +3350,7 @@ image:"https://i.imgur.com/wi4Cd1j.jpeg",
 
 description:
 
-"",
+"Presently the capital world of the reaffirmed Galactic Alliance, Coruscant is an ecumenopolis that has served as the primary seat of power and influence in the galaxy for millennia.",
 
 link:
 
