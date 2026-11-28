@@ -361,6 +361,24 @@ link:
 
 {
 
+name:"Alderath",
+
+x:3008,
+
+y:2368,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Alderath_system/Legends"
+
+},
+
+{
+
 name:"Aldivy",
 
 x:3591,
@@ -10275,6 +10293,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Pasmin"
+
+},
+
+{
+
+name:"Patitite Pattuna",
+
+x:2985,
+
+y:2283,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Patitite_Pattuna"
 
 },
     
