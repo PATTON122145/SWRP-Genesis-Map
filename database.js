@@ -3971,6 +3971,24 @@ link:
 
 {
     
+name:"Dor Nameth",
+
+x:2964,
+
+y:2341,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Dor_Nameth"
+
+},
+
+{
+    
 name:"Dornea",
 
 x:4117,
@@ -5185,6 +5203,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Filordis/Legends"
+
+},
+
+{
+    
+name:"Fitca Prime",
+
+x:3050,
+
+y:2393,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Fitca_Prime"
 
 },
     
@@ -6626,6 +6662,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Iliabath"
+
+},
+
+{
+
+name:"Ilimardon",
+
+x:3017,
+
+y:2313,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ilimardon"
 
 },
     
@@ -8077,6 +8131,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Kushibah"
+
+},
+
+{
+
+name:"Kwannot",
+
+x:3007,
+
+y:2392,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Kwannot"
 
 },
     
@@ -9740,6 +9812,24 @@ link:
 
 {
 
+name:"Nicandra System",
+
+x:3068,
+
+y:2336,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Nicandra_system/Legends"
+
+},
+
+{
+
 name:"Nicht Ka",
 
 x:3697,
@@ -9868,9 +9958,9 @@ link:
 
 name:"Numidian Prime",
 
-x:2973,
+x:2979,
 
-y:2341,
+y:2349,
     
 description:
 
@@ -12563,6 +12653,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Taris/Legends"
+
+},
+
+{
+
+name:"Tartaglia",
+
+x:3109,
+
+y:2347,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Tartaglia"
 
 },
     
