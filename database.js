@@ -3790,6 +3790,24 @@ link:
 
 {
     
+name:"Djurmo",
+
+x:3157,
+
+y:2350,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Djurmo"
+
+},
+
+{
+    
 name:"Doan",
 
 x:3077,
@@ -14239,6 +14257,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Yinchorr/Legends"
+
+},
+
+{
+
+name:"Ylix",
+
+x:3067,
+
+y:2346,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ylix"
 
 },
 
