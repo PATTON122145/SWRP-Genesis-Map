@@ -1147,6 +1147,24 @@ link:
 "https://starwars.fandom.com/wiki/Artorias"
 
 },
+
+{
+
+name:"Asamin System",
+
+x:3159,
+
+y:2331,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Asamin_system/Legends"
+
+},
     
 {
 
