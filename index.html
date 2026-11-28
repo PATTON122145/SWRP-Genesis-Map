@@ -167,17 +167,17 @@
 ===================================== */
 
 .leaflet-control-zoom {
-    border: 1px solid rgba(190, 205, 215, 0.45) !important;
+    border: 1px solid #444 !important;
     border-radius: 0 !important;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 0 7px rgba(0,195,255,.2) !important;
     overflow: hidden;
 }
 
 .leaflet-control-zoom a {
-    background: rgba(20, 24, 29, 0.92) !important;
-    color: #b9d9ec !important;
+    background: #111 !important;
+    color: #00c3ff !important;
     border: none !important;
-    border-bottom: 1px solid rgba(190, 205, 215, 0.25) !important;
+    border-bottom: 1px solid #444 !important;
     border-radius: 0 !important;
     font-family: "Courier New", monospace !important;
     font-size: 18px !important;
@@ -185,12 +185,12 @@
     width: 28px !important;
     height: 28px !important;
     line-height: 28px !important;
-    transition: background 0.2s, color 0.2s;
+    transition: .2s;
 }
 
 .leaflet-control-zoom a:hover {
-    background: rgba(142, 187, 216, 0.9) !important;
-    color: #172029 !important;
+    background: #003344 !important;
+    color: white !important;
 }
 
 .leaflet-control-zoom-in {
@@ -322,9 +322,10 @@
     padding: 0;
     background: transparent;
     border: none;
-    color: rgba(23,32,41,.75);
+    color: #172029;
     font-family: "Courier New", monospace;
     font-size: 18px;
+    font-weight: bold;
     cursor: pointer;
 }
 
@@ -562,10 +563,12 @@
     text-shadow: 0 0 5px #000, 0 0 8px #000;
     pointer-events: none;
     white-space: nowrap;
+    margin: 0 !important;
 }
 
 .leaflet-marker-icon.gridCoordinateLabel {
     margin: 0 !important;
+    transform: translate(-50%, -50%);
 }
 
 /* =====================================
@@ -715,8 +718,6 @@ const map = L.map("map", {
     zoomSnap: 0.25,
     maxBounds: bounds,
     maxBoundsViscosity: 1,
-
-    /* Prevent Leaflet from creating a second zoom control */
     zoomControl: false
 });
 
@@ -930,6 +931,8 @@ function buildGalaxyGrid() {
                                 display:flex;
                                 align-items:center;
                                 justify-content:center;
+                                margin:0;
+                                padding:0;
                             ">
                                 ${coordinate}
                             </div>
