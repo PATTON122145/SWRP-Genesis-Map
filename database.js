@@ -12603,6 +12603,24 @@ link:
 "https://starwars.fandom.com/wiki/Tertiary_Kesmere"
 
 },
+
+{
+
+name:"Teya IV",
+
+x:3115,
+
+y:2263,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Teya_IV"
+
+},
     
 {
 
