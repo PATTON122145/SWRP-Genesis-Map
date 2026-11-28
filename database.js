@@ -208,6 +208,24 @@ link:
 "https://starwars.fandom.com/wiki/Agamar"
 
 },
+
+{
+
+name:"Agriworld-2079",
+
+x:3057,
+
+y:2356,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Agriworld-2079/Legends"
+
+},
     
 {
 
@@ -392,6 +410,47 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Aldivy"
+
+},
+
+{
+    type:"system",
+
+    name:"Aleen System",
+
+    x:2996,
+
+    y:2297,
+
+    description:"",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Aleen",
+                    link:"https://starwars.fandom.com/wiki/Aleen",
+
+                    moons:[
+
+                        {
+                            name:"Trohlu",
+                            link:"https://starwars.fandom.com/wiki/Trohlu"
+                        }
+
+                    ]
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
 
@@ -8008,6 +8067,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Lantillies/Legends"
+
+},
+
+{
+
+name:"Lavisar",
+
+x:3182,
+
+y:2358,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Lavisar/Legends"
 
 },
 
