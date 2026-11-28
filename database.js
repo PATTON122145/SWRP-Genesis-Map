@@ -48,7 +48,7 @@ y:2297,
 
 description:
 
-"",
+"Located in the Mid Rim's Maldrood sector, Abhean occupies a strategic position along the Perlemian Trade Route. The terrestrial world is home to the renowned Abhean Shipyards, a major starship construction facility responsible for producing some of the galaxy's largest vessels.",
 
 link:
 
@@ -66,7 +66,7 @@ y:2815,
 
 description:
 
-"",
+"Situated in the Corporate Sector of the Outer Rim Territories, Abo Dreth is a world within a system known for its history of political unrest.",
 
 link:
 
@@ -84,7 +84,7 @@ y:2495,
 
 description:
 
-"",
+"A swamp-covered world in the Tion Hegemony of the Outer Rim Territories, Abraxin is known for its marshlands and native marsh haunts. The planet supports a small Barabel settlement on its southern continent and exports Abrax cognac, a locally produced spirit.",
 
 link:
 
@@ -111,20 +111,59 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Aduba",
+    name:"Aduba System",
 
-x:4102,
+    x:4102,
 
-y:1856,
+    y:1856,
 
-description:
+    description:"The Aduba system's six planets range from searing rock and poisonous terrain to habitable worlds and gas giants. The system's third planet, Aduba-3, is a remote desert world known for its lawless settlements and transient population of spacers, smugglers, and criminals.",
 
-"",
+    worldGroups:[
 
-link:
+        {
 
-"https://starwars.fandom.com/wiki/Aduba"
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Aduba-1",
+                    link:"https://starwars.fandom.com/wiki/Aduba-1"
+                },
+
+                {
+                    name:"Aduba-2",
+                    link:"https://starwars.fandom.com/wiki/Aduba-2"
+                },
+
+                {
+                    name:"Aduba-3",
+                    link:"https://starwars.fandom.com/wiki/Aduba-3/Legends"
+                },
+
+                {
+                    name:"Aduba-4",
+                    link:"https://starwars.fandom.com/wiki/Aduba-4/Legends"
+                },
+
+                {
+                    name:"Aduba-5",
+                    link:"https://starwars.fandom.com/wiki/Aduba-5"
+                },
+
+                {
+                    name:"Aduba-6",
+                    link:"https://starwars.fandom.com/wiki/Aduba-6"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
