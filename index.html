@@ -263,6 +263,69 @@
     border-bottom-color: #ffffff;
 }
 
+
+/* =====================================
+   POPUP IMAGES
+===================================== */
+
+.planet-popup-intro {
+    display: flow-root;
+    overflow-wrap: break-word;
+}
+
+/* LEFT AND RIGHT IMAGES */
+
+.planet-popup-image-wrap {
+    width: 125px;
+    max-width: 45%;
+    margin-bottom: 10px;
+}
+
+.planet-popup-intro.image-left .planet-popup-image-wrap {
+    float: left;
+    margin-right: 13px;
+}
+
+.planet-popup-intro.image-right .planet-popup-image-wrap {
+    float: right;
+    margin-left: 13px;
+}
+
+/* CENTERED IMAGES */
+
+.planet-popup-intro.image-center .planet-popup-image-wrap {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 14px;
+    text-align: center;
+}
+
+.planet-popup-image {
+    display: block;
+    width: 100%;
+    max-height: 110px;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid rgba(190,205,215,.65);
+    border-radius: 7px;
+    box-shadow: 0 3px 9px rgba(0,0,0,.4);
+}
+
+.planet-popup-intro.image-center .planet-popup-image {
+    width: auto;
+    max-width: 100%;
+    max-height: 150px;
+    margin: 0 auto;
+}
+
+/* DESCRIPTION TEXT */
+
+.planet-popup-intro p {
+    margin-top: 0;
+    margin-bottom: 13px;
+}
+
 /* =====================================
    POPUP SECTION HEADERS
 ===================================== */
