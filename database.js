@@ -4006,6 +4006,24 @@ link:
 
 {
     
+name:"Draria",
+
+x:3122,
+
+y:2258,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Draria"
+
+},
+
+{
+    
 name:"Draukyze",
 
 x:3758,
@@ -13008,6 +13026,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Trian/Legends"
+
+},
+
+{
+
+name:"Triewahl System",
+
+x:3146,
+
+y:2315,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Triewahl_system/Legends"
 
 },
 
