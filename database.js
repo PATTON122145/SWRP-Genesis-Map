@@ -89,6 +89,24 @@ link:
 "https://starwars.fandom.com/wiki/Abraxin"
 
 },
+
+{
+
+name:"Adin",
+
+x:3128,
+
+y:2264,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Adin"
+
+},
     
 {
 
@@ -108,53 +126,6 @@ link:
 
 },
     
-{
-    type:"system",
-
-    name:"Katorrs System",
-
-    x:2705,
-
-    y:2455,
-
-    description:"",
-
-    worldGroups:[
-
-        {
-
-            label:"",
-
-            worlds:[
-
-                {
-                    name:"Enkep",
-                    link:"https://starwars.fandom.com/wiki/Enkep"
-                },
-
-                {
-                    name:"Adumar",
-                    link:"https://starwars.fandom.com/wiki/Adumar/Legends"
-                },
-
-                {
-                    name:"Bakarr",
-                    link:"https://starwars.fandom.com/wiki/Bakarr"
-                },
-
-                {
-                    name:"Katorr",
-                    link:"https://starwars.fandom.com/wiki/Katorr"
-                }
-
-            ]
-
-        }
-
-    ]
-
-},
-
 {
     
 name:"Aefao",
@@ -7524,6 +7495,54 @@ link:
 },
 
 {
+    type:"system",
+
+    name:"Katorrs System",
+
+    x:2705,
+
+    y:2455,
+
+    description:"",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Enkep",
+                    link:"https://starwars.fandom.com/wiki/Enkep"
+                },
+
+                {
+                    name:"Adumar",
+                    link:"https://starwars.fandom.com/wiki/Adumar/Legends"
+                },
+
+                {
+                    name:"Bakarr",
+                    link:"https://starwars.fandom.com/wiki/Bakarr"
+                },
+
+                {
+                    name:"Katorr",
+                    link:"https://starwars.fandom.com/wiki/Katorr"
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+
+{
 
 name:"Katraasii",
 
@@ -13859,6 +13878,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Vicondor/Legends"
+
+},
+
+{
+
+name:"Viga",
+
+x:3115,
+
+y:2252,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Viga_system/Legends"
 
 },
     
