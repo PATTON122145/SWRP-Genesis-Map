@@ -921,6 +921,38 @@ function createPoiIcon(priority) {
     });
 }
 
+
+/* =====================================
+   BUILD POPUP IMAGE
+===================================== */
+
+function buildPopupImage(system) {
+
+    if(!system.image) return "";
+
+    const allowedPositions = ["left", "right", "center"];
+
+    const position = allowedPositions.includes(
+        (system.imagePosition || "left").toLowerCase()
+    )
+        ? (system.imagePosition || "left").toLowerCase()
+        : "left";
+
+    return `
+        <div class="planet-popup-image-wrap">
+
+            <img
+                class="planet-popup-image"
+                src="${system.image}"
+                alt="${system.name}"
+                loading="lazy"
+                onerror="this.parentElement.remove()"
+            >
+
+        </div>
+    `;
+}
+   
 /* =====================================
    BUILD WORLD LIST
 ===================================== */
@@ -1128,11 +1160,18 @@ systems.forEach(system => {
                 ${system.affiliation || "Neutral"}
             </p>
 
-            ${
-                system.description
-                    ? `<p>${system.description}</p>`
-                    : ""
-            }
+
+<div class="planet-popup-intro image-${system.image ? (system.imagePosition || "left") : "none"}">
+
+    ${buildPopupImage(system)}
+
+    ${
+        system.description
+            ? `<p>${system.description}</p>`
+            : ""
+    }
+
+</div>
 
             ${buildWorldList(system)}
 
