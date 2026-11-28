@@ -176,7 +176,7 @@
 
 .leaflet-popup.genesis-planet-popup .leaflet-popup-content {
     width: 300px;
-    margin: 7px 12px;
+    margin: 7px 0;
     overflow: visible;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
@@ -194,8 +194,9 @@
     width: max-content;
     max-width: 100%;
 
-    margin: -22px 0 12px -12px;
+    margin: -22px 0 12px 0;
     padding: 7px 28px 7px 16px;
+    width: calc(100% + 24px);
 
     background: linear-gradient(
         135deg,
@@ -1191,21 +1192,32 @@ systems.forEach(system => {
 
     /* CLICK SOUND */
 
-    .on("click", function() {
 
-        if(sfxEnabled) {
+.on("click", function() {
 
-            planetClickSFX.pause();
-
-            planetClickSFX.currentTime = 0;
-
-            planetClickSFX.play().catch(error => {
-                console.warn("Planet click sound failed:", error);
-            });
-
+    // Center the map on the selected system
+    map.flyTo(
+        [system.y, system.x],
+        1,
+        {
+            duration: 1.2
         }
+    );
 
-    })
+    // Play click sound
+    if(sfxEnabled) {
+
+        planetClickSFX.pause();
+
+        planetClickSFX.currentTime = 0;
+
+        planetClickSFX.play().catch(error => {
+            console.warn("Planet click sound failed:", error);
+        });
+
+    }
+
+})
 
     /* POPUP */
 
