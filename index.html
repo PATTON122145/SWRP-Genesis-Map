@@ -177,7 +177,7 @@
 .leaflet-popup.genesis-planet-popup .leaflet-popup-content {
     width: 300px;
     max-height: 350px;
-    margin: 15px 18px;
+    margin: 7px 12px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #bfc5cc #050505;
@@ -188,18 +188,17 @@
 }
 
 /* =====================================
-   POPUP TITLE — FOLDER TAB
+   POPUP TITLE — TRAPEZOID TAB
 ===================================== */
 
 .planet-popup-title {
     position: relative;
-    display: table;
-    width: auto;
-    max-width: calc(100% - 18px);
+    display: inline-block;
+    width: max-content;
+    max-width: 100%;
 
-    /* Pull tab outside the popup's content area */
-    margin: -30px 0 18px -18px;
-    padding: 11px 30px 11px 20px;
+    margin: -22px 0 12px -12px;
+    padding: 7px 28px 7px 16px;
 
     background: linear-gradient(
         135deg,
@@ -209,32 +208,25 @@
     );
 
     color: #172029;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     letter-spacing: 1px;
     text-align: left;
     box-sizing: border-box;
 
-    /* Folder-tab silhouette */
-    border-radius: 0 12px 12px 0;
-
     border: 1px solid rgba(220,235,245,.65);
     border-left: none;
+    border-radius: 0 7px 0 0;
 
-    box-shadow:
-        0 3px 9px rgba(0,0,0,.35),
-        inset 0 1px 0 rgba(255,255,255,.35);
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
 
+    box-shadow: 0 3px 8px rgba(0,0,0,.35);
     z-index: 10;
 }
 
 .planet-popup-title span {
     display: block;
     text-align: left;
-}
-
-.leaflet-popup.genesis-planet-popup .leaflet-popup-content-wrapper {
-    overflow: visible;
 }
 
 /* =====================================
