@@ -344,10 +344,7 @@
     font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
     line-height: 1.65;
-
-    /* Transparent so the panel-wide scanlines show through */
     background: transparent;
-
     scrollbar-width: thin;
     scrollbar-color: #bfc5cc #050505;
 }
@@ -650,7 +647,7 @@
 
         <button id="musicToggle">♪ MUSIC OFF</button>
 
-        <button id="sfxToggle">SFX ON</button>
+        <button id="sfxToggle" class="enabled">SFX ON</button>
 
         <input
             id="planetSearch"
@@ -717,8 +714,13 @@ const map = L.map("map", {
     maxZoom: 3,
     zoomSnap: 0.25,
     maxBounds: bounds,
-    maxBoundsViscosity: 1
+    maxBoundsViscosity: 1,
+
+    /* Prevent Leaflet from creating a second zoom control */
+    zoomControl: false
 });
+
+/* Add the single custom-styled zoom control */
 
 L.control.zoom({
     position: "topleft"
@@ -1651,23 +1653,24 @@ musicButton.addEventListener("click", function() {
 const sfxButton =
     document.getElementById("sfxToggle");
 
+/* Initialize the correct active state */
+
+sfxButton.classList.toggle("enabled", sfxEnabled);
+sfxButton.classList.toggle("disabled", !sfxEnabled);
+
 sfxButton.addEventListener("click", function() {
 
     sfxEnabled = !sfxEnabled;
 
-    if(sfxEnabled) {
+    /* Update button text */
 
-        sfxButton.textContent = "SFX ON";
+    sfxButton.textContent =
+        sfxEnabled ? "SFX ON" : "SFX OFF";
 
-        sfxButton.classList.remove("disabled");
+    /* Update active/inactive styling */
 
-    } else {
-
-        sfxButton.textContent = "SFX OFF";
-
-        sfxButton.classList.add("disabled");
-
-    }
+    sfxButton.classList.toggle("enabled", sfxEnabled);
+    sfxButton.classList.toggle("disabled", !sfxEnabled);
 
 });
 
