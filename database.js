@@ -1600,6 +1600,24 @@ link:
 "https://starwars.fandom.com/wiki/Belshar_Othacuu"
 
 },
+
+{
+
+name:"Belukat",
+
+x:3088,
+
+y:2262,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Belukat"
+
+},
     
 {
 
@@ -3125,6 +3143,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Corlass"
+
+},
+
+{
+
+name:"Corphelion",
+
+x:3092,
+
+y:2251,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Corphelion"
 
 },
     
