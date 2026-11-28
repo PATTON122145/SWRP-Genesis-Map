@@ -10228,6 +10228,24 @@ link:
 
 {
 
+name:"Orocco",
+
+x:3078,
+
+y:2384,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Orocco"
+
+},
+
+{
+
 name:"Orron III",
 
 x:3911,
