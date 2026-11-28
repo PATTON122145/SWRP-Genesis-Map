@@ -209,23 +209,53 @@
 .leaflet-control-layers {
     background: rgba(10,14,18,.96) !important;
     color: #dce8ef !important;
-    border: 1px solid #00c3ff !important;
+    border: 1px solid #444 !important;
     border-radius: 0 !important;
-    box-shadow: 0 0 9px rgba(0,195,255,.25) !important;
+    box-shadow: 0 0 9px rgba(0,195,255,.2) !important;
     font-family: "Courier New", monospace !important;
     font-size: 11px !important;
 }
+
+/* Overlay toggle button */
 
 .leaflet-control-layers-toggle {
     width: 30px !important;
     height: 30px !important;
     background-color: #111 !important;
-    background-size: 20px 20px !important;
+    background-image: none !important;
     border-radius: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    transition: .2s;
+}
+
+.leaflet-control-layers-toggle::after {
+    content: "☷";
+    color: #888;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.leaflet-control-layers-toggle:hover {
+    background-color: #003344 !important;
+}
+
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle::after {
+    color: #00c3ff;
+}
+
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+    border-bottom: 1px solid #444;
 }
 
 .leaflet-control-layers-expanded {
     padding: 9px 12px 9px 9px !important;
+    border-color: #00c3ff !important;
+    box-shadow: 0 0 9px rgba(0,195,255,.3) !important;
 }
 
 .leaflet-control-layers-list {
@@ -251,6 +281,51 @@
 .leaflet-control-layers input {
     accent-color: #00c3ff;
     margin-right: 6px;
+}
+
+/* =====================================
+   MAP MUSIC PICKER
+===================================== */
+
+.map-music-picker {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0,195,255,.35);
+}
+
+.map-music-picker label {
+    display: block;
+    margin: 0 0 6px;
+    color: #00c3ff !important;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+#mapMusicSelect {
+    width: 100%;
+    padding: 6px 7px;
+    background: #111;
+    color: #dce8ef;
+    border: 1px solid #444;
+    border-radius: 0;
+    outline: none;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#mapMusicSelect:hover,
+#mapMusicSelect:focus {
+    border-color: #00c3ff;
+    box-shadow: 0 0 6px rgba(0,195,255,.2);
+}
+
+#mapMusicSelect option {
+    background: #111;
+    color: #dce8ef;
 }
 
 /* =====================================
@@ -306,6 +381,7 @@
 }
 
 /* HIDE LEAFLET ATTRIBUTION */
+
 .leaflet-control-attribution {
     display: none !important;
 }
@@ -860,12 +936,8 @@ map.on("mousemove", function(e) {
    GRID LAYERS
 ===================================== */
 
-/* Individual grid layers */
-
 const gridLayer = L.layerGroup();
 const gridLabelsLayer = L.layerGroup();
-
-/* Combined overlay controlled by the layer menu */
 
 const gridOverlayLayer = L.layerGroup([
     gridLayer,
@@ -1561,7 +1633,7 @@ const overlayLayers = {
 
 };
 
-L.control.layers(
+const overlayControl = L.control.layers(
     null,
     overlayLayers,
     {
@@ -1571,161 +1643,201 @@ L.control.layers(
 ).addTo(map);
 
 /* =====================================
-   SEARCHABLE WORLD NAMES
+   OVERLAY CLICK-TOGGLE BEHAVIOR
 ===================================== */
 
-function getWorldNames(system) {
+/* Disable Leaflet's default hover-to-open behavior */
 
-    let names = [];
+L.DomEvent.off(
+    overlayControl._container,
+    "mouseover",
+    overlayControl.expand,
+    overlayControl
+);
 
-    /* GROUPED SYSTEMS */
+L.DomEvent.off(
+    overlayControl._container,
+    "mouseout",
+    overlayControl.collapse,
+    overlayControl
+);
 
-    if(system.worldGroups) {
+/* Replace the default toggle click behavior */
 
-        system.worldGroups.forEach(group => {
+const overlayToggle =
+    overlayControl._container.querySelector(
+        ".leaflet-control-layers-toggle"
+    );
 
-            group.worlds.forEach(world => {
+L.DomEvent.off(overlayToggle, "click");
 
-                names.push(world.name);
+L.DomEvent.on(overlayToggle, "click", function(e) {
 
-                if(world.moons) {
+    L.DomEvent.stop(e);
 
-                    world.moons.forEach(moon => {
+    if(
+        L.DomUtil.hasClass(
+            overlayControl._container,
+            "leaflet-control-layers-expanded"
+        )
+    ) {
 
-                        names.push(moon.name);
+        overlayControl.collapse();
 
-                    });
+    } else {
 
-                }
-
-            });
-
-        });
+        overlayControl.expand();
 
     }
-
-    /* NORMAL SYSTEMS */
-
-    if(system.worlds) {
-
-        system.worlds.forEach(world => {
-
-            names.push(world.name);
-
-        });
-
-    }
-
-    return names;
-
-}
-
-/* =====================================
-   SEARCH SYSTEM
-===================================== */
-
-const searchBox =
-    document.getElementById("planetSearch");
-
-const results =
-    document.getElementById("results");
-
-searchBox.addEventListener("input", function() {
-
-    const query =
-        this.value.toLowerCase();
-
-    results.innerHTML = "";
-
-    if(query.length === 0) {
-
-        results.style.display = "none";
-
-        return;
-    }
-
-    const matches =
-        systems.filter(system =>
-
-            system.name.toLowerCase().includes(query)
-
-            ||
-
-            (
-                system.aka &&
-                system.aka.toLowerCase().includes(query)
-            )
-
-            ||
-
-            getWorldNames(system).some(name =>
-
-                name.toLowerCase().includes(query)
-
-            )
-
-        );
-
-    if(matches.length === 0) {
-
-        results.style.display = "none";
-
-        return;
-    }
-
-    matches.forEach(system => {
-
-        const option =
-            document.createElement("div");
-
-        option.className = "result";
-
-        option.textContent = system.aka
-            ? `${system.name} (${system.aka})`
-            : system.name;
-
-        option.onclick = function() {
-
-            selectSystem(system);
-
-            searchBox.value = system.name;
-
-            results.style.display = "none";
-
-        };
-
-        results.appendChild(option);
-
-    });
-
-    results.style.display = "block";
 
 });
 
+/* Prevent map clicks from interfering with the expanded menu */
+
+L.DomEvent.disableClickPropagation(
+    overlayControl._container
+);
+
 /* =====================================
-   HIDE SEARCH RESULTS
+   MAP MUSIC TRACKS
 ===================================== */
 
-map.on("click", function() {
+const musicTracks = {
 
-    results.style.display = "none";
+    "Galactic Conquest": "https://files.catbox.moe/o0epj8.wav",
 
-});
+    "Zero Company 1": "https://files.catbox.moe/ty5ftk.wav",
+
+    "Zero Company 2": "https://files.catbox.moe/dqb380.wav",
+
+    "Trailblazer Legacy": "https://files.catbox.moe/c099ab.wav",
+
+    "Binary Sunset": "https://files.catbox.moe/7zxhgc.wav",
+
+    "Vode An": "https://files.catbox.moe/76my9v.wav",
+
+    "Dark Side": "https://files.catbox.moe/7wzple.wav"
+
+};
 
 /* =====================================
-   MAP MUSIC
+   MAP MUSIC PLAYER
 ===================================== */
 
 const mapMusic =
-    new Audio("https://files.catbox.moe/o0epj8.wav");
+    new Audio(musicTracks["Galactic Conquest"]);
 
 mapMusic.preload = "auto";
 mapMusic.loop = true;
 
 let musicPlaying = false;
 
+let selectedMusic =
+    "Galactic Conquest";
+
 const musicButton =
     document.getElementById("musicToggle");
+
+/* =====================================
+   MUSIC PICKER IN OVERLAY MENU
+===================================== */
+
+/* Create the picker */
+
+const musicPicker =
+    document.createElement("div");
+
+musicPicker.className = "map-music-picker";
+
+musicPicker.innerHTML = `
+    <label for="mapMusicSelect">
+        Map Music
+    </label>
+
+    <select id="mapMusicSelect">
+
+        ${Object.keys(musicTracks).map(track => `
+
+            <option value="${track}">
+                ${track}
+            </option>
+
+        `).join("")}
+
+    </select>
+`;
+
+/* Add the picker to the overlay panel */
+
+const overlayList =
+    overlayControl._container.querySelector(
+        ".leaflet-control-layers-list"
+    );
+
+overlayList.appendChild(musicPicker);
+
+/* Get the dropdown */
+
+const mapMusicSelect =
+    document.getElementById("mapMusicSelect");
+
+/* Set the initial selection */
+
+mapMusicSelect.value = selectedMusic;
+
+/* =====================================
+   CHANGE MUSIC TRACK
+===================================== */
+
+mapMusicSelect.addEventListener("change", function() {
+
+    selectedMusic = this.value;
+
+    /* Change the audio source */
+
+    mapMusic.pause();
+
+    mapMusic.currentTime = 0;
+
+    mapMusic.src =
+        musicTracks[selectedMusic];
+
+    mapMusic.load();
+
+    /* If music was already playing, start the new track */
+
+    if(musicPlaying) {
+
+        mapMusic.play()
+
+            .then(() => {
+
+                musicButton.classList.add("playing");
+                musicButton.textContent = "♪ MUSIC ON";
+
+            })
+
+            .catch(error => {
+
+                musicPlaying = false;
+
+                musicButton.classList.remove("playing");
+                musicButton.textContent = "♪ MUSIC OFF";
+
+                console.error(
+                    "Music playback failed:",
+                    error
+                );
+
+            });
+
+    }
+
+});
+
+/* =====================================
+   MUSIC ON / OFF BUTTON
+===================================== */
 
 musicButton.addEventListener("click", function() {
 
