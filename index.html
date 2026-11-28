@@ -149,6 +149,7 @@
     background: #111;
     border: 1px solid #00c3ff;
     box-shadow: 0 5px 12px rgba(0,0,0,.6);
+    z-index: 1000000;
 }
 
 .result {
@@ -158,8 +159,10 @@
     font-size: 11px;
 }
 
-.result:hover {
+.result:hover,
+.result.active {
     background: #003344;
+    color: #00c3ff;
 }
 
 /* =====================================
@@ -296,8 +299,6 @@
     font-size: 11px;
     cursor: pointer;
     box-sizing: border-box;
-
-    /* Request dark native dropdown rendering */
     color-scheme: dark;
     appearance: auto;
 }
@@ -387,28 +388,23 @@
     width: max-content;
     max-width: calc(100% + 2px);
     box-sizing: border-box;
-
     margin: -1px 0 10px -1px;
     padding: 7px 28px 7px 16px;
-
     background: linear-gradient(
         135deg,
         #8ebbd8 0%,
         #b9d9ec 55%,
         #a5cde5 100%
     );
-
     color: #172029;
     font-size: 17px;
     font-weight: normal;
     letter-spacing: 1px;
     text-align: left;
     text-transform: uppercase;
-
     border: 1px solid rgba(220,235,245,.65);
     border-left: none;
     border-radius: 0 7px 0 0;
-
     clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
     box-shadow: 0 3px 8px rgba(0,0,0,.35);
     z-index: 10;
@@ -445,17 +441,14 @@
     width: 23px;
     height: 23px;
     padding: 0;
-
     background: linear-gradient(
         135deg,
         #8ebbd8 0%,
         #b9d9ec 55%,
         #a5cde5 100%
     );
-
     border: 1px solid rgba(220,235,245,.65);
     border-radius: 3px;
-
     color: #172029;
     font-family: "Courier New", monospace;
     font-size: 18px;
@@ -1565,6 +1558,289 @@ systems.forEach(system => {
             opacity: 1
         }
     );
+
+});
+
+/* =====================================
+   GALAXY SEARCH / AUTOCOMPLETE
+===================================== */
+
+const planetSearch =
+    document.getElementById("planetSearch");
+
+const searchResults =
+    document.getElementById("results");
+
+let activeSearchIndex = -1;
+let currentSearchResults = [];
+
+/* Hide search results */
+
+function hideSearchResults() {
+
+    searchResults.style.display = "none";
+    searchResults.innerHTML = "";
+
+    activeSearchIndex = -1;
+
+    currentSearchResults = [];
+
+}
+
+/* Collect searchable names from a system */
+
+function getSystemSearchNames(system) {
+
+    const names = [
+        system.name,
+        system.aka
+    ].filter(Boolean);
+
+    if(system.worlds) {
+
+        system.worlds.forEach(world => {
+
+            names.push(world.name);
+
+        });
+
+    }
+
+    if(system.worldGroups) {
+
+        system.worldGroups.forEach(group => {
+
+            group.worlds.forEach(world => {
+
+                names.push(world.name);
+
+                if(world.moons) {
+
+                    world.moons.forEach(moon => {
+
+                        names.push(moon.name);
+
+                    });
+
+                }
+
+            });
+
+        });
+
+    }
+
+    return names;
+
+}
+
+/* Display matching systems */
+
+function updateSearchResults() {
+
+    const query =
+        planetSearch.value.trim().toLowerCase();
+
+    searchResults.innerHTML = "";
+
+    activeSearchIndex = -1;
+
+    currentSearchResults = [];
+
+    if(!query) {
+
+        hideSearchResults();
+
+        return;
+
+    }
+
+    currentSearchResults = systems.filter(system => {
+
+        const searchableNames =
+            getSystemSearchNames(system);
+
+        return searchableNames.some(name =>
+            name.toLowerCase().includes(query)
+        );
+
+    });
+
+    /* Sort matches beginning with the query first */
+
+    currentSearchResults.sort((a, b) => {
+
+        const aStarts =
+            a.name.toLowerCase().startsWith(query);
+
+        const bStarts =
+            b.name.toLowerCase().startsWith(query);
+
+        return Number(bStarts) - Number(aStarts);
+
+    });
+
+    if(currentSearchResults.length === 0) {
+
+        const noResults =
+            document.createElement("div");
+
+        noResults.className = "result";
+        noResults.textContent = "No systems found";
+        noResults.style.color = "#888";
+        noResults.style.cursor = "default";
+
+        searchResults.appendChild(noResults);
+
+        searchResults.style.display = "block";
+
+        return;
+
+    }
+
+    currentSearchResults.forEach((system, index) => {
+
+        const result =
+            document.createElement("div");
+
+        result.className = "result";
+        result.textContent = system.name;
+        result.dataset.index = index;
+
+        result.addEventListener("mousedown", function(e) {
+
+            e.preventDefault();
+
+            selectSearchResult(index);
+
+        });
+
+        searchResults.appendChild(result);
+
+    });
+
+    searchResults.style.display = "block";
+
+}
+
+/* Select a search result */
+
+function selectSearchResult(index) {
+
+    const system =
+        currentSearchResults[index];
+
+    if(!system) return;
+
+    planetSearch.value = system.name;
+
+    hideSearchResults();
+
+    selectSystem(system, true);
+
+}
+
+/* Highlight the active result */
+
+function updateActiveSearchResult() {
+
+    const results =
+        searchResults.querySelectorAll(".result");
+
+    results.forEach((result, index) => {
+
+        result.classList.toggle(
+            "active",
+            index === activeSearchIndex
+        );
+
+    });
+
+}
+
+/* Search as the user types */
+
+planetSearch.addEventListener("input", function() {
+
+    updateSearchResults();
+
+});
+
+/* Keyboard navigation and Enter selection */
+
+planetSearch.addEventListener("keydown", function(e) {
+
+    if(e.key === "ArrowDown") {
+
+        if(currentSearchResults.length === 0) return;
+
+        e.preventDefault();
+
+        activeSearchIndex++;
+
+        if(activeSearchIndex >= currentSearchResults.length) {
+            activeSearchIndex = 0;
+        }
+
+        updateActiveSearchResult();
+
+    }
+
+    else if(e.key === "ArrowUp") {
+
+        if(currentSearchResults.length === 0) return;
+
+        e.preventDefault();
+
+        activeSearchIndex--;
+
+        if(activeSearchIndex < 0) {
+            activeSearchIndex = currentSearchResults.length - 1;
+        }
+
+        updateActiveSearchResult();
+
+    }
+
+    else if(e.key === "Enter") {
+
+        e.preventDefault();
+
+        if(currentSearchResults.length > 0) {
+
+            const index =
+                activeSearchIndex >= 0
+                    ? activeSearchIndex
+                    : 0;
+
+            selectSearchResult(index);
+
+        }
+
+    }
+
+    else if(e.key === "Escape") {
+
+        hideSearchResults();
+
+        planetSearch.blur();
+
+    }
+
+});
+
+/* Close results when clicking elsewhere */
+
+document.addEventListener("click", function(e) {
+
+    if(
+        !planetSearch.contains(e.target) &&
+        !searchResults.contains(e.target)
+    ) {
+
+        hideSearchResults();
+
+    }
 
 });
 
