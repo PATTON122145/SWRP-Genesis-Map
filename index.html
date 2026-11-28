@@ -197,7 +197,10 @@
     border-radius: 0 !important;
 }
 
-.leaflet-control-zoom-out {
+/* Explicitly prevent the bottom button border
+   from stacking with the control's outer border */
+
+.leaflet-control-zoom .leaflet-control-zoom-out {
     border-bottom: none !important;
     border-radius: 0 !important;
 }
@@ -216,40 +219,18 @@
     font-size: 11px !important;
 }
 
-/* Overlay toggle button */
+/* Restore Leaflet's original layers icon */
 
 .leaflet-control-layers-toggle {
     width: 30px !important;
     height: 30px !important;
     background-color: #111 !important;
-    background-image: none !important;
     border-radius: 0 !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none !important;
     transition: .2s;
-}
-
-.leaflet-control-layers-toggle::after {
-    content: "☷";
-    color: #888;
-    font-family: "Courier New", monospace;
-    font-size: 20px;
-    font-weight: bold;
-    line-height: 1;
 }
 
 .leaflet-control-layers-toggle:hover {
     background-color: #003344 !important;
-}
-
-.leaflet-control-layers-expanded .leaflet-control-layers-toggle::after {
-    color: #00c3ff;
-}
-
-.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
-    border-bottom: 1px solid #444;
 }
 
 .leaflet-control-layers-expanded {
@@ -306,8 +287,8 @@
 #mapMusicSelect {
     width: 100%;
     padding: 6px 7px;
-    background: #111;
-    color: #dce8ef;
+    background: #111 !important;
+    color: #dce8ef !important;
     border: 1px solid #444;
     border-radius: 0;
     outline: none;
@@ -315,6 +296,10 @@
     font-size: 11px;
     cursor: pointer;
     box-sizing: border-box;
+
+    /* Request dark native dropdown rendering */
+    color-scheme: dark;
+    appearance: auto;
 }
 
 #mapMusicSelect:hover,
@@ -324,8 +309,14 @@
 }
 
 #mapMusicSelect option {
-    background: #111;
-    color: #dce8ef;
+    background-color: #111 !important;
+    color: #dce8ef !important;
+    font-family: "Courier New", monospace;
+}
+
+#mapMusicSelect option:checked {
+    background: #003344 !important;
+    color: #00c3ff !important;
 }
 
 /* =====================================
@@ -1643,33 +1634,25 @@ const overlayControl = L.control.layers(
 ).addTo(map);
 
 /* =====================================
-   OVERLAY CLICK-TOGGLE BEHAVIOR
+   OVERLAY CLICK-ONLY BEHAVIOR
 ===================================== */
 
-/* Disable Leaflet's default hover-to-open behavior */
+/* Remove Leaflet's default container hover listeners */
 
-L.DomEvent.off(
-    overlayControl._container,
-    "mouseover",
-    overlayControl.expand,
-    overlayControl
-);
+L.DomEvent.off(overlayControl._container);
 
-L.DomEvent.off(
-    overlayControl._container,
-    "mouseout",
-    overlayControl.collapse,
-    overlayControl
-);
-
-/* Replace the default toggle click behavior */
+/* Find the native Leaflet toggle button */
 
 const overlayToggle =
     overlayControl._container.querySelector(
         ".leaflet-control-layers-toggle"
     );
 
+/* Remove any existing toggle click handler */
+
 L.DomEvent.off(overlayToggle, "click");
+
+/* Recreate the toggle so it opens/closes only on click */
 
 L.DomEvent.on(overlayToggle, "click", function(e) {
 
@@ -1692,7 +1675,7 @@ L.DomEvent.on(overlayToggle, "click", function(e) {
 
 });
 
-/* Prevent map clicks from interfering with the expanded menu */
+/* Prevent clicks inside the control from reaching the map */
 
 L.DomEvent.disableClickPropagation(
     overlayControl._container
