@@ -181,6 +181,72 @@ link:
 },
 
 {
+    type:"system",
+
+    name:"Ageda System",
+
+    x:3806,
+
+    y:2404,
+
+    description:"",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Kassa",
+                    link:"https://starwars.fandom.com/wiki/Kassa"
+                },
+
+                {
+                    name:"Tarassi",
+                    link:"https://starwars.fandom.com/wiki/Tarassi"
+                },
+
+                {
+                    name:"Ossus",
+                    link:"https://starwars.fandom.com/wiki/Ossus/Legends",
+
+                    moons:[
+
+                        {
+                            name:"Mim",
+                            link:"https://starwars.fandom.com/wiki/Mim"
+                        },
+
+                        {
+                            name:"Nerit",
+                            link:"https://starwars.fandom.com/wiki/Nerit"
+                        }
+
+                    ]
+                },
+
+                {
+                    name:"Colsassa",
+                    link:"https://starwars.fandom.com/wiki/Colsassa"
+                },
+
+                {
+                    name:"Missarassa",
+                    link:"https://starwars.fandom.com/wiki/Missarassa"
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+{
 
 name:"Agriworld-2079",
 
@@ -6722,63 +6788,6 @@ link:
 },
     
 {
-    type:"system",
-
-    name:"Ottega System",
-
-    x:3076,
-
-    y:2405,
-
-    description:"",
-
-    worldGroups:[
-
-        {
-
-            label:"",
-
-            worlds:[
-
-                {
-                    name:"Imrooso",
-                    link:"https://starwars.fandom.com/wiki/Imrooso"
-                },
-
-                {
-                    name:"Torgazi",
-                    link:"https://starwars.fandom.com/wiki/Torgazi"
-                },
-
-                {
-                    name:"Ottega",
-                    link:"https://starwars.fandom.com/wiki/Ottega/Legends"
-                },
-
-                {
-                    name:"Ithor",
-                    link:"https://starwars.fandom.com/wiki/Ithor/Legends"
-                },
-
-                {
-                    name:"Shihor",
-                    link:"https://starwars.fandom.com/wiki/Shihor"
-                },
-
-                {
-                    name:"Gyo",
-                    link:"https://starwars.fandom.com/wiki/Gyo"
-                }
-
-            ]
-
-        }
-
-    ]
-
-},
-    
-{
 
 name:"Jabiim",
 
@@ -8780,6 +8789,24 @@ link:
 },
 
 {
+
+name:"Mapuzo",
+
+x:3071,
+
+y:2325,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Mapuzo"
+
+},
+
+{
     type:"system",
 
     name:"Marcellus System",
@@ -10270,15 +10297,15 @@ link:
 "https://starwars.fandom.com/wiki/Oslumpex_V/Legends"
 
 },
-    
+
 {
     type:"system",
 
-    name:"Ageda System",
+    name:"Ottega System",
 
-    x:3806,
+    x:3076,
 
-    y:2404,
+    y:2405,
 
     description:"",
 
@@ -10291,42 +10318,33 @@ link:
             worlds:[
 
                 {
-                    name:"Kassa",
-                    link:"https://starwars.fandom.com/wiki/Kassa"
+                    name:"Imrooso",
+                    link:"https://starwars.fandom.com/wiki/Imrooso"
                 },
 
                 {
-                    name:"Tarassi",
-                    link:"https://starwars.fandom.com/wiki/Tarassi"
+                    name:"Torgazi",
+                    link:"https://starwars.fandom.com/wiki/Torgazi"
                 },
 
                 {
-                    name:"Ossus",
-                    link:"https://starwars.fandom.com/wiki/Ossus/Legends",
-
-                    moons:[
-
-                        {
-                            name:"Mim",
-                            link:"https://starwars.fandom.com/wiki/Mim"
-                        },
-
-                        {
-                            name:"Nerit",
-                            link:"https://starwars.fandom.com/wiki/Nerit"
-                        }
-
-                    ]
+                    name:"Ottega",
+                    link:"https://starwars.fandom.com/wiki/Ottega/Legends"
                 },
 
                 {
-                    name:"Colsassa",
-                    link:"https://starwars.fandom.com/wiki/Colsassa"
+                    name:"Ithor",
+                    link:"https://starwars.fandom.com/wiki/Ithor/Legends"
                 },
 
                 {
-                    name:"Missarassa",
-                    link:"https://starwars.fandom.com/wiki/Missarassa"
+                    name:"Shihor",
+                    link:"https://starwars.fandom.com/wiki/Shihor"
+                },
+
+                {
+                    name:"Gyo",
+                    link:"https://starwars.fandom.com/wiki/Gyo"
                 }
 
             ]
@@ -12475,6 +12493,24 @@ link:
 "https://starwars.fandom.com/wiki/Taral_V"
 
 },
+
+{
+
+name:"Tarchalia System",
+
+x:3049,
+
+y:2281,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Tarchalia_system/Legends"
+
+},
     
 {
 
@@ -13822,6 +13858,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Vaynai/Legends"
+
+},
+
+{
+
+name:"Vectinia System",
+
+x:3120,
+
+y:2358,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Vectinia_system/Legends"
 
 },
     
