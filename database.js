@@ -11805,6 +11805,24 @@ link:
 "https://starwars.fandom.com/wiki/Sernpidal/Legends"
 
 },
+
+{
+
+name:"Shalam",
+
+x:3177,
+
+y:2253,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Shalam"
+
+},
     
 {
 
