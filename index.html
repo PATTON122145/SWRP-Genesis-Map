@@ -1,3 +1,12 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Genesis Galactic Map</title>
+
 <!-- LEAFLET -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -8,457 +17,445 @@
 ===================================== */
 
 #galaxyContainer {
-
     position: relative;
     width: 90%;
     height: 85vh;
     margin: 40px auto;
     padding: 20px;
-
     background: #050505;
     border: 1px solid #333;
-
     box-shadow:
         0 0 40px rgba(0,0,0,.9),
         inset 0 0 50px #000;
 }
-
 
 /* =====================================
    MAP WINDOW
 ===================================== */
 
 #map {
-
     width: 100%;
     height: 100%;
     background: #000;
-
-    cursor:
-        url("https://i.ibb.co/6RTJPXpn/map-cursor.png") 16 16,
-        crosshair;
+    cursor: url("https://i.ibb.co/6RTJPXpn/map-cursor.png") 16 16, crosshair;
 }
-
 
 /* =====================================
    SEARCH HUD
 ===================================== */
 
 #searchContainer {
-
     position: absolute;
-
     top: 35px;
     left: 50%;
-
     transform: translateX(-50%);
-
     z-index: 999999;
-
     display: flex;
     align-items: flex-start;
     gap: 10px;
 }
-
 
 /* =====================================
    SEARCH BAR
 ===================================== */
 
 #planetSearch {
-
     width: 320px;
-
     padding: 12px;
-
     background: #111;
     color: white;
-
     border: 1px solid #00c3ff;
-
     outline: none;
-
     font-family: Courier, monospace;
     font-size: 16px;
-
-    box-shadow:
-        0 0 10px rgba(0,195,255,.4);
+    box-shadow: 0 0 10px rgba(0,195,255,.4);
 }
-
 
 #planetSearch::placeholder {
     color: #888;
 }
-
 
 /* =====================================
    SEARCH RESULTS
 ===================================== */
 
 #results {
-
     display: none;
-
     width: 320px;
-
     background: #111;
-
     border: 1px solid #00c3ff;
 }
 
-
 .result {
-
     padding: 10px;
-
     color: white;
-
     cursor: pointer;
-
     font-family: Courier, monospace;
 }
-
 
 .result:hover {
     background: #003344;
 }
 
-
 /* =====================================
    MUSIC BUTTON
 ===================================== */
 
-#musicToggle {
-
+#musicToggle,
+#sfxToggle {
     padding: 12px 18px;
-
     background: #111;
-
     color: #888;
-
     border: 1px solid #444;
-
     cursor: pointer;
-
     font-size: 15px;
-
     transition: .25s;
-
     white-space: nowrap;
 }
 
-
-#musicToggle:hover {
-
+#musicToggle:hover,
+#sfxToggle:hover {
     border-color: #00c3ff;
-
     color: white;
 }
-
 
 #musicToggle.playing {
-
     color: #00c3ff;
-
     border-color: #00c3ff;
-
-    box-shadow:
-        0 0 12px rgba(0,195,255,.45);
+    box-shadow: 0 0 12px rgba(0,195,255,.45);
 }
-
-
-/* =====================================
-   SFX BUTTON
-===================================== */
-
-#sfxToggle {
-
-    padding: 12px 18px;
-
-    background: #111;
-
-    color: #888;
-
-    border: 1px solid #444;
-
-    cursor: pointer;
-
-    font-size: 15px;
-
-    transition: .25s;
-
-    white-space: nowrap;
-}
-
-
-#sfxToggle:hover {
-
-    border-color: #00c3ff;
-
-    color: white;
-}
-
 
 #sfxToggle.disabled {
-
     color: #888;
-
     border-color: #444;
-
     box-shadow: none;
 }
-
 
 /* =====================================
    COORDINATE HUD
 ===================================== */
 
 #coordinateHUD {
-
     position: absolute;
-
     bottom: 35px;
     right: 35px;
-
     z-index: 999999;
-
     padding: 10px 15px;
-
     background: rgba(0,0,0,.8);
-
     color: #00c3ff;
-
     border: 1px solid #00c3ff;
-
     font-family: monospace;
-
     font-size: 14px;
-
-    box-shadow:
-        0 0 10px rgba(0,195,255,.4);
+    box-shadow: 0 0 10px rgba(0,195,255,.4);
 }
-
 
 /* =====================================
-   POPUPS
+   PLANET POPUPS
+   GENESIS TIMELINE DESIGN
 ===================================== */
 
-.leaflet-popup-content-wrapper {
-
-    background: #111;
-
-    color: white;
-
-    border: 1px solid #00c3ff;
+.leaflet-popup.genesis-planet-popup {
+    margin-bottom: 18px;
 }
 
-
-.leaflet-popup-tip {
-    background: #111;
+.leaflet-popup.genesis-planet-popup .leaflet-popup-content-wrapper {
+    background: rgba(20, 24, 29, 0.96);
+    color: #e4e8ec;
+    border: 1px solid rgba(190, 205, 215, 0.45);
+    border-radius: 0;
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.55),
+        inset 0 0 20px rgba(255,255,255,0.015);
 }
 
+.leaflet-popup.genesis-planet-popup .leaflet-popup-tip {
+    background: #20262c;
+    border: 1px solid rgba(190, 205, 215, 0.45);
+    box-shadow: 0 3px 8px rgba(0,0,0,.4);
+}
 
-.leaflet-popup-content {
-
+.leaflet-popup.genesis-planet-popup .leaflet-popup-content {
+    width: 300px;
     max-height: 350px;
-
+    margin: 15px 18px;
     overflow-y: auto;
-
     scrollbar-width: thin;
-
-    scrollbar-color:
-        #00c3ff
-        #050505;
+    scrollbar-color: #bfc5cc #050505;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e4e8ec;
 }
 
+/* =====================================
+   POPUP TITLE BAR
+===================================== */
+
+.planet-popup-title {
+    position: relative;
+    margin: 5px 12px 22px;
+    padding: 11px 18px;
+    background: #a9d4ed;
+    color: #172029;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    text-align: center;
+    box-sizing: border-box;
+    transform: skewX(-15deg);
+    box-shadow: 0 3px 8px rgba(0,0,0,.35);
+}
+
+.planet-popup-title span {
+    display: block;
+    transform: skewX(15deg);
+}
+
+/* =====================================
+   POPUP SUBTITLE
+===================================== */
+
+.planet-popup-meta {
+    color: #aeb6bf;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: -12px;
+    margin-bottom: 18px;
+    font-style: italic;
+}
+
+/* =====================================
+   POPUP CONTENT
+===================================== */
+
+.planet-popup-content {
+    padding: 0 8px 8px;
+    color: #e4e8ec;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.planet-popup-content p {
+    margin-top: 0;
+    margin-bottom: 13px;
+}
+
+.planet-popup-content strong {
+    color: #a9d4ed;
+}
+
+.planet-popup-content a {
+    color: #a9d4ed;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(169,212,237,.35);
+    transition: .2s;
+}
+
+.planet-popup-content a:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* =====================================
+   POPUP SECTION HEADERS
+===================================== */
+
+.planet-popup-section {
+    color: #a9d4ed;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    margin-top: 16px;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(190,205,215,.25);
+}
+
+/* =====================================
+   POPUP WORLD LISTS
+===================================== */
+
+.planet-popup-content ul {
+    margin: 3px 0 8px 18px;
+    padding: 0;
+}
+
+.planet-popup-content li {
+    margin-bottom: 3px;
+}
 
 /* =====================================
    POPUP SCROLLBAR
 ===================================== */
 
-.leaflet-popup-content::-webkit-scrollbar {
-    width: 4px;
+.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar {
+    width: 5px;
 }
 
-
-.leaflet-popup-content::-webkit-scrollbar-track {
-
+.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar-track {
     background: #050505;
-
     border-radius: 6px;
 }
 
-
-.leaflet-popup-content::-webkit-scrollbar-thumb {
-
-    background: #00c3ff;
-
+.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar-thumb {
+    background: #8f969d;
     border-radius: 6px;
-
     border: 1px solid #111;
 }
 
-
-.leaflet-popup-content::-webkit-scrollbar-thumb:hover {
-    background: #66ddff;
+.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+    background: #bfc5cc;
 }
 
+/* =====================================
+   POPUP CLOSE BUTTON
+===================================== */
+
+.leaflet-popup.genesis-planet-popup .leaflet-popup-close-button {
+    color: #aeb6bf;
+    font-size: 20px;
+    padding: 7px 9px 0 0;
+}
+
+.leaflet-popup.genesis-planet-popup .leaflet-popup-close-button:hover {
+    color: #ffffff;
+}
 
 /* =====================================
    SYSTEM MARKERS
 ===================================== */
 
 .poi {
-
     border-radius: 50%;
-
     background: #00c3ff;
-
     border: 1px solid white;
 }
 
-
-/* High priority */
-
 .poi-high {
-
     width: 14px;
     height: 14px;
 }
 
-
-/* Medium priority */
-
 .poi-medium {
-
     width: 10px;
     height: 10px;
 }
 
-
-/* Low priority */
-
 .poi-low {
-
     width: 7px;
     height: 7px;
 }
 
-
-/* Marker hover cursor */
-
 .poi:hover {
-
-    cursor:
-        url("https://i.ibb.co/MkQbwLmH/map-cursor2.png") 16 16,
-        pointer;
+    cursor: url("https://i.ibb.co/MkQbwLmH/map-cursor2.png") 16 16, pointer;
 }
-
 
 /* =====================================
    PLANET NAME LABELS
 ===================================== */
 
 .planetLabel {
-
     background: rgba(0,0,0,.75);
-
     color: #00c3ff;
-
     border: 1px solid #00c3ff;
-
     padding: 4px 8px;
-
     font-family: monospace;
-
     font-size: 13px;
-
     font-weight: bold;
-
     white-space: nowrap;
-
-    box-shadow:
-        0 0 8px rgba(0,195,255,.5);
+    box-shadow: 0 0 8px rgba(0,195,255,.5);
 }
-
 
 .leaflet-tooltip.planetLabel {
-
     background: rgba(0,0,0,.75);
 }
-
 
 .leaflet-tooltip.planetLabel::before {
     display: none;
 }
-
 
 /* =====================================
    GALACTIC GRID
 ===================================== */
 
 .galaxyGridCell {
-
     background: transparent;
-
     border: 1px solid rgba(0,195,255,.22);
-
     box-sizing: border-box;
-
     pointer-events: none;
 }
 
-
 .gridCoordinateLabel {
-
     background: transparent;
-
     border: none;
-
     color: rgba(0,195,255,.55);
-
     font-family: monospace;
-
     font-size: 13px;
-
     font-weight: bold;
-
     text-align: center;
-
-    text-shadow:
-        0 0 5px #000,
-        0 0 8px #000;
-
+    text-shadow: 0 0 5px #000, 0 0 8px #000;
     pointer-events: none;
-
     white-space: nowrap;
 }
 
-
 .leaflet-marker-icon.gridCoordinateLabel {
-
     margin: 0 !important;
 }
 
-</style>
+/* =====================================
+   MOBILE POPUP ADJUSTMENTS
+===================================== */
 
+@media (max-width: 700px) {
+
+    #galaxyContainer {
+        width: 95%;
+        padding: 10px;
+    }
+
+    #searchContainer {
+        gap: 5px;
+    }
+
+    #planetSearch {
+        width: 180px;
+        font-size: 13px;
+    }
+
+    #musicToggle,
+    #sfxToggle {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .leaflet-popup.genesis-planet-popup .leaflet-popup-content {
+        width: 240px;
+    }
+
+    .planet-popup-title {
+        font-size: 15px;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
 
 <div id="galaxyContainer">
 
-
-    <!-- =====================================
-         SEARCH / CONTROLS
-    ====================================== -->
+    <!-- SEARCH / CONTROLS -->
 
     <div id="searchContainer">
 
-        <button id="musicToggle">
-            ♪ Music OFF
-        </button>
+        <button id="musicToggle">♪ Music OFF</button>
 
-        <button id="sfxToggle">
-            🔊 SFX ON
-        </button>
+        <button id="sfxToggle">🔊 SFX ON</button>
 
         <input
             id="planetSearch"
@@ -470,30 +467,20 @@
 
     </div>
 
-
-    <!-- =====================================
-         MAP
-    ====================================== -->
+    <!-- MAP -->
 
     <div id="map"></div>
 
-
-    <!-- =====================================
-         COORDINATE HUD
-    ====================================== -->
+    <!-- COORDINATE HUD -->
 
     <div id="coordinateHUD">
         X: 0 | Y: 0 | GRID: --
     </div>
 
-
 </div>
 
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script src="database.js"></script>
-
 
 <script>
 
@@ -504,52 +491,34 @@
 const imageWidth = 6000;
 const imageHeight = 3375;
 
-
 const bounds = [
-
     [0, 0],
-
     [imageHeight, imageWidth]
-
 ];
-
 
 /* =====================================
    CREATE MAP
 ===================================== */
 
 const map = L.map("map", {
-
     crs: L.CRS.Simple,
-
     minZoom: -2,
-
     maxZoom: 3,
-
     zoomSnap: 0.25,
-
     maxBounds: bounds,
-
     maxBoundsViscosity: 1
-
 });
-
 
 /* =====================================
    LOAD MAP IMAGE
 ===================================== */
 
 L.imageOverlay(
-
     "genesis-map-v0-0-1.png",
-
     bounds
-
 ).addTo(map);
 
-
 map.fitBounds(bounds);
-
 
 /* =====================================
    COORDINATE HUD
@@ -558,32 +527,9 @@ map.fitBounds(bounds);
 const coordinateHUD =
     document.getElementById("coordinateHUD");
 
-
 /* =====================================
    GALACTIC GRID
 ===================================== */
-
-/*
-    GRID CORNERS
-    --------------------------------
-    Top-left corner of A1:
-        X = 1563
-        Y = 3125
-
-    Bottom-right corner of W23:
-        X = 4436
-        Y = 252
-
-    The grid automatically divides
-    this rectangle into:
-
-        23 columns
-        23 rows
-
-    Therefore:
-
-        A1 → W23
-*/
 
 const GRID_START_X = 1565;
 const GRID_START_Y = 3120;
@@ -591,20 +537,10 @@ const GRID_START_Y = 3120;
 const GRID_END_X = 4435;
 const GRID_END_Y = 250;
 
-
-/* =====================================
-   GRID DIMENSIONS
-===================================== */
-
 const GRID_COLUMNS = 23;
 const GRID_ROWS = 23;
 
 const GRID_MIN_ZOOM_FOR_LABELS = 0;
-
-
-/* =====================================
-   CALCULATE CELL SIZE
-===================================== */
 
 const GRID_WIDTH =
     GRID_END_X - GRID_START_X;
@@ -618,7 +554,6 @@ const GRID_SIZE_X =
 const GRID_SIZE_Y =
     GRID_HEIGHT / GRID_ROWS;
 
-
 /* =====================================
    GRID LAYERS
 ===================================== */
@@ -629,7 +564,6 @@ const gridLayer =
 const gridLabelsLayer =
     L.layerGroup().addTo(map);
 
-
 /* =====================================
    GRID COLUMN LETTERS
 ===================================== */
@@ -637,29 +571,20 @@ const gridLabelsLayer =
 function columnLetter(index) {
 
     let result = "";
-
     let n = index + 1;
 
     while(n > 0) {
 
-        const remainder =
-            (n - 1) % 26;
+        const remainder = (n - 1) % 26;
 
         result =
-            String.fromCharCode(
-                65 + remainder
-            ) + result;
+            String.fromCharCode(65 + remainder) + result;
 
-        n =
-            Math.floor(
-                (n - 1) / 26
-            );
-
+        n = Math.floor((n - 1) / 26);
     }
 
     return result;
 }
-
 
 /* =====================================
    GET GRID COORDINATE
@@ -667,45 +592,24 @@ function columnLetter(index) {
 
 function getGridCoordinate(x, y) {
 
-    /* =================================
-       CHECK WHETHER POINT IS INSIDE GRID
-    ================================= */
-
     if(
         x < GRID_START_X ||
         x > GRID_END_X ||
         y > GRID_START_Y ||
         y < GRID_END_Y
     ) {
-
         return "--";
-
     }
-
-
-    /* =================================
-       CALCULATE COLUMN
-    ================================= */
 
     const column =
         Math.floor(
             (x - GRID_START_X) / GRID_SIZE_X
         );
 
-
-    /* =================================
-       CALCULATE ROW
-    ================================= */
-
     const row =
         Math.floor(
             (GRID_START_Y - y) / GRID_SIZE_Y
         );
-
-
-    /* =================================
-       SAFETY CHECK
-    ================================= */
 
     if(
         column < 0 ||
@@ -713,16 +617,11 @@ function getGridCoordinate(x, y) {
         row < 0 ||
         row >= GRID_ROWS
     ) {
-
         return "--";
-
     }
 
-
     return `${columnLetter(column)}${row + 1}`;
-
 }
-
 
 /* =====================================
    BUILD GALACTIC GRID
@@ -733,15 +632,10 @@ function buildGalaxyGrid() {
     gridLayer.clearLayers();
     gridLabelsLayer.clearLayers();
 
-    /* =================================
-       DRAW VERTICAL GRID LINES
-    ================================= */
-
-    for (let column = 0; column <= GRID_COLUMNS; column++) {
+    for(let column = 0; column <= GRID_COLUMNS; column++) {
 
         const x =
-            GRID_START_X +
-            (column * GRID_SIZE_X);
+            GRID_START_X + (column * GRID_SIZE_X);
 
         L.polyline(
             [
@@ -757,16 +651,10 @@ function buildGalaxyGrid() {
         ).addTo(gridLayer);
     }
 
-
-    /* =================================
-       DRAW HORIZONTAL GRID LINES
-    ================================= */
-
-    for (let row = 0; row <= GRID_ROWS; row++) {
+    for(let row = 0; row <= GRID_ROWS; row++) {
 
         const y =
-            GRID_START_Y -
-            (row * GRID_SIZE_Y);
+            GRID_START_Y - (row * GRID_SIZE_Y);
 
         L.polyline(
             [
@@ -782,22 +670,15 @@ function buildGalaxyGrid() {
         ).addTo(gridLayer);
     }
 
-
-    /* =================================
-       DRAW GRID LABELS
-    ================================= */
-
-    for (let row = 0; row < GRID_ROWS; row++) {
+    for(let row = 0; row < GRID_ROWS; row++) {
 
         const centerY =
-            GRID_START_Y -
-            ((row + 0.5) * GRID_SIZE_Y);
+            GRID_START_Y - ((row + 0.5) * GRID_SIZE_Y);
 
-        for (let column = 0; column < GRID_COLUMNS; column++) {
+        for(let column = 0; column < GRID_COLUMNS; column++) {
 
             const centerX =
-                GRID_START_X +
-                ((column + 0.5) * GRID_SIZE_X);
+                GRID_START_X + ((column + 0.5) * GRID_SIZE_X);
 
             const coordinate =
                 `${columnLetter(column)}${row + 1}`;
@@ -807,23 +688,22 @@ function buildGalaxyGrid() {
                 {
                     icon: L.divIcon({
 
-                        className:
-                            "gridCoordinateLabel",
+                        className: "gridCoordinateLabel",
 
-                        html:
-                            `<div style="
-                               width: 60px;
-                               height: 20px;
-                               display: flex;
-                               align-items: center;
-                               justify-content: center;
-                           ">${coordinate}</div>`,
+                        html: `
+                            <div style="
+                                width:60px;
+                                height:20px;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                            ">
+                                ${coordinate}
+                            </div>
+                        `,
 
-                        iconSize:
-                            [60, 20],
-
-                        iconAnchor:
-                            [30, 10]
+                        iconSize: [60, 20],
+                        iconAnchor: [30, 10]
 
                     }),
 
@@ -835,142 +715,72 @@ function buildGalaxyGrid() {
     }
 }
 
-
 /* =====================================
    UPDATE GALACTIC GRID
 ===================================== */
 
 function updateGalaxyGrid() {
 
-    const zoom =
-        map.getZoom();
-
+    const zoom = map.getZoom();
 
     let gridOpacity = 0.12;
 
-
-    if(zoom >= -1) {
-
-        gridOpacity = 0.18;
-
-    }
-
-
-    if(zoom >= 0) {
-
-        gridOpacity = 0.25;
-
-    }
-
-
-    if(zoom >= 1) {
-
-        gridOpacity = 0.32;
-
-    }
-
-
-    if(zoom >= 2) {
-
-        gridOpacity = 0.40;
-
-    }
-
+    if(zoom >= -1) gridOpacity = 0.18;
+    if(zoom >= 0) gridOpacity = 0.25;
+    if(zoom >= 1) gridOpacity = 0.32;
+    if(zoom >= 2) gridOpacity = 0.40;
 
     gridLayer.eachLayer(layer => {
 
         layer.setStyle({
-
-            opacity:
-                gridOpacity
-
+            opacity: gridOpacity
         });
 
     });
 
+    if(zoom >= GRID_MIN_ZOOM_FOR_LABELS) {
 
-    if(
-        zoom >= GRID_MIN_ZOOM_FOR_LABELS
-    ) {
-
-        if(
-            !map.hasLayer(
-                gridLabelsLayer
-            )
-        ) {
-
+        if(!map.hasLayer(gridLabelsLayer)) {
             gridLabelsLayer.addTo(map);
+        }
 
+    } else {
+
+        if(map.hasLayer(gridLabelsLayer)) {
+            map.removeLayer(gridLabelsLayer);
         }
 
     }
-
-    else {
-
-        if(
-            map.hasLayer(
-                gridLabelsLayer
-            )
-        ) {
-
-            map.removeLayer(
-                gridLabelsLayer
-            );
-
-        }
-
-    }
-
 }
-
 
 /* =====================================
    INITIALIZE GRID
 ===================================== */
 
 buildGalaxyGrid();
+
 /*
 updateGalaxyGrid();
 
-map.on(
-    "zoomend",
-    updateGalaxyGrid
-);
+map.on("zoomend", updateGalaxyGrid);
 */
 
 /* =====================================
    COORDINATE TRACKER
 ===================================== */
 
-map.on(
-    "mousemove",
-    function(e) {
+map.on("mousemove", function(e) {
 
-        const x =
-            Math.round(
-                e.latlng.lng
-            );
+    const x = Math.round(e.latlng.lng);
+    const y = Math.round(e.latlng.lat);
 
+    const gridCoordinate =
+        getGridCoordinate(x, y);
 
-        const y =
-            Math.round(
-                e.latlng.lat
-            );
+    coordinateHUD.innerHTML =
+        `X: ${x} | Y: ${y} | GRID: ${gridCoordinate}`;
 
-
-        const gridCoordinate =
-            getGridCoordinate(
-                x,
-                y
-            );
-
-
-        coordinateHUD.innerHTML =
-            `X: ${x} | Y: ${y} | GRID: ${gridCoordinate}`;
-
-    }
-);
-
+});
 
 /* =====================================
    PRIORITY SETTINGS
@@ -979,57 +789,27 @@ map.on(
 const PRIORITY_SETTINGS = {
 
     high: {
-
-        className:
-            "poi-high",
-
-        iconSize:
-            [22, 22],
-
-        iconAnchor:
-            [11, 11],
-
-        labelMinZoom:
-            -Infinity
-
+        className: "poi-high",
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+        labelMinZoom: -Infinity
     },
-
 
     medium: {
-
-        className:
-            "poi-medium",
-
-        iconSize:
-            [18, 18],
-
-        iconAnchor:
-            [9, 9],
-
-        labelMinZoom:
-            0
-
+        className: "poi-medium",
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+        labelMinZoom: 0
     },
 
-
     low: {
-
-        className:
-            "poi-low",
-
-        iconSize:
-            [15, 15],
-
-        iconAnchor:
-            [7.5, 7.5],
-
-        labelMinZoom:
-            1
-
+        className: "poi-low",
+        iconSize: [15, 15],
+        iconAnchor: [7.5, 7.5],
+        labelMinZoom: 1
     }
 
 };
-
 
 /* =====================================
    GET SYSTEM PRIORITY
@@ -1037,29 +817,18 @@ const PRIORITY_SETTINGS = {
 
 function getSystemPriority(system) {
 
-    const priority =
-        system.priority;
-
+    const priority = system.priority;
 
     if(
-
         priority === "high" ||
-
         priority === "medium" ||
-
         priority === "low"
-
     ) {
-
         return priority;
-
     }
 
-
     return "low";
-
 }
-
 
 /* =====================================
    CREATE PRIORITY MARKER
@@ -1070,7 +839,6 @@ function createPoiIcon(priority) {
     const settings =
         PRIORITY_SETTINGS[priority];
 
-
     return L.divIcon({
 
         className: "",
@@ -1079,16 +847,11 @@ function createPoiIcon(priority) {
             <div class="poi ${settings.className}"></div>
         `,
 
-        iconSize:
-            settings.iconSize,
-
-        iconAnchor:
-            settings.iconAnchor
+        iconSize: settings.iconSize,
+        iconAnchor: settings.iconAnchor
 
     });
-
 }
-
 
 /* =====================================
    BUILD WORLD LIST
@@ -1096,44 +859,27 @@ function createPoiIcon(priority) {
 
 function buildWorldList(system) {
 
-
-    /* =================================
-       GROUPED SYSTEMS
-    ================================= */
+    /* GROUPED SYSTEMS */
 
     if(system.worldGroups) {
 
         return `
 
-            <div style="
-                margin-top:8px;
-                margin-bottom:4px;
-            ">
-
-                <strong>
-                    Worlds:
-                </strong>
-
+            <div class="planet-popup-section">
+                Worlds
             </div>
-
 
             ${system.worldGroups.map(group => `
 
                 <div style="
                     margin-top:8px;
                     font-weight:bold;
+                    color:#aeb6bf;
                 ">
-
                     ${group.label}
-
                 </div>
 
-
-                <ul style="
-                    margin:2px 0 6px 18px;
-                    padding:0;
-                ">
-
+                <ul>
 
                     ${group.worlds.map(world => `
 
@@ -1142,38 +888,28 @@ function buildWorldList(system) {
                             <a
                                 href="${world.link}"
                                 target="_blank"
+                                rel="noopener noreferrer"
                             >
-
                                 ${world.name}
-
                             </a>
-
 
                             ${world.moons ? `
 
-                                <ul style="
-                                    margin:2px 0 2px 18px;
-                                    padding:0;
-                                ">
-
+                                <ul>
 
                                     ${world.moons.map(moon => `
 
                                         <li>
-
                                             <a
                                                 href="${moon.link}"
                                                 target="_blank"
+                                                rel="noopener noreferrer"
                                             >
-
                                                 ${moon.name}
-
                                             </a>
-
                                         </li>
 
                                     `).join("")}
-
 
                                 </ul>
 
@@ -1183,55 +919,38 @@ function buildWorldList(system) {
 
                     `).join("")}
 
-
                 </ul>
 
             `).join("")}
 
-
             ${system.link ? `
 
-                <a
-                    href="${system.link}"
-                    target="_blank"
-                >
-
-                    View Wookieepedia
-
-                </a>
+                <p>
+                    <a
+                        href="${system.link}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View Wookieepedia
+                    </a>
+                </p>
 
             ` : ""}
 
         `;
-
     }
 
-
-    /* =================================
-       NORMAL SYSTEMS
-    ================================= */
+    /* NORMAL SYSTEMS */
 
     if(system.worlds) {
 
         return `
 
-            <div style="
-                margin-top:8px;
-                margin-bottom:4px;
-            ">
-
-                <strong>
-                    Worlds:
-                </strong>
-
+            <div class="planet-popup-section">
+                Worlds
             </div>
 
-
-            <ul style="
-                margin:2px 0 6px 18px;
-                padding:0;
-            ">
-
+            <ul>
 
                 ${system.worlds.map(world => `
 
@@ -1240,60 +959,47 @@ function buildWorldList(system) {
                         <a
                             href="${world.link}"
                             target="_blank"
+                            rel="noopener noreferrer"
                         >
-
                             ${world.name}
-
                         </a>
 
                     </li>
 
                 `).join("")}
 
-
             </ul>
 
         `;
-
     }
 
-
-    /* =================================
-       NO WORLD LIST
-    ================================= */
+    /* NO WORLD LIST */
 
     return `
 
-        <a
-            href="${system.link}"
-            target="_blank"
-        >
-
-            View Wookieepedia
-
-        </a>
+        <p>
+            <a
+                href="${system.link}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View Wookieepedia
+            </a>
+        </p>
 
     `;
-
 }
-
 
 /* =====================================
    PLANET CLICK SFX
 ===================================== */
 
 const planetClickSFX =
-    new Audio(
-        "https://files.catbox.moe/a5nm4r.wav"
-    );
+    new Audio("https://files.catbox.moe/a5nm4r.wav");
 
-
-planetClickSFX.preload =
-    "auto";
-
+planetClickSFX.preload = "auto";
 
 let sfxEnabled = true;
-
 
 /* =====================================
    CREATE SYSTEM MARKERS
@@ -1301,97 +1007,58 @@ let sfxEnabled = true;
 
 systems.forEach(system => {
 
-
     const priority =
         getSystemPriority(system);
 
+    system.priority = priority;
 
-    system.priority =
-        priority;
+    system.marker = L.marker(
+        [system.y, system.x],
+        {
+            icon: createPoiIcon(priority)
+        }
+    )
 
+    .addTo(map)
 
-    system.marker =
-        L.marker(
+    /* CLICK SOUND */
 
-            [system.y, system.x],
+    .on("click", function() {
 
-            {
+        if(sfxEnabled) {
 
-                icon:
-                    createPoiIcon(priority)
+            planetClickSFX.pause();
 
-            }
+            planetClickSFX.currentTime = 0;
 
-        )
+            planetClickSFX.play();
 
+        }
 
-        .addTo(map)
+    })
 
+    /* POPUP */
 
-        /* =============================
-           CLICK SOUND
-        ============================= */
+    .bindPopup(`
 
-        .on(
-            "click",
-            function() {
+        <div class="planet-popup-title">
+            <span>${system.name}</span>
+        </div>
 
-                if(sfxEnabled) {
+        ${system.aka ? `
 
-                    planetClickSFX.pause();
+            <div class="planet-popup-meta">
+                aka ${system.aka}
+            </div>
 
-                    planetClickSFX.currentTime =
-                        0;
+        ` : ""}
 
-                    planetClickSFX.play();
-
-                }
-
-            }
-        )
-
-
-        /* =============================
-           POPUP
-        ============================= */
-
-        .bindPopup(`
-
-            <h3 style="
-                margin-bottom:2px;
-            ">
-
-                ${system.name}
-
-            </h3>
-
-
-            ${system.aka ? `
-
-                <div style="
-                    font-size:12px;
-                    color:#aaa;
-                    margin-bottom:10px;
-                    font-style:italic;
-                ">
-
-                    aka ${system.aka}
-
-                </div>
-
-            ` : ""}
-
+        <div class="planet-popup-content">
 
             <p>
-
-                <strong>
-                    Affiliation:
-                </strong>
-
+                <strong>Affiliation:</strong>
                 ${system.affiliation || "Neutral"}
-
             </p>
-
 
             ${
                 system.description
@@ -1399,39 +1066,34 @@ systems.forEach(system => {
                     : ""
             }
 
-
             ${buildWorldList(system)}
 
-        `)
+        </div>
 
+    `, {
 
-        /* =============================
-           PLANET NAME
-        ============================= */
+        className: "genesis-planet-popup",
+        maxWidth: 360,
+        minWidth: 280,
+        maxHeight: 400,
+        autoPan: true
 
-        .bindTooltip(
+    })
 
-            system.name,
+    /* PLANET NAME */
 
-            {
-
-                permanent: true,
-
-                direction: "right",
-
-                offset: [10, 0],
-
-                className:
-                    "planetLabel",
-
-                opacity: 1
-
-            }
-
-        );
+    .bindTooltip(
+        system.name,
+        {
+            permanent: true,
+            direction: "right",
+            offset: [10, 0],
+            className: "planetLabel",
+            opacity: 1
+        }
+    );
 
 });
-
 
 /* =====================================
    PLANET LABEL CONTROL
@@ -1439,53 +1101,30 @@ systems.forEach(system => {
 
 function updatePlanetLabels() {
 
-    const zoom =
-        map.getZoom();
-
+    const zoom = map.getZoom();
 
     systems.forEach(system => {
 
-
-        if(!system.marker) {
-            return;
-        }
-
+        if(!system.marker) return;
 
         const priority =
             getSystemPriority(system);
 
-
         const settings =
             PRIORITY_SETTINGS[priority];
-
-
-        /* =============================
-           HIGH PRIORITY
-        ============================= */
 
         if(priority === "high") {
 
             system.marker.openTooltip();
 
             return;
-
         }
 
-
-        /* =============================
-           MEDIUM / LOW
-        ============================= */
-
-        if(
-            zoom >=
-            settings.labelMinZoom
-        ) {
+        if(zoom >= settings.labelMinZoom) {
 
             system.marker.openTooltip();
 
-        }
-
-        else {
+        } else {
 
             system.marker.closeTooltip();
 
@@ -1495,15 +1134,9 @@ function updatePlanetLabels() {
 
 }
 
-
-map.on(
-    "zoomend",
-    updatePlanetLabels
-);
-
+map.on("zoomend", updatePlanetLabels);
 
 updatePlanetLabels();
-
 
 /* =====================================
    SEARCHABLE WORLD NAMES
@@ -1513,10 +1146,7 @@ function getWorldNames(system) {
 
     let names = [];
 
-
-    /* =================================
-       GROUPED SYSTEMS
-    ================================= */
+    /* GROUPED SYSTEMS */
 
     if(system.worldGroups) {
 
@@ -1524,18 +1154,13 @@ function getWorldNames(system) {
 
             group.worlds.forEach(world => {
 
-                names.push(
-                    world.name
-                );
-
+                names.push(world.name);
 
                 if(world.moons) {
 
                     world.moons.forEach(moon => {
 
-                        names.push(
-                            moon.name
-                        );
+                        names.push(moon.name);
 
                     });
 
@@ -1547,323 +1172,204 @@ function getWorldNames(system) {
 
     }
 
-
-    /* =================================
-       NORMAL SYSTEMS
-    ================================= */
+    /* NORMAL SYSTEMS */
 
     if(system.worlds) {
 
         system.worlds.forEach(world => {
 
-            names.push(
-                world.name
-            );
+            names.push(world.name);
 
         });
 
     }
 
-
     return names;
-
 }
-
 
 /* =====================================
    SEARCH SYSTEM
 ===================================== */
 
 const searchBox =
-    document.getElementById(
-        "planetSearch"
-    );
-
+    document.getElementById("planetSearch");
 
 const results =
-    document.getElementById(
-        "results"
-    );
+    document.getElementById("results");
 
+searchBox.addEventListener("input", function() {
 
-searchBox.addEventListener(
-    "input",
-    function() {
+    const query =
+        this.value.toLowerCase();
 
+    results.innerHTML = "";
 
-        const query =
-            this.value.toLowerCase();
+    if(query.length === 0) {
 
+        results.style.display = "none";
 
-        results.innerHTML =
-            "";
-
-
-        if(query.length === 0) {
-
-            results.style.display =
-                "none";
-
-            return;
-
-        }
-
-
-        const matches =
-            systems.filter(system =>
-
-                system.name
-                    .toLowerCase()
-                    .includes(query)
-
-                ||
-
-                (
-                    system.aka &&
-
-                    system.aka
-                        .toLowerCase()
-                        .includes(query)
-                )
-
-                ||
-
-                getWorldNames(system)
-                    .some(name =>
-
-                        name
-                            .toLowerCase()
-                            .includes(query)
-
-                    )
-
-            );
-
-
-        if(matches.length === 0) {
-
-            results.style.display =
-                "none";
-
-            return;
-
-        }
-
-
-        matches.forEach(system => {
-
-
-            const option =
-                document.createElement(
-                    "div"
-                );
-
-
-            option.className =
-                "result";
-
-
-            option.textContent =
-                system.aka
-
-                    ? `${system.name} (${system.aka})`
-
-                    : system.name;
-
-
-            option.onclick =
-                function() {
-
-
-                    map.flyTo(
-
-                        [system.y, system.x],
-
-                        1,
-
-                        {
-
-                            duration: 1.5
-
-                        }
-
-                    );
-
-
-                    system.marker.openPopup();
-
-                    system.marker.openTooltip();
-
-
-                    searchBox.value =
-                        system.name;
-
-
-                    results.style.display =
-                        "none";
-
-                };
-
-
-            results.appendChild(
-                option
-            );
-
-        });
-
-
-        results.style.display =
-            "block";
-
+        return;
     }
-);
 
+    const matches =
+        systems.filter(system =>
+
+            system.name.toLowerCase().includes(query)
+
+            ||
+
+            (
+                system.aka &&
+                system.aka.toLowerCase().includes(query)
+            )
+
+            ||
+
+            getWorldNames(system).some(name =>
+
+                name.toLowerCase().includes(query)
+
+            )
+
+        );
+
+    if(matches.length === 0) {
+
+        results.style.display = "none";
+
+        return;
+    }
+
+    matches.forEach(system => {
+
+        const option =
+            document.createElement("div");
+
+        option.className = "result";
+
+        option.textContent = system.aka
+            ? `${system.name} (${system.aka})`
+            : system.name;
+
+        option.onclick = function() {
+
+            map.flyTo(
+                [system.y, system.x],
+                1,
+                {
+                    duration: 1.5
+                }
+            );
+
+            system.marker.openPopup();
+            system.marker.openTooltip();
+
+            searchBox.value = system.name;
+
+            results.style.display = "none";
+
+        };
+
+        results.appendChild(option);
+
+    });
+
+    results.style.display = "block";
+
+});
 
 /* =====================================
    HIDE SEARCH RESULTS
 ===================================== */
 
-map.on(
-    "click",
-    function() {
+map.on("click", function() {
 
-        results.style.display =
-            "none";
+    results.style.display = "none";
 
-    }
-);
-
+});
 
 /* =====================================
    MAP MUSIC
 ===================================== */
 
 const mapMusic =
-    new Audio(
-        "https://files.catbox.moe/o0epj8.wav"
-    );
+    new Audio("https://files.catbox.moe/o0epj8.wav");
 
+mapMusic.preload = "auto";
+mapMusic.loop = true;
 
-mapMusic.preload =
-    "auto";
-
-
-mapMusic.loop =
-    true;
-
-
-let musicPlaying =
-    false;
-
+let musicPlaying = false;
 
 const musicButton =
-    document.getElementById(
-        "musicToggle"
-    );
+    document.getElementById("musicToggle");
 
+musicButton.addEventListener("click", function() {
 
-musicButton.addEventListener(
-    "click",
-    function() {
+    if(musicPlaying) {
 
+        mapMusic.pause();
 
-        if(musicPlaying) {
+        musicPlaying = false;
 
-            mapMusic.pause();
+        musicButton.classList.remove("playing");
 
-            musicPlaying =
-                false;
+        musicButton.textContent = "♪ Music OFF";
 
+    } else {
 
-            musicButton.classList.remove(
-                "playing"
-            );
+        mapMusic.play()
 
+            .then(() => {
 
-            musicButton.textContent =
-                "♪ Music OFF";
+                musicPlaying = true;
 
-        }
+                musicButton.classList.add("playing");
 
-        else {
+                musicButton.textContent = "♪ Music ON";
 
-            mapMusic.play()
-                .then(() => {
+            })
 
-                    musicPlaying =
-                        true;
+            .catch(error => {
 
+                console.error(
+                    "Music playback failed:",
+                    error
+                );
 
-                    musicButton.classList.add(
-                        "playing"
-                    );
-
-
-                    musicButton.textContent =
-                        "♪ Music ON";
-
-                })
-                .catch(error => {
-
-                    console.error(
-                        "Music playback failed:",
-                        error
-                    );
-
-                });
-
-        }
+            });
 
     }
-);
 
+});
 
 /* =====================================
    SFX TOGGLE
 ===================================== */
 
 const sfxButton =
-    document.getElementById(
-        "sfxToggle"
-    );
+    document.getElementById("sfxToggle");
 
+sfxButton.addEventListener("click", function() {
 
-sfxButton.addEventListener(
-    "click",
-    function() {
+    sfxEnabled = !sfxEnabled;
 
+    if(sfxEnabled) {
 
-        sfxEnabled =
-            !sfxEnabled;
+        sfxButton.textContent = "🔊 SFX ON";
 
+        sfxButton.classList.remove("disabled");
 
-        if(sfxEnabled) {
+    } else {
 
-            sfxButton.textContent =
-                "🔊 SFX ON";
+        sfxButton.textContent = "🔇 SFX OFF";
 
-
-            sfxButton.classList.remove(
-                "disabled"
-            );
-
-        }
-
-        else {
-
-            sfxButton.textContent =
-                "🔇 SFX OFF";
-
-
-            sfxButton.classList.add(
-                "disabled"
-            );
-
-        }
+        sfxButton.classList.add("disabled");
 
     }
-);
+
+});
 
 </script>
+
 </body>
 </html>
