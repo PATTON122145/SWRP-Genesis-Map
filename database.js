@@ -11989,6 +11989,24 @@ link:
 
 {
 
+name:"Sifuchi",
+
+x:3138,
+
+y:2290,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Sifuchi"
+
+}, 
+
+{
+
 name:"Sikurd",
 
 x:3653,
