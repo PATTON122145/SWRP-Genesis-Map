@@ -162,6 +162,7 @@
     color: #e4e8ec;
     border: 1px solid rgba(190, 205, 215, 0.45);
     border-radius: 0;
+    overflow: visible;
     box-shadow:
         0 8px 20px rgba(0,0,0,0.55),
         inset 0 0 20px rgba(255,255,255,0.015);
@@ -175,11 +176,8 @@
 
 .leaflet-popup.genesis-planet-popup .leaflet-popup-content {
     width: 300px;
-    max-height: 350px;
     margin: 7px 12px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #bfc5cc #050505;
+    overflow: visible;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     line-height: 1.7;
@@ -221,34 +219,6 @@
 
     box-shadow: 0 3px 8px rgba(0,0,0,.35);
     z-index: 10;
-}
-
-.planet-popup-title span {
-    display: block;
-    text-align: left;
-}
-
-/* =====================================
-   POPUP SCANLINE BACKGROUND
-===================================== */
-
-.leaflet-popup.genesis-planet-popup .leaflet-popup-content {
-    background-color: rgba(18, 25, 33, .97);
-
-    background-image:
-        repeating-linear-gradient(
-            to bottom,
-            rgba(180,205,220,.035) 0px,
-            rgba(180,205,220,.035) 1px,
-            transparent 1px,
-            transparent 4px
-        );
-
-    border: 1px solid rgba(175,195,210,.35);
-    border-radius: 3px;
-    box-shadow:
-        inset 0 0 18px rgba(0,0,0,.3),
-        0 4px 14px rgba(0,0,0,.25);
 }
 
 /* =====================================
@@ -307,10 +277,29 @@
 ===================================== */
 
 .planet-popup-content {
-    padding: 0 8px 8px;
+    max-height: 350px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #bfc5cc #050505;
+
+    padding: 8px 12px;
     color: #e4e8ec;
     font-size: 14px;
     line-height: 1.7;
+
+    background-color: rgba(18, 25, 33, .97);
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(180,205,220,.035) 0px,
+            rgba(180,205,220,.035) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+
+    border: 1px solid rgba(175,195,210,.35);
+    border-radius: 3px;
+    box-shadow: inset 0 0 18px rgba(0,0,0,.3);
 }
 
 .planet-popup-content p {
@@ -333,7 +322,6 @@
     color: #ffffff;
     border-bottom-color: #ffffff;
 }
-
 
 /* =====================================
    POPUP IMAGES
@@ -429,22 +417,22 @@
    POPUP SCROLLBAR
 ===================================== */
 
-.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar {
+.planet-popup-content::-webkit-scrollbar {
     width: 5px;
 }
 
-.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar-track {
+.planet-popup-content::-webkit-scrollbar-track {
     background: #050505;
     border-radius: 6px;
 }
 
-.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar-thumb {
+.planet-popup-content::-webkit-scrollbar-thumb {
     background: #8f969d;
     border-radius: 6px;
     border: 1px solid #111;
 }
 
-.leaflet-popup.genesis-planet-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+.planet-popup-content::-webkit-scrollbar-thumb:hover {
     background: #bfc5cc;
 }
 
@@ -575,8 +563,7 @@
 
     .planet-popup-title {
         font-size: 15px;
-        margin-left: 10px;
-        margin-right: 10px;
+        max-width: 100%;
     }
 
 }
@@ -992,6 +979,19 @@ function createPoiIcon(priority) {
     });
 }
 
+/* =====================================
+   POPUP IMAGE POSITION
+===================================== */
+
+function getPopupImagePosition(system) {
+
+    const position =
+        (system.imagePosition || "left").toLowerCase();
+
+    return ["left", "right", "center"].includes(position)
+        ? position
+        : "left";
+}
 
 /* =====================================
    BUILD POPUP IMAGE
@@ -1000,14 +1000,6 @@ function createPoiIcon(priority) {
 function buildPopupImage(system) {
 
     if(!system.image) return "";
-
-    const allowedPositions = ["left", "right", "center"];
-
-    const position = allowedPositions.includes(
-        (system.imagePosition || "left").toLowerCase()
-    )
-        ? (system.imagePosition || "left").toLowerCase()
-        : "left";
 
     return `
         <div class="planet-popup-image-wrap">
@@ -1023,7 +1015,7 @@ function buildPopupImage(system) {
         </div>
     `;
 }
-   
+
 /* =====================================
    BUILD WORLD LIST
 ===================================== */
@@ -1146,19 +1138,24 @@ function buildWorldList(system) {
 
     /* NO WORLD LIST */
 
-    return `
+    if(system.link) {
 
-        <p>
-            <a
-                href="${system.link}"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                View Wookieepedia
-            </a>
-        </p>
+        return `
 
-    `;
+            <p>
+                <a
+                    href="${system.link}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Wookieepedia
+                </a>
+            </p>
+
+        `;
+    }
+
+    return "";
 }
 
 /* =====================================
@@ -1202,7 +1199,9 @@ systems.forEach(system => {
 
             planetClickSFX.currentTime = 0;
 
-            planetClickSFX.play();
+            planetClickSFX.play().catch(error => {
+                console.warn("Planet click sound failed:", error);
+            });
 
         }
 
@@ -1232,18 +1231,17 @@ systems.forEach(system => {
                 ${system.affiliation || "Neutral"}
             </p>
 
+            <div class="planet-popup-intro image-${system.image ? getPopupImagePosition(system) : "none"}">
 
-<div class="planet-popup-intro image-${system.image ? (system.imagePosition || "left") : "none"}">
+                ${buildPopupImage(system)}
 
-    ${buildPopupImage(system)}
+                ${
+                    system.description
+                        ? `<p>${system.description}</p>`
+                        : ""
+                }
 
-    ${
-        system.description
-            ? `<p>${system.description}</p>`
-            : ""
-    }
-
-</div>
+            </div>
 
             ${buildWorldList(system)}
 
@@ -1253,7 +1251,7 @@ systems.forEach(system => {
 
         className: "genesis-planet-popup",
         maxWidth: 360,
-        minWidth: 280,
+        minWidth: 240,
         maxHeight: 400,
         autoPan: true
 
