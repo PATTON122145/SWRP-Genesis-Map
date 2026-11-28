@@ -14150,6 +14150,24 @@ link:
 "https://starwars.fandom.com/wiki/Vykos"
 
 },
+
+{
+
+name:"Walin'or System",
+
+x:3077,
+
+y:2271,
+    
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Walin%27or_system/Legends"
+
+},
     
 {
 
