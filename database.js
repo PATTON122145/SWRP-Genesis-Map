@@ -10,7 +10,7 @@ y:2612,
 
 description:
 
-"",
+"An Outer Rim planet and homeworld of the reptilian Aa'aa.",
 
 link:
 
@@ -26,9 +26,11 @@ x:3294,
 
 y:2556,
 
+image:"https://i.imgur.com/rsiphmc.png",
+
 description:
 
-"",
+"A remote, sparsely populated desert world in the Outer Rim Territories, Abafar is dominated by a vast, featureless expanse known as the Void. Its unusual surface and atmospheric conditions obscure shadows, tracks, and even the sun, making navigation across its barren landscape exceptionally difficult. Despite its inhospitable environment, Abafar possesses valuable deposits of volatile rhydonium, attracting mining operations and commercial settlements such as Pons Ora.",
 
 link:
 
