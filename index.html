@@ -151,7 +151,6 @@
 
 /* =====================================
    PLANET POPUPS
-   GENESIS TIMELINE DESIGN
 ===================================== */
 
 .leaflet-popup.genesis-planet-popup {
@@ -250,6 +249,42 @@
     box-shadow:
         inset 0 0 18px rgba(0,0,0,.3),
         0 4px 14px rgba(0,0,0,.25);
+}
+
+/* =====================================
+   AUREBESH FONT
+===================================== */
+
+@font-face {
+    font-family: 'Aurebesh';
+    src: url('https://raw.githubusercontent.com/PATTON122145/SWRP-Genesis-Map/main/assets/AurebeshAF-Canon.otf')
+         format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =====================================
+   POPUP TITLE TEXT
+===================================== */
+
+.planet-popup-title .planet-name {
+    display: block;
+    font-size: 17px;
+    line-height: 1.15;
+}
+
+.planet-popup-title .aurebesh-subtitle {
+    display: block;
+    margin-top: 3px;
+
+    font-family: 'Aurebesh', sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+    color: rgba(23,32,41,.75);
 }
 
 /* =====================================
@@ -1178,7 +1213,8 @@ systems.forEach(system => {
     .bindPopup(`
 
         <div class="planet-popup-title">
-            <span>${system.name}</span>
+            <span class="planet-name">${system.name}</span>
+            <span class="aurebesh-subtitle" aria-hidden="true">${system.name}</span>
         </div>
 
         ${system.aka ? `
