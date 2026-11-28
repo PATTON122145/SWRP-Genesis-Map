@@ -966,9 +966,9 @@ link:
 
 name:"Aquaris",
 
-x:3347,
+x:3306,
 
-y:2286,
+y:2264,
 
 description:
 
@@ -2080,6 +2080,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Boonta/Legends"
+
+},
+
+{
+
+name:"Boordii",
+
+x:3287,
+
+y:2287,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Boordii"
 
 },
     
@@ -10843,20 +10861,39 @@ link:
 },
    
 {
+    type:"system",
 
-name:"Ploo II",
+    name:"Ploo System",
 
-x:3243,
+    x:3243,
 
-y:2296,
+    y:2296,
 
-description:
+    description:"",
 
-"",
+    worldGroups:[
 
-link:
+        {
 
-"https://starwars.fandom.com/wiki/Ploo_II/Legends"
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Ploo II",
+                    link:"https://starwars.fandom.com/wiki/Ploo_II/Legends"
+                },
+
+                {
+                    name:"Ploo IV",
+                    link:"https://starwars.fandom.com/wiki/Ploo_IV/Legends"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
@@ -12074,6 +12111,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Sernpidal/Legends"
+
+},
+
+{
+
+name:"Serroco",
+
+x:3276,
+
+y:2304,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Serroco"
 
 },
 
