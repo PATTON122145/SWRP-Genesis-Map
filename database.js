@@ -10537,6 +10537,24 @@ link:
 
 {
 
+name:"Pallaxides",
+
+x:3214,
+
+y:2360,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Pallaxides"
+
+},
+
+{
+
 name:"Pammant",
 
 x:4078,
