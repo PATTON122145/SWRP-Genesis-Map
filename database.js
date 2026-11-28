@@ -14423,6 +14423,24 @@ link:
 "https://starwars.fandom.com/wiki/Vuchelle"
 
 },
+
+{
+
+name:"Vulta",
+
+x:3256,
+
+y:2322,
+    
+description:
+
+"Vulta is a humid Mid Rim world.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Vulta"
+
+},
     
 {
 
