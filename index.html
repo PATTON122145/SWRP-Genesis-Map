@@ -203,6 +203,57 @@
 }
 
 /* =====================================
+   LAYER / OVERLAY CONTROL
+===================================== */
+
+.leaflet-control-layers {
+    background: rgba(10,14,18,.96) !important;
+    color: #dce8ef !important;
+    border: 1px solid #00c3ff !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 9px rgba(0,195,255,.25) !important;
+    font-family: "Courier New", monospace !important;
+    font-size: 11px !important;
+}
+
+.leaflet-control-layers-toggle {
+    width: 30px !important;
+    height: 30px !important;
+    background-color: #111 !important;
+    background-size: 20px 20px !important;
+    border-radius: 0 !important;
+}
+
+.leaflet-control-layers-expanded {
+    padding: 9px 12px 9px 9px !important;
+}
+
+.leaflet-control-layers-list {
+    margin-bottom: 0 !important;
+}
+
+.leaflet-control-layers-separator {
+    border-top: 1px solid rgba(0,195,255,.35) !important;
+    margin: 7px 0 !important;
+}
+
+.leaflet-control-layers label {
+    display: block;
+    margin: 5px 0;
+    color: #dce8ef !important;
+    cursor: pointer;
+}
+
+.leaflet-control-layers label:hover {
+    color: #00c3ff !important;
+}
+
+.leaflet-control-layers input {
+    accent-color: #00c3ff;
+    margin-right: 6px;
+}
+
+/* =====================================
    COORDINATE HUD
 ===================================== */
 
@@ -752,31 +803,11 @@ L.control.zoom({
 ===================================== */
 
 L.imageOverlay(
-    "https://raw.githubusercontent.com/PATTON122145/SWRP-Genesis-Map/main/assets/genesis-map-v3.1.png",
+    "genesis-map-v0-0-1.png",
     bounds
 ).addTo(map);
 
 map.fitBounds(bounds);
-
-/* =====================================
-   COORDINATE HUD
-===================================== */
-
-const coordinateHUD =
-    document.getElementById("coordinateHUD");
-
-map.on("mousemove", function(e) {
-
-    const x = Math.round(e.latlng.lng);
-    const y = Math.round(e.latlng.lat);
-
-    const gridCoordinate =
-        getGridCoordinate(x, y);
-
-    coordinateHUD.innerHTML =
-        `X: ${x} | Y: ${y} | GRID: ${gridCoordinate}`;
-
-});
 
 /* =====================================
    GALACTIC GRID SETTINGS
@@ -806,14 +837,40 @@ const GRID_SIZE_Y =
     GRID_HEIGHT / GRID_ROWS;
 
 /* =====================================
+   COORDINATE HUD
+===================================== */
+
+const coordinateHUD =
+    document.getElementById("coordinateHUD");
+
+map.on("mousemove", function(e) {
+
+    const x = Math.round(e.latlng.lng);
+    const y = Math.round(e.latlng.lat);
+
+    const gridCoordinate =
+        getGridCoordinate(x, y);
+
+    coordinateHUD.innerHTML =
+        `X: ${x} | Y: ${y} | GRID: ${gridCoordinate}`;
+
+});
+
+/* =====================================
    GRID LAYERS
 ===================================== */
 
-const gridLayer =
-    L.layerGroup().addTo(map);
+/* Individual grid layers */
 
-const gridLabelsLayer =
-    L.layerGroup().addTo(map);
+const gridLayer = L.layerGroup();
+const gridLabelsLayer = L.layerGroup();
+
+/* Combined overlay controlled by the layer menu */
+
+const gridOverlayLayer = L.layerGroup([
+    gridLayer,
+    gridLabelsLayer
+]).addTo(map);
 
 /* =====================================
    GRID COLUMN LETTERS
@@ -999,14 +1056,14 @@ function updateGalaxyGrid() {
 
     if(zoom >= GRID_MIN_ZOOM_FOR_LABELS) {
 
-        if(!map.hasLayer(gridLabelsLayer)) {
-            gridLabelsLayer.addTo(map);
+        if(!gridOverlayLayer.hasLayer(gridLabelsLayer)) {
+            gridLabelsLayer.addTo(gridOverlayLayer);
         }
 
     } else {
 
-        if(map.hasLayer(gridLabelsLayer)) {
-            map.removeLayer(gridLabelsLayer);
+        if(gridOverlayLayer.hasLayer(gridLabelsLayer)) {
+            gridOverlayLayer.removeLayer(gridLabelsLayer);
         }
 
     }
@@ -1050,6 +1107,14 @@ const PRIORITY_SETTINGS = {
     }
 
 };
+
+/* =====================================
+   PLANET LAYERS
+===================================== */
+
+const majorPlanetsLayer = L.layerGroup().addTo(map);
+const standardPlanetsLayer = L.layerGroup().addTo(map);
+const minorPlanetsLayer = L.layerGroup().addTo(map);
 
 /* =====================================
    GET SYSTEM PRIORITY
@@ -1398,6 +1463,16 @@ systems.forEach(system => {
 
     system.priority = priority;
 
+    let targetLayer = minorPlanetsLayer;
+
+    if(priority === "high") {
+        targetLayer = majorPlanetsLayer;
+    }
+
+    if(priority === "medium") {
+        targetLayer = standardPlanetsLayer;
+    }
+
     system.marker = L.marker(
         [system.y, system.x],
         {
@@ -1405,7 +1480,7 @@ systems.forEach(system => {
         }
     )
 
-    .addTo(map)
+    .addTo(targetLayer)
 
     /* MARKER CLICK */
 
@@ -1472,6 +1547,28 @@ function updatePlanetLabels() {
 map.on("zoomend", updatePlanetLabels);
 
 updatePlanetLabels();
+
+/* =====================================
+   GALAXY OVERLAY CONTROL
+===================================== */
+
+const overlayLayers = {
+
+    "Gridlines": gridOverlayLayer,
+    "Major Planets": majorPlanetsLayer,
+    "Standard Planets": standardPlanetsLayer,
+    "Minor Planets": minorPlanetsLayer
+
+};
+
+L.control.layers(
+    null,
+    overlayLayers,
+    {
+        position: "topleft",
+        collapsed: true
+    }
+).addTo(map);
 
 /* =====================================
    SEARCHABLE WORLD NAMES
