@@ -4040,9 +4040,13 @@ x:3540,
 
 y:2719,
 
+image:"https://i.imgur.com/Bb8gGJe.png",
+
+imagePosition:"center",
+
 description:
 
-"",
+"Doniphon is a hilly Outer Rim world crisscrossed with rivers and plains. It was invaded by the Galactic Empire in 17 BBY, during the Empire's suppressions of rebel activity in the sector. An Imperial platoon succeeded in rooting out Doniphon's dissidents.",
 
 link:
 
@@ -12914,9 +12918,11 @@ x:3575,
 
 y:2705,
 
+image:"https://i.imgur.com/PjcORsn.png",
+
 description:
 
-"",
+"Telos IV, often called simply Telos, was an economic power base  considered vital to the survival of the Old Republic. During the Jedi Civil War, Telos's surface was devastated by orbital bombardment carried out by the Sith Empire. In 3955 BBY, Telos was chosen to undergo a Republic-sponsored restoration effort.",
 
 link:
 
