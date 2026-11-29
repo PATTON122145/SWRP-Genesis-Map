@@ -1635,14 +1635,16 @@ function selectSystem(system, playSound = false) {
    PLANET TOOLTIP SETTINGS
 ===================================== */
 
-function getPlanetTooltipOptions(system) {
+// IMPORTANT:
+// Every planet tooltip is permanent.
+// Zoom thresholds determine whether a tooltip is bound at all.
+// Once bound, Leaflet cannot dismiss it through hover/mouseout.
 
-    const priority =
-        getSystemPriority(system);
+function getPlanetTooltipOptions(system) {
 
     return {
 
-        permanent: priority === "high",
+        permanent: true,
 
         direction: "right",
 
@@ -1652,7 +1654,9 @@ function getPlanetTooltipOptions(system) {
 
         opacity: 1,
 
-        sticky: true
+        sticky: false,
+
+        interactive: false
 
     };
 
@@ -1695,8 +1699,8 @@ systems.forEach(system => {
     });
 
     // High-priority labels are always visible.
-    // Medium and low labels are bound only when their
-    // zoom threshold is reached.
+    // Medium and low labels are permanently visible
+    // only after their respective zoom thresholds.
 
     if(
         priority === "high" ||
@@ -2243,15 +2247,20 @@ document.addEventListener("click", function(e) {
 });
 
 /* =====================================
-   PLANET LABEL CONTROL
+   PLANET LABEL CONTROL — PERMANENT
 ===================================== */
 
-// High-priority labels remain permanently visible.
-// Medium and low-priority labels appear on hover,
-// but only after reaching their respective zoom levels.
+// Labels are permanently displayed once their zoom
+// threshold is reached. They are NOT hover tooltips.
 //
-// Tooltips are bound/unbound only when the zoom threshold
-// is crossed. They are never forcibly opened or closed.
+// High priority: always visible.
+// Medium priority: visible at zoom 0 and above.
+// Low priority: visible at zoom 1 and above.
+//
+// When zooming below a threshold, the tooltip is unbound.
+// When zooming back in, it is rebound as permanent: true.
+//
+// Mouseover and mouseout have no effect on label visibility.
 
 function updatePlanetLabels() {
 
@@ -2264,23 +2273,22 @@ function updatePlanetLabels() {
         const priority =
             getSystemPriority(system);
 
-        // High-priority labels are always displayed.
-        if(priority === "high") return;
-
         const settings =
             PRIORITY_SETTINGS[priority];
 
-        const shouldHaveTooltip =
+        const shouldShow =
+            priority === "high" ||
             zoom >= settings.labelMinZoom;
 
         const hasTooltip =
             system.tooltipBound === true;
 
-        // No change needed if the current state is correct.
-        if(shouldHaveTooltip === hasTooltip) return;
+        // Do nothing when the label is already in the correct state.
+        if(shouldShow === hasTooltip) return;
 
-        if(shouldHaveTooltip) {
+        if(shouldShow) {
 
+            // Bind a permanent tooltip.
             system.marker.bindTooltip(
                 system.name,
                 getPlanetTooltipOptions(system)
@@ -2290,6 +2298,7 @@ function updatePlanetLabels() {
 
         } else {
 
+            // Remove the label only when zooming below its threshold.
             system.marker.unbindTooltip();
 
             system.tooltipBound = false;
