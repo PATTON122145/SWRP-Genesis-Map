@@ -616,10 +616,10 @@ function territoryMergeFactionPolygons(features) {
     }
 }
 
-
 /* ============================================================
    9. FIXED FACTION LEGEND
    ============================================================ */
+
 
 function createTerritoryLegend(map) {
 
@@ -653,16 +653,49 @@ function createTerritoryLegend(map) {
 
         let html = `
             <div style="
-                font-weight: bold;
-                letter-spacing: 1px;
-                text-transform: uppercase;
-                font-size: 11px;
-                color: #a5cde5;
-                border-bottom: 1px solid rgba(142,187,216,0.3);
-                padding-bottom: 7px;
-                margin-bottom: 8px;
+                display: flex;
+                justify-content: center;
+                margin: -2px -4px 10px -4px;
             ">
-                Faction Territory
+                <div style="
+                    width: 100%;
+                    box-sizing: border-box;
+                    text-align: center;
+                    background: linear-gradient(
+                        90deg,
+                        #8ebbd8,
+                        #b9d9ec,
+                        #a5cde5
+                    );
+                    color: #172029;
+                    clip-path: polygon(
+                        7% 0,
+                        93% 0,
+                        100% 100%,
+                        0 100%
+                    );
+                    padding: 7px 12px 8px;
+                ">
+                    <div style="
+                        font-family: 'Russo One', sans-serif;
+                        font-size: 15px;
+                        letter-spacing: 0.5px;
+                        text-transform: uppercase;
+                        line-height: 1.2;
+                    ">
+                        Faction Territory
+                    </div>
+
+                    <div style="
+                        font-family: 'Aurebesh', sans-serif;
+                        font-size: 9px;
+                        letter-spacing: 1px;
+                        margin-top: 3px;
+                        opacity: 0.8;
+                    ">
+                        Faction Territory
+                    </div>
+                </div>
             </div>
         `;
 
@@ -707,7 +740,6 @@ function createTerritoryLegend(map) {
 
     return legend;
 }
-
 
 /* ============================================================
    10. MAIN INITIALIZATION
