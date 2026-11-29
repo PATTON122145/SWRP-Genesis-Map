@@ -5,12 +5,8 @@
 const hyperlanes = [
     {
         name: "Veragi Trade Route",
-        systems: [
-            "Ahakista",
-            "Dantooine",
-            "Sinsang",
-            "Anx Minor"
-        ],
+        from: "Ahakista",
+        to: "Dantooine",
         type: "major",
         bend: 0.18
     }
