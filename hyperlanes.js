@@ -24,9 +24,7 @@ const hyperlanes = [
         type: "minor",
         bend: 0.18
     }
-];
 
-const hyperlanes = [
     {
         name: "Shaltin Tunnels",
         systems: [
