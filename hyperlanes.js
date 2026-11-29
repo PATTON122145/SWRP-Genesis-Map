@@ -8,7 +8,7 @@ const hyperlanes = [
             "Sinsang",
             "Anx Minor"
         ],
-        type: "major",
+        type: "minor",
         bend: 0.18
     }
 ];
