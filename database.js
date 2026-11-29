@@ -1615,13 +1615,17 @@ x:2830,
 
 y:2815,
 
+image:"https://i.imgur.com/BSGR6yM.png",
+
+imagePostion:"center",
+
 affiliation:
     
 "Fel Empire",
     
 description:
 
-"Capital of the Fel Empire",
+"Bastion is an industrialized world in the Braxant sector of the Outer Rim Territories, situated along the Braxant Run. Originally known as Sartinaynian, the temperate planet became the capital of the Imperial Remnant and later the seat of the Fel Empire, developing into one of the most heavily fortified worlds in the galaxy. Although devastated during the Yuuzhan Vong invasion, Bastion was eventually rebuilt and restored to its position as the heart of Imperial power. Following the dissolution of the Galactic Federation Triumvirate, Empress Fel returned to Bastion, reestablishing the planet as the center of Imperial authority.",
 
 link:
 
