@@ -3,12 +3,6 @@
    GENESIS GALACTIC MAP
    ORGANIC FACTION TERRITORIES
    ------------------------------------------------------------
-   Four factions:
-   - Fel Empire
-   - Galactic Alliance
-   - New Jedi Order
-   - One Sith
-
    RULES:
    1. Only faction-affiliated systems generate territory.
    2. Neutral POI coordinates are protected by the original
@@ -656,51 +650,51 @@ function createTerritoryLegend(map) {
 
 
         let html = `
-            <div style="
-                display: flex;
-                justify-content: center;
-                margin: -2px -4px 10px -4px;
-            ">
-                <div style="
-                    width: 100%;
-                    box-sizing: border-box;
-                    text-align: center;
-                    background: linear-gradient(
-                        90deg,
-                        #8ebbd8,
-                        #b9d9ec,
-                        #a5cde5
-                    );
-                    color: #172029;
-                    clip-path: polygon(
-                        7% 0,
-                        93% 0,
-                        100% 100%,
-                        0 100%
-                    );
-                    padding: 7px 12px 8px;
-                ">
-                    <div style="
-                        font-family: 'Russo One', sans-serif;
-                        font-size: 15px;
-                        letter-spacing: 0.5px;
-                        text-transform: uppercase;
-                        line-height: 1.2;
-                    ">
-                        Faction Territory
-                    </div>
+<div style="
+    display: flex;
+    justify-content: flex-start;
+    margin: -2px -4px 10px -4px;
+">
+    <div style="
+        width: 100%;
+        box-sizing: border-box;
+        text-align: left;
+        background: linear-gradient(
+            90deg,
+            #8ebbd8,
+            #b9d9ec,
+            #a5cde5
+        );
+        color: #172029;
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            94% 100%,
+            0 100%
+        );
+        padding: 7px 12px 8px;
+    ">
+        <div style="
+            font-family: 'Russo One', sans-serif;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        ">
+            Faction Territory
+        </div>
 
-                    <div style="
-                        font-family: 'Aurebesh', sans-serif;
-                        font-size: 9px;
-                        letter-spacing: 1px;
-                        margin-top: 3px;
-                        opacity: 0.8;
-                    ">
-                        Faction Territory
-                    </div>
-                </div>
-            </div>
+        <div style="
+            font-family: 'Aurebesh', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 3px;
+            opacity: 0.8;
+        ">
+            Faction Territory
+        </div>
+    </div>
+</div>
         `;
 
 
