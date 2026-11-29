@@ -92,6 +92,7 @@ const hyperlanes = [
             "Bandomeer System"
         ],
         type: "major",
+        color: "#F59E0B",
         bend: 0.18
     },
     
