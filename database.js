@@ -214,6 +214,7 @@ x:3125,
 y:2530,
 
 image:"https://i.imgur.com/qWxojGw.png",
+    
 imagePostion:"center",
 
 description:
@@ -229,13 +230,19 @@ link:
 {
     type:"system",
 
-    name:"Ageda System",
+    name:"Adega System",
 
     x:3806,
 
     y:2404,
 
-    description:"",
+    image:"https://i.imgur.com/ibEgRkC.png",
+
+    imagePostion:"center",
+
+    description:
+        
+    "Once a major center of Jedi activity, the Adega system was renowned as the original source of Adegan crystals, which were used in lightsaber construction for thousands of years before the discovery of Ilum. Its third planet, Ossus, served as one of the Jedi Order's most important ancient strongholds and repositories of knowledge. Darth Krayt's sabotage of the Ossus Project catalyzed the Sith-Imperial war. In 137 ABY, the One Sith purged the Jedi temple on Ossus, slaughtering many of the temple's inhabitants.",
 
     worldGroups:[
 
