@@ -885,7 +885,7 @@
 <script src="database.js"></script>
 <script src="hyperlanes.js"></script>
 <script src="territories.js"></script>
-   
+
 <script>
 
 /* =====================================
@@ -1632,6 +1632,33 @@ function selectSystem(system, playSound = false) {
 }
 
 /* =====================================
+   PLANET TOOLTIP SETTINGS
+===================================== */
+
+function getPlanetTooltipOptions(system) {
+
+    const priority =
+        getSystemPriority(system);
+
+    return {
+
+        permanent: priority === "high",
+
+        direction: "right",
+
+        offset: [10, 0],
+
+        className: "planetLabel",
+
+        opacity: 1,
+
+        sticky: true
+
+    };
+
+}
+
+/* =====================================
    CREATE SYSTEM MARKERS
 ===================================== */
 
@@ -1665,18 +1692,29 @@ systems.forEach(system => {
 
         selectSystem(system, true);
 
-    })
+    });
 
-    .bindTooltip(
-        system.name,
-        {
-            permanent: false,
-            direction: "right",
-            offset: [10, 0],
-            className: "planetLabel",
-            opacity: 1
-        }
-    );
+    // High-priority labels are always visible.
+    // Medium and low labels are bound only when their
+    // zoom threshold is reached.
+
+    if(
+        priority === "high" ||
+        map.getZoom() >= PRIORITY_SETTINGS[priority].labelMinZoom
+    ) {
+
+        system.marker.bindTooltip(
+            system.name,
+            getPlanetTooltipOptions(system)
+        );
+
+        system.tooltipBound = true;
+
+    } else {
+
+        system.tooltipBound = false;
+
+    }
 
 });
 
@@ -2208,6 +2246,13 @@ document.addEventListener("click", function(e) {
    PLANET LABEL CONTROL
 ===================================== */
 
+// High-priority labels remain permanently visible.
+// Medium and low-priority labels appear on hover,
+// but only after reaching their respective zoom levels.
+//
+// Tooltips are bound/unbound only when the zoom threshold
+// is crossed. They are never forcibly opened or closed.
+
 function updatePlanetLabels() {
 
     const zoom = map.getZoom();
@@ -2219,23 +2264,35 @@ function updatePlanetLabels() {
         const priority =
             getSystemPriority(system);
 
+        // High-priority labels are always displayed.
+        if(priority === "high") return;
+
         const settings =
             PRIORITY_SETTINGS[priority];
 
-        if(priority === "high") {
+        const shouldHaveTooltip =
+            zoom >= settings.labelMinZoom;
 
-            system.marker.openTooltip();
+        const hasTooltip =
+            system.tooltipBound === true;
 
-            return;
-        }
+        // No change needed if the current state is correct.
+        if(shouldHaveTooltip === hasTooltip) return;
 
-        if(zoom >= settings.labelMinZoom) {
+        if(shouldHaveTooltip) {
 
-            system.marker.openTooltip();
+            system.marker.bindTooltip(
+                system.name,
+                getPlanetTooltipOptions(system)
+            );
+
+            system.tooltipBound = true;
 
         } else {
 
-            system.marker.closeTooltip();
+            system.marker.unbindTooltip();
+
+            system.tooltipBound = false;
 
         }
 
