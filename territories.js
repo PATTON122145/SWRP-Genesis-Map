@@ -1,30 +1,17 @@
 /*
 ============================================================
- GENESIS - FACTION TERRITORIES
-============================================================
+GENESIS - FACTION TERRITORIES
+Organic territory generation with neutral/rival-world buffers.
 
- Reads the existing systems array from database.js.
+Reads the existing `systems` array from database.js.
+Database coordinates are [x, y]; Leaflet coordinates are [y, x].
 
- Each system with an affiliation is assigned to a faction.
- Territories are generated automatically from those systems.
-
- Coordinates:
-   Database: x, y
-   Leaflet:  [y, x]
-
- Optional:
-   TERRITORY_GROUPS can split one faction into multiple
-   disconnected territories or provide a custom boundary.
+Optional TERRITORY_GROUPS can split a faction into named regions
+or provide a manually drawn boundary in [x, y] coordinates.
 ============================================================
 */
 
-
-// ----------------------------------------------------------
-// CONFIGURATION
-// ----------------------------------------------------------
-
 const TERRITORY_CONFIG = {
-
     colors: {
         "Fel Empire": "#888888",
         "Galactic Alliance": "#4488CC",
@@ -34,843 +21,445 @@ const TERRITORY_CONFIG = {
 
     fallbackColor: "#8b8b8b",
 
-    padding: 150,
+    // Match these to the galaxy image dimensions.
+    mapWidth: 6000,
+    mapHeight: 3375,
 
-    singlePlanetRadius: 220,
+    // Smaller cells = smoother/more detailed borders, but more work.
+    cellSize: 40,
 
-    twoPlanetRadius: 170,
+    // Maximum distance a territory can extend from an affiliated system.
+    influenceRadius: 480,
+
+    // Keep a gap between territory and nearby non-affiliated systems.
+    neutralBuffer: 180,
+    rivalBuffer: 90,
+
+    // Preserve a small core around an affiliated system, even if a
+    // neutral/rival world is unusually close.
+    systemCoreRadius: 90,
 
     fillOpacity: 0.15,
-
     weight: 2,
-
-    smoothing: true
+    smoothingPasses: 2
 };
 
-
-// ----------------------------------------------------------
-// OPTIONAL TERRITORY GROUPS
-// ----------------------------------------------------------
-
 /*
-By default, all planets belonging to the same faction
-are grouped into one territory.
-
-Use this object when a faction needs multiple separate
-territory regions.
-
 Example:
-
 const TERRITORY_GROUPS = {
     "Fel Empire": [
         {
             name: "Fel Empire Core",
-            systems: [
-                "Bastion",
-                "Yaga Minor",
-                "Csilla"
-            ]
+            systems: ["Bastion", "Yaga Minor", "Csilla"]
         },
         {
             name: "Fel Empire Outer Territories",
-            systems: [
-                "Ord Trasi",
-                "Borosk"
-            ]
+            systems: ["Ord Trasi", "Borosk"]
         }
     ]
 };
 
-A system can only belong to one custom group.
-
-Any affiliated systems not assigned to a custom group
-will automatically be placed into a remaining group.
-
-Custom boundary coordinates use [x, y] format.
+A manual boundary can be added to any group:
+boundary: [[x1, y1], [x2, y2], [x3, y3], ...]
 */
 
-const TERRITORY_GROUPS = {
-
-};
-
-
-// ----------------------------------------------------------
-// MAIN INITIALIZER
-// ----------------------------------------------------------
+const TERRITORY_GROUPS = {};
 
 function initializeTerritories(map, systems) {
-
     if (typeof L === "undefined") {
         console.error("[Genesis Territories] Leaflet is unavailable.");
         return null;
     }
 
     if (!map || !Array.isArray(systems)) {
-        console.error(
-            "[Genesis Territories] Map or systems array unavailable."
-        );
+        console.error("[Genesis Territories] Map or systems array unavailable.");
         return L.featureGroup();
     }
 
     const territoryLayer = L.featureGroup();
-
     const factionNames = new Set();
-
     const systemLookup = new Map();
 
     systems.forEach(system => {
-
-        if (!system || !system.name) return;
-
-        systemLookup.set(
-            normalizeName(system.name),
-            system
-        );
-
+        if (system && system.name) {
+            systemLookup.set(normalizeName(system.name), system);
+        }
     });
-
-
-    // ------------------------------------------------------
-    // COLLECT SYSTEMS BY FACTION
-    // ------------------------------------------------------
 
     const factionSystems = {};
 
     systems.forEach(system => {
-
         if (!system || !system.affiliation) return;
+        if (typeof system.x !== "number" || typeof system.y !== "number") return;
 
-        if (
-            typeof system.x !== "number" ||
-            typeof system.y !== "number"
-        ) {
+        const faction = String(system.affiliation).trim();
+        if (!faction) return;
+
+        if (!factionSystems[faction]) factionSystems[faction] = [];
+        factionSystems[faction].push(system);
+        factionNames.add(faction);
+    });
+
+    Object.entries(factionSystems).forEach(([faction, planets]) => {
+        const customGroups = TERRITORY_GROUPS[faction];
+
+        if (!Array.isArray(customGroups) || customGroups.length === 0) {
+            addTerritory(faction, faction, planets, null);
             return;
         }
 
-        const faction = system.affiliation.trim();
+        const assigned = new Set();
 
-        if (!faction) return;
+        customGroups.forEach((group, index) => {
+            if (!group || !Array.isArray(group.systems)) return;
 
-        if (!factionSystems[faction]) {
-            factionSystems[faction] = [];
-        }
+            const groupPlanets = [];
 
-        factionSystems[faction].push(system);
+            group.systems.forEach(systemName => {
+                const key = normalizeName(systemName);
+                const system = systemLookup.get(key);
 
-        factionNames.add(faction);
-
-    });
-
-
-    // ------------------------------------------------------
-    // BUILD TERRITORY GROUPS
-    // ------------------------------------------------------
-
-    Object.entries(factionSystems).forEach(
-        ([faction, planets]) => {
-
-            const customGroups = TERRITORY_GROUPS[faction];
-
-            if (!Array.isArray(customGroups) || customGroups.length === 0) {
-
-                addTerritory(
-                    faction,
-                    faction,
-                    planets
-                );
-
-                return;
-            }
-
-            const assignedSystems = new Set();
-
-            customGroups.forEach((group, index) => {
-
-                if (!group || !Array.isArray(group.systems)) return;
-
-                const groupPlanets = [];
-
-                group.systems.forEach(systemName => {
-
-                    const key = normalizeName(systemName);
-                    const system = systemLookup.get(key);
-
-                    if (!system) {
-                        console.warn(
-                            `[Genesis Territories] Could not find system: ${systemName}`
-                        );
-                        return;
-                    }
-
-                    if (system.affiliation !== faction) {
-                        console.warn(
-                            `[Genesis Territories] ${systemName} does not belong to ${faction}.`
-                        );
-                        return;
-                    }
-
-                    if (assignedSystems.has(key)) return;
-
-                    assignedSystems.add(key);
-                    groupPlanets.push(system);
-
-                });
-
-                if (groupPlanets.length > 0) {
-
-                    addTerritory(
-                        faction,
-                        group.name || `${faction} ${index + 1}`,
-                        groupPlanets,
-                        group.boundary
-                    );
-
+                if (!system) {
+                    console.warn(`[Genesis Territories] System not found: ${systemName}`);
+                    return;
                 }
 
+                if (String(system.affiliation || "").trim() !== faction) {
+                    console.warn(`[Genesis Territories] ${systemName} is not affiliated with ${faction}.`);
+                    return;
+                }
+
+                if (assigned.has(key)) return;
+                assigned.add(key);
+                groupPlanets.push(system);
             });
 
-
-            // Include any planets not assigned to a custom group
-            const remainingPlanets = planets.filter(system =>
-                !assignedSystems.has(normalizeName(system.name))
-            );
-
-            if (remainingPlanets.length > 0) {
-
+            if (groupPlanets.length) {
                 addTerritory(
                     faction,
-                    `${faction} - Remaining Territory`,
-                    remainingPlanets
+                    group.name || `${faction} ${index + 1}`,
+                    groupPlanets,
+                    group.boundary || null
                 );
-
             }
+        });
 
+        const remaining = planets.filter(system =>
+            !assigned.has(normalizeName(system.name))
+        );
+
+        if (remaining.length) {
+            addTerritory(faction, `${faction} - Remaining Territory`, remaining, null);
         }
-    );
-
-
-    // ------------------------------------------------------
-    // CREATE A TERRITORY
-    // ------------------------------------------------------
+    });
 
     function addTerritory(faction, name, planets, manualBoundary) {
+        if (!planets || !planets.length) return;
 
-        if (!planets || planets.length === 0) return;
+        const color = TERRITORY_CONFIG.colors[faction] || TERRITORY_CONFIG.fallbackColor;
+        let polygons = [];
 
-        const color =
-            TERRITORY_CONFIG.colors[faction] ||
-            TERRITORY_CONFIG.fallbackColor;
-
-        let boundary;
-
-        // A manually supplied boundary takes priority
-        if (
-            Array.isArray(manualBoundary) &&
-            manualBoundary.length >= 3
-        ) {
-
-            boundary = manualBoundary.map(point => ({
-                x: point[0],
-                y: point[1]
-            }));
-
+        if (Array.isArray(manualBoundary) && manualBoundary.length >= 3) {
+            polygons = [{
+                outer: manualBoundary.map(point => ({ x: point[0], y: point[1] })),
+                holes: []
+            }];
         } else {
+            const ownKeys = new Set(planets.map(p => normalizeName(p.name)));
+            const blockers = systems.filter(system =>
+                system &&
+                typeof system.x === "number" &&
+                typeof system.y === "number" &&
+                !ownKeys.has(normalizeName(system.name))
+            );
 
-            const points = planets.map(system => ({
-                x: system.x,
-                y: system.y
-            }));
-
-            boundary = generateBoundary(points);
-
+            polygons = generateOrganicRegions(planets, blockers);
         }
 
-        if (!boundary || boundary.length < 3) return;
+        polygons.forEach(region => {
+            const rings = [region.outer, ...(region.holes || [])]
+                .map(ring => ring.map(point => [point.y, point.x]));
 
-        const leafletCoordinates = boundary.map(point => [
-            point.y,
-            point.x
-        ]);
+            if (!rings.length || rings[0].length < 4) return;
 
-        const polygon = L.polygon(leafletCoordinates, {
+            const polygon = L.polygon(rings, {
+                color,
+                weight: TERRITORY_CONFIG.weight,
+                opacity: 0.9,
+                fillColor: color,
+                fillOpacity: TERRITORY_CONFIG.fillOpacity,
+                lineJoin: "round",
+                interactive: false
+            });
 
-            color: color,
-            weight: TERRITORY_CONFIG.weight,
+            polygon.options.faction = faction;
+            polygon.options.territoryName = name;
+            territoryLayer.addLayer(polygon);
+        });
+    }
 
-            opacity: 0.9,
+    function generateOrganicRegions(planets, blockers) {
+        const cfg = TERRITORY_CONFIG;
+        const step = cfg.cellSize;
+        const cols = Math.ceil(cfg.mapWidth / step);
+        const rows = Math.ceil(cfg.mapHeight / step);
+        const own = planets.map(p => ({ x: p.x, y: p.y }));
+        const other = blockers.map(p => ({
+            x: p.x,
+            y: p.y,
+            buffer: p.affiliation ? cfg.rivalBuffer : cfg.neutralBuffer
+        }));
 
-            fillColor: color,
-            fillOpacity: TERRITORY_CONFIG.fillOpacity,
+        const occupied = new Set();
 
-            lineJoin: "round",
-            interactive: false
+        for (let gy = 0; gy < rows; gy++) {
+            const cy = gy * step + step / 2;
+            if (cy > cfg.mapHeight) continue;
 
+            for (let gx = 0; gx < cols; gx++) {
+                const cx = gx * step + step / 2;
+                if (cx > cfg.mapWidth) continue;
+
+                let ownDistanceSq = Infinity;
+
+                for (const point of own) {
+                    const dx = cx - point.x;
+                    const dy = cy - point.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < ownDistanceSq) ownDistanceSq = d2;
+                }
+
+                if (ownDistanceSq > cfg.influenceRadius * cfg.influenceRadius) continue;
+
+                let blockerDistance = Infinity;
+                let blockerBuffer = 0;
+
+                for (const point of other) {
+                    const dx = cx - point.x;
+                    const dy = cy - point.y;
+                    const d2 = dx * dx + dy * dy;
+
+                    if (d2 < blockerDistance) {
+                        blockerDistance = d2;
+                        blockerBuffer = point.buffer;
+                    }
+                }
+
+                const ownDistance = Math.sqrt(ownDistanceSq);
+                const blockerDistanceLinear = Math.sqrt(blockerDistance);
+
+                const safelySeparated =
+                    ownDistance <= blockerDistanceLinear - blockerBuffer;
+
+                const insideSystemCore = ownDistance <= cfg.systemCoreRadius;
+
+                if (safelySeparated || insideSystemCore) {
+                    occupied.add(`${gx},${gy}`);
+                }
+            }
+        }
+
+        if (!occupied.size) return [];
+
+        return traceOccupiedCells(occupied, cols, rows, step);
+    }
+
+    /*
+    Convert the occupied grid cells into closed boundary loops.
+    Outer loops are clockwise; holes are counter-clockwise.
+    Holes are attached to their containing outer polygon.
+    */
+    function traceOccupiedCells(occupied, cols, rows, step) {
+        const edges = [];
+        const has = (x, y) =>
+            x >= 0 && y >= 0 && x < cols && y < rows &&
+            occupied.has(`${x},${y}`);
+
+        function addEdge(x1, y1, x2, y2) {
+            edges.push({ x1, y1, x2, y2, used: false });
+        }
+
+        occupied.forEach(key => {
+            const [gx, gy] = key.split(",").map(Number);
+            const x = gx * step;
+            const y = gy * step;
+            const right = Math.min((gx + 1) * step, TERRITORY_CONFIG.mapWidth);
+            const bottom = Math.min((gy + 1) * step, TERRITORY_CONFIG.mapHeight);
+
+            if (!has(gx, gy - 1)) addEdge(x, y, right, y);
+            if (!has(gx + 1, gy)) addEdge(right, y, right, bottom);
+            if (!has(gx, gy + 1)) addEdge(right, bottom, x, bottom);
+            if (!has(gx - 1, gy)) addEdge(x, bottom, x, y);
         });
 
-        polygon.options.faction = faction;
-        polygon.options.territoryName = name;
-
-        territoryLayer.addLayer(polygon);
-
-    }
-
-
-    // ------------------------------------------------------
-    // GENERATE TERRITORY BOUNDARIES
-    // ------------------------------------------------------
-
-    function generateBoundary(points) {
-
-        if (!points || points.length === 0) return [];
-
-        const uniquePoints = removeDuplicatePoints(points);
-
-        if (uniquePoints.length === 1) {
-
-            return createCircle(
-                uniquePoints[0],
-                TERRITORY_CONFIG.singlePlanetRadius
-            );
-
-        }
-
-        if (uniquePoints.length === 2) {
-
-            return createCapsule(
-                uniquePoints[0],
-                uniquePoints[1],
-                TERRITORY_CONFIG.twoPlanetRadius
-            );
-
-        }
-
-        let hull = concaveHull(uniquePoints);
-
-        if (!hull || hull.length < 3) {
-            hull = convexHull(uniquePoints);
-        }
-
-        hull = expandBoundary(
-            hull,
-            TERRITORY_CONFIG.padding
-        );
-
-        if (TERRITORY_CONFIG.smoothing) {
-            hull = smoothBoundary(hull);
-        }
-
-        return hull;
-
-    }
-
-
-    // ------------------------------------------------------
-    // CONCAVE HULL
-    // ------------------------------------------------------
-
-    function concaveHull(points) {
-
-        if (points.length < 4) {
-            return convexHull(points);
-        }
-
-        const sorted = [...points].sort((a, b) =>
-            a.x - b.x || a.y - b.y
-        );
-
-        const start = sorted[0];
-
-        let k = 3;
-
-        while (k <= sorted.length) {
-
-            const hull = [start];
-            const visited = new Set([pointKey(start)]);
-
-            let current = start;
-
-            let previous = {
-                x: start.x - 1,
-                y: start.y
-            };
-
-            let closed = false;
-            let failed = false;
-
-            let steps = 0;
-
-            while (steps < sorted.length * 3) {
-
-                steps++;
-
-                // Find nearby unvisited points, then prioritize
-                // the candidate that makes the strongest turn.
-                const candidates = sorted
-                    .filter(point => {
-
-                        const key = pointKey(point);
-
-                        return (
-                            !visited.has(key) ||
-                            (
-                                point === start &&
-                                visited.size === sorted.length
-                            )
-                        );
-
-                    })
-                    .map(point => ({
-
-                        point: point,
-
-                        distance: distance(current, point),
-
-                        angle: turnAngle(
-                            previous,
-                            current,
-                            point
-                        )
-
-                    }))
-                    .sort((a, b) => a.distance - b.distance)
-                    .slice(0, k)
-                    .sort((a, b) => b.angle - a.angle);
-
-                let next = null;
-
-                for (const candidate of candidates) {
-
-                    const point = candidate.point;
-
-                    if (
-                        createsIntersection(
-                            current,
-                            point,
-                            hull
-                        )
-                    ) {
-                        continue;
-                    }
-
-                    next = point;
-                    break;
-
-                }
-
-                if (!next) {
-                    failed = true;
-                    break;
-                }
-
-                if (next === start) {
-
-                    if (visited.size === sorted.length) {
-                        closed = true;
-                        break;
-                    }
-
-                    failed = true;
-                    break;
-
-                }
-
-                previous = current;
-                current = next;
-
-                hull.push(current);
-                visited.add(pointKey(current));
-
-            }
-
-            if (
-                closed &&
-                hull.length >= 3 &&
-                containsAllPoints(hull, sorted)
-            ) {
-                return hull;
-            }
-
-            if (!failed && hull.length >= sorted.length) {
-                return hull;
-            }
-
-            k++;
-
-        }
-
-        return convexHull(points);
-
-    }
-
-
-    // ------------------------------------------------------
-    // CONVEX HULL FALLBACK
-    // ------------------------------------------------------
-
-    function convexHull(points) {
-
-        const sorted = [...points].sort((a, b) =>
-            a.x - b.x || a.y - b.y
-        );
-
-        if (sorted.length <= 3) return sorted;
-
-        function cross(o, a, b) {
-
-            return (
-                (a.x - o.x) * (b.y - o.y) -
-                (a.y - o.y) * (b.x - o.x)
-            );
-
-        }
-
-        const lower = [];
-
-        for (const point of sorted) {
-
-            while (
-                lower.length >= 2 &&
-                cross(
-                    lower[lower.length - 2],
-                    lower[lower.length - 1],
-                    point
-                ) <= 0
-            ) {
-                lower.pop();
-            }
-
-            lower.push(point);
-
-        }
-
-        const upper = [];
-
-        for (let i = sorted.length - 1; i >= 0; i--) {
-
-            const point = sorted[i];
-
-            while (
-                upper.length >= 2 &&
-                cross(
-                    upper[upper.length - 2],
-                    upper[upper.length - 1],
-                    point
-                ) <= 0
-            ) {
-                upper.pop();
-            }
-
-            upper.push(point);
-
-        }
-
-        lower.pop();
-        upper.pop();
-
-        return lower.concat(upper);
-
-    }
-
-
-    // ------------------------------------------------------
-    // GEOMETRY HELPERS
-    // ------------------------------------------------------
-
-    function createCircle(center, radius) {
-
-        const points = [];
-
-        for (let i = 0; i < 16; i++) {
-
-            const angle = (Math.PI * 2 * i) / 16;
-
-            points.push({
-
-                x: center.x + Math.cos(angle) * radius,
-                y: center.y + Math.sin(angle) * radius
-
-            });
-
-        }
-
-        return points;
-
-    }
-
-
-    function createCapsule(a, b, radius) {
-
-        const points = [];
-
-        const angle = Math.atan2(
-            b.y - a.y,
-            b.x - a.x
-        );
-
-        for (let i = 0; i <= 8; i++) {
-
-            const theta =
-                angle - Math.PI / 2 +
-                (Math.PI * i) / 8;
-
-            points.push({
-
-                x: b.x + Math.cos(theta) * radius,
-                y: b.y + Math.sin(theta) * radius
-
-            });
-
-        }
-
-        for (let i = 0; i <= 8; i++) {
-
-            const theta =
-                angle + Math.PI / 2 +
-                (Math.PI * i) / 8;
-
-            points.push({
-
-                x: a.x + Math.cos(theta) * radius,
-                y: a.y + Math.sin(theta) * radius
-
-            });
-
-        }
-
-        return points;
-
-    }
-
-
-    function expandBoundary(points, padding) {
-
-        const center = {
-
-            x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
-
-            y: points.reduce((sum, point) => sum + point.y, 0) / points.length
-
-        };
-
-        return points.map(point => {
-
-            const dx = point.x - center.x;
-            const dy = point.y - center.y;
-
-            const length = Math.sqrt(dx * dx + dy * dy) || 1;
-
-            return {
-
-                x: point.x + (dx / length) * padding,
-                y: point.y + (dy / length) * padding
-
-            };
-
+        const outgoing = new Map();
+
+        edges.forEach((edge, index) => {
+            const key = vertexKey(edge.x1, edge.y1);
+            if (!outgoing.has(key)) outgoing.set(key, []);
+            outgoing.get(key).push(index);
         });
 
+        const loops = [];
+
+        edges.forEach((first, firstIndex) => {
+            if (first.used) return;
+
+            const ring = [];
+            let edgeIndex = firstIndex;
+            let guard = 0;
+
+            while (edgeIndex !== undefined && guard++ < edges.length + 5) {
+                const edge = edges[edgeIndex];
+                if (edge.used) break;
+
+                edge.used = true;
+                ring.push({ x: edge.x1, y: edge.y1 });
+
+                const endKey = vertexKey(edge.x2, edge.y2);
+                if (endKey === vertexKey(first.x1, first.y1)) {
+                    ring.push({ x: first.x1, y: first.y1 });
+                    break;
+                }
+
+                const candidates = (outgoing.get(endKey) || [])
+                    .filter(index => !edges[index].used);
+
+                edgeIndex = chooseNextEdge(edge, candidates, edges);
+            }
+
+            if (ring.length >= 5 && samePoint(ring[0], ring[ring.length - 1])) {
+                ring.pop();
+                const simplified = smoothRing(removeCollinearPoints(ring));
+                if (simplified.length >= 4) loops.push(simplified);
+            }
+        });
+
+        const outers = [];
+        const holes = [];
+
+        loops.forEach(ring => {
+            const area = signedArea(ring);
+            if (area > 0) outers.push({ outer: ring, holes: [] });
+            else holes.push(ring);
+        });
+
+        holes.forEach(hole => {
+            const sample = hole[0];
+            const container = outers.find(region => pointInPolygon(sample, region.outer));
+            if (container) container.holes.push(hole);
+        });
+
+        return outers;
     }
 
+    function chooseNextEdge(current, candidates, edges) {
+        if (!candidates.length) return undefined;
+        if (candidates.length === 1) return candidates[0];
 
-    function smoothBoundary(points) {
+        const inX = current.x2 - current.x1;
+        const inY = current.y2 - current.y1;
 
+        // At a shared corner, prefer a right turn, then straight, then left.
+        const rank = [Math.PI / 2, 0, 3 * Math.PI / 2, Math.PI];
+
+        let best = candidates[0];
+        let bestRank = Infinity;
+
+        candidates.forEach(index => {
+            const next = edges[index];
+            const outX = next.x2 - next.x1;
+            const outY = next.y2 - next.y1;
+            let angle = Math.atan2(inX * outY - inY * outX, inX * outX + inY * outY);
+            if (angle < 0) angle += Math.PI * 2;
+
+            let distance = Infinity;
+            rank.forEach((target, i) => {
+                const delta = Math.abs(angle - target);
+                const wrapped = Math.min(delta, Math.PI * 2 - delta);
+                if (wrapped < distance) distance = wrapped;
+            });
+
+            if (distance < bestRank) {
+                bestRank = distance;
+                best = index;
+            }
+        });
+
+        return best;
+    }
+
+    function removeCollinearPoints(points) {
         if (points.length < 4) return points;
-
-        const result = [];
-
-        for (let i = 0; i < points.length; i++) {
-
-            const current = points[i];
+        return points.filter((point, i) => {
+            const prev = points[(i - 1 + points.length) % points.length];
             const next = points[(i + 1) % points.length];
-
-            result.push({
-
-                x: current.x * 0.75 + next.x * 0.25,
-                y: current.y * 0.75 + next.y * 0.25
-
-            });
-
-            result.push({
-
-                x: current.x * 0.25 + next.x * 0.75,
-                y: current.y * 0.25 + next.y * 0.75
-
-            });
-
-        }
-
-        return result;
-
-    }
-
-
-    function removeDuplicatePoints(points) {
-
-        const seen = new Set();
-
-        return points.filter(point => {
-
-            const key = pointKey(point);
-
-            if (seen.has(key)) return false;
-
-            seen.add(key);
-
-            return true;
-
+            const cross = (point.x - prev.x) * (next.y - point.y) -
+                          (point.y - prev.y) * (next.x - point.x);
+            return Math.abs(cross) > 0.01;
         });
-
     }
 
-
-    function pointKey(point) {
-
-        return `${point.x},${point.y}`;
-
-    }
-
-
-    function normalizeName(name) {
-
-        return String(name).trim().toLowerCase();
-
-    }
-
-
-    function distance(a, b) {
-
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-
-        return Math.sqrt(dx * dx + dy * dy);
-
-    }
-
-
-    function turnAngle(previous, current, next) {
-
-        const ax = current.x - previous.x;
-        const ay = current.y - previous.y;
-
-        const bx = next.x - current.x;
-        const by = next.y - current.y;
-
-        let angle = Math.atan2(
-            ax * by - ay * bx,
-            ax * bx + ay * by
-        );
-
-        if (angle < 0) {
-            angle += Math.PI * 2;
-        }
-
-        return angle;
-
-    }
-
-
-    function createsIntersection(a, b, hull) {
-
-        if (hull.length < 2) return false;
-
-        for (let i = 0; i < hull.length - 2; i++) {
-
-            const c = hull[i];
-            const d = hull[i + 1];
-
-            if (segmentsIntersect(a, b, c, d)) {
-                return true;
+    function smoothRing(points) {
+        let result = points;
+        for (let pass = 0; pass < TERRITORY_CONFIG.smoothingPasses; pass++) {
+            const next = [];
+            for (let i = 0; i < result.length; i++) {
+                const a = result[i];
+                const b = result[(i + 1) % result.length];
+                next.push({
+                    x: a.x * 0.75 + b.x * 0.25,
+                    y: a.y * 0.75 + b.y * 0.25
+                });
+                next.push({
+                    x: a.x * 0.25 + b.x * 0.75,
+                    y: a.y * 0.25 + b.y * 0.75
+                });
             }
-
+            result = next;
         }
-
-        return false;
-
+        return result;
     }
 
-
-    function segmentsIntersect(a, b, c, d) {
-
-        function orientation(p, q, r) {
-
-            return (
-                (q.y - p.y) * (r.x - q.x) -
-                (q.x - p.x) * (r.y - q.y)
-            );
-
+    function signedArea(points) {
+        let area = 0;
+        for (let i = 0; i < points.length; i++) {
+            const a = points[i];
+            const b = points[(i + 1) % points.length];
+            area += a.x * b.y - b.x * a.y;
         }
-
-        const o1 = orientation(a, b, c);
-        const o2 = orientation(a, b, d);
-        const o3 = orientation(c, d, a);
-        const o4 = orientation(c, d, b);
-
-        return (
-            o1 * o2 < 0 &&
-            o3 * o4 < 0
-        );
-
+        return area / 2;
     }
-
-
-    function containsAllPoints(hull, points) {
-
-        return points.every(point =>
-            pointInPolygon(point, hull)
-        );
-
-    }
-
 
     function pointInPolygon(point, polygon) {
-
         let inside = false;
-
-        for (
-            let i = 0, j = polygon.length - 1;
-            i < polygon.length;
-            j = i++
-        ) {
-
+        for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
             const a = polygon[i];
             const b = polygon[j];
-
-            const intersects = (
-
-                (a.y > point.y) !== (b.y > point.y) &&
-
-                point.x <
-                ((b.x - a.x) * (point.y - a.y)) /
-                (b.y - a.y) +
-                a.x
-
-            );
-
-            if (intersects) {
-                inside = !inside;
-            }
-
+            const crosses = ((a.y > point.y) !== (b.y > point.y)) &&
+                (point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x);
+            if (crosses) inside = !inside;
         }
-
         return inside;
-
     }
 
+    function vertexKey(x, y) {
+        return `${x},${y}`;
+    }
 
-    // ------------------------------------------------------
-    // TERRITORY LEGEND
-    // ------------------------------------------------------
+    function samePoint(a, b) {
+        return a.x === b.x && a.y === b.y;
+    }
 
-    const legend = L.control({
-        position: "bottomright"
-    });
+    function normalizeName(name) {
+        return String(name).trim().toLowerCase();
+    }
+
+    // Legend
+    const legend = L.control({ position: "bottomright" });
 
     legend.onAdd = function () {
-
-        const container = L.DomUtil.create(
-            "div",
-            "genesis-territory-legend"
-        );
-
+        const container = L.DomUtil.create("div", "genesis-territory-legend");
         container.style.cssText = `
             display: none;
             background: rgba(10, 17, 25, 0.92);
@@ -886,9 +475,7 @@ function initializeTerritories(map, systems) {
         `;
 
         const heading = document.createElement("div");
-
         heading.textContent = "Faction Territory";
-
         heading.style.cssText = `
             font-weight: bold;
             letter-spacing: 0.5px;
@@ -896,82 +483,45 @@ function initializeTerritories(map, systems) {
             padding-bottom: 4px;
             border-bottom: 1px solid rgba(142, 187, 216, 0.3);
         `;
-
         container.appendChild(heading);
 
         [...factionNames].sort().forEach(faction => {
-
             const row = document.createElement("div");
-
-            row.style.cssText = `
-                display: flex;
-                align-items: center;
-                gap: 7px;
-                white-space: nowrap;
-            `;
+            row.style.cssText = "display:flex;align-items:center;gap:7px;white-space:nowrap;";
 
             const swatch = document.createElement("span");
-
-            const color =
-                TERRITORY_CONFIG.colors[faction] ||
-                TERRITORY_CONFIG.fallbackColor;
-
+            const color = TERRITORY_CONFIG.colors[faction] || TERRITORY_CONFIG.fallbackColor;
             swatch.style.cssText = `
-                display: inline-block;
-                width: 13px;
-                height: 13px;
-                flex: 0 0 13px;
-                background: ${color};
-                background: color-mix(in srgb, ${color} 20%, transparent);
-                border: 2px solid ${color};
-                box-sizing: border-box;
+                display:inline-block;width:13px;height:13px;flex:0 0 13px;
+                background:${color};background:rgba(255,255,255,0.08);
+                border:2px solid ${color};box-sizing:border-box;
             `;
 
             const label = document.createElement("span");
             label.textContent = faction;
-
             row.appendChild(swatch);
             row.appendChild(label);
-
             container.appendChild(row);
-
         });
 
         L.DomEvent.disableClickPropagation(container);
-
         return container;
-
     };
 
     legend.addTo(map);
-
     const legendElement = legend.getContainer();
 
-    if (legendElement) {
-        legendElement.style.display = "none";
-    }
-
     territoryLayer.on("add", () => {
-
-        if (legendElement) {
-            legendElement.style.display = "block";
-        }
-
+        if (legendElement) legendElement.style.display = "block";
     });
 
     territoryLayer.on("remove", () => {
-
-        if (legendElement) {
-            legendElement.style.display = "none";
-        }
-
+        if (legendElement) legendElement.style.display = "none";
     });
 
-
     console.log(
-        `[Genesis Territories] Generated ${territoryLayer.getLayers().length} territory regions.`
+        `[Genesis Territories] Generated ${territoryLayer.getLayers().length} territory shapes.`
     );
 
     return territoryLayer;
-
 }
