@@ -3403,6 +3403,10 @@ x:2948,
 
 y:2010,
 
+affiliation:
+
+"Galactic Alliance",
+
 image:"https://i.imgur.com/wi4Cd1j.jpeg",
 
 description:
@@ -4885,6 +4889,10 @@ aka:"Ixigol",
 x:2202,
 
 y:2293,
+
+affiliation:
+
+"One Sith",
 
 description:
 
@@ -14723,6 +14731,10 @@ link:
     x:3500,
 
     y:2493,
+
+    affiliation:
+
+    "New Jedi Order",
 
     description:"",
 
