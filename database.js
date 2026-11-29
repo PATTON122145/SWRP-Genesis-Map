@@ -3194,6 +3194,24 @@ link:
 "https://starwars.fandom.com/wiki/The_Cometwash"
 
 },
+
+{
+
+name:"Comkin V",
+
+x:3200,
+
+y:2282,
+
+description:
+
+"Comkin V is a tropical Inner Rim planet known for is blue seas, deep green tropics, and small patches of arctic ice.",
+
+link:
+
+"https://starwars.fandom.com/wiki/The_Cometwash"
+
+},
     
 {
 
@@ -3259,9 +3277,13 @@ x:3377,
 
 y:2318,
 
+image:"https://i.imgur.com/nEvxEmv.png",
+
+affiliation:"Mandalorian Clans",
+
 description:
 
-"",
+"Like the rest of the Mandalore sector, Concord Dawn is frontier country, covered in jungles, forests, deserts and plains. The planet was principally an agricultural world.",
 
 link:
 
@@ -8191,7 +8213,7 @@ link:
 
     y:2416,
 
-    description:"",
+    description:"The Krinemonen system contains a gas giant of the same name, as well as the notable oceanic moon Krinemonen III. The moon supports a ring of shipyards which manufactures cruisers.",
 
     worldGroups:[
 
@@ -8220,6 +8242,24 @@ link:
         }
 
     ]
+
+},
+
+{
+
+name:"Kroctar",
+
+x:3231,
+
+y:2260,
+    
+description:
+
+"Kroctar is the homeworld of the Kroctari, and the capital and merchant center of the Shataum sector.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Kroctar"
 
 },
 
@@ -8930,22 +8970,54 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Mandalore",
+    name:"Mandalore System",
 
-priority:"high",
+    priority:"high",
 
-x:3389,
+    x:3389,
 
-y:2349,
-    
-description:
+    y:2349,
 
-"",
+    image:"https://i.imgur.com/c5xELVo.png",
 
-link:
+    affiliation:"Mandalorian Clans",
 
-"https://starwars.fandom.com/wiki/Mandalore/Legends"
+    description:"Mandalore, also known as Mand'alor, is the homeworld of the Mandalorians, a fearsome warrior clan-based people. The planet was heavily bombed in the Night of a Thousand Tears by the Empire during the Great Purge of Mandalore. Millions of Mandalorians were killed and the planet was thought to be uninhabitable. The fusion bombs and fusion rays used in the Purge crystallized the surface of the planet, turning the sand to glass and trinitite. During the New Republic Era, the Mandalorians were able to defeat the occupying Imperial Remnant and reclaim their homeworld.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Mandalore",
+                    link:"https://starwars.fandom.com/wiki/Mandalore/Legends",
+
+                    moons:[
+
+                        {
+                            name:"Concordia",
+                            link:"https://starwars.fandom.com/wiki/Concordia/Legends"
+                        },
+
+                        {
+                            name:"Mesumika",
+                            link:"https://starwars.fandom.com/wiki/Mesumika/Legends"
+                        }
+
+                    ]
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
 
@@ -13234,9 +13306,11 @@ x:3335,
 
 y:2270,
 
+image:"https://i.imgur.com/xZYzI09.png",
+
 description:
 
-"",
+"Thustra is a mountainous planet in the Expansion Region and homeworld of the Sephi. During the Clone Wars, Thustra betrayed the Republic and seceded, siding with the Confederacy.",
 
 link:
 
