@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -880,9 +881,20 @@
 
 </div>
 
+<!-- =====================================
+     EXTERNAL LIBRARIES AND DATA
+===================================== -->
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script src="database.js"></script>
 <script src="hyperlanes.js"></script>
+
+<!-- Turf.js geometry library -->
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+
+<!-- Territory engine and configuration -->
+<script src="territory-logic.js"></script>
 <script src="territories.js"></script>
 
 <script>
@@ -2310,8 +2322,13 @@ updatePlanetLabels();
    GALAXY OVERLAY CONTROL
 ===================================== */
 
-const territoryLayer = initializeTerritories(map, systems);
-   
+// Build faction territories using the assignments in territories.js.
+const territoryLayer = initializeTerritories(
+    map,
+    systems,
+    territoryGroups
+);
+
 const overlayLayers = {
 
     "Gridlines": gridOverlayLayer,
@@ -2325,7 +2342,7 @@ const overlayLayers = {
     "Major Hyperlanes": majorHyperlanesLayer,
 
     "Minor Hyperlanes": minorHyperlanesLayer,
-   
+
     "Faction Territory": territoryLayer
 
 };
