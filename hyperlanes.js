@@ -3,10 +3,24 @@ const hyperlanes = [
     {
         name: "Veragi Trade Route",
         systems: [
+            "Vinsoth"
+            "Salin"
+            "Ciutric"
+            "Corvis Minor System"
+            "Argazda"
+            "Bimmiel"
+            "Birgis"
+            "Seline"
+            "Sernpidal"
+            "Veragi System"
+            "Trassitan"
+            "Equanus"
+            "Dubrillion"
             "Ahakista",
             "Dantooine",
             "Sinsang",
             "Anx Minor"
+            "Ord Trasi"
         ],
         type: "minor",
         bend: 0.18
