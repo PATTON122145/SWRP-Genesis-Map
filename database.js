@@ -1131,6 +1131,24 @@ link:
 
 {
 
+name:"Ariarch-17",
+
+x:2688,
+
+y:2442,
+
+description:
+
+"Ariarch-17 was a sun that went nova during the time of the Galactic Empire, obliterating the system and leaving behind a dense nebula.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ariarch-17"
+
+},
+
+{
+
 name:"Aris",
 
 x:2912,
