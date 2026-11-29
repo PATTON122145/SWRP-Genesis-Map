@@ -200,9 +200,6 @@
     border-radius: 0 !important;
 }
 
-/* Explicitly prevent the bottom button border
-   from stacking with the control's outer border */
-
 .leaflet-control-zoom .leaflet-control-zoom-out {
     border-bottom: none !important;
     border-radius: 0 !important;
@@ -221,8 +218,6 @@
     font-family: "Courier New", monospace !important;
     font-size: 11px !important;
 }
-
-/* Restore Leaflet's original layers icon */
 
 .leaflet-control-layers-toggle {
     width: 30px !important;
@@ -350,6 +345,8 @@
     width: 370px;
     max-width: calc(100% - 60px);
     max-height: 52%;
+    box-sizing: border-box;
+    flex-direction: column;
     overflow: hidden;
     background-color: rgba(20,24,29,.97);
     background-image:
@@ -369,7 +366,7 @@
 }
 
 #systemInfoPanel.visible {
-    display: block;
+    display: flex;
 }
 
 /* HIDE LEAFLET ATTRIBUTION */
@@ -385,6 +382,7 @@
 .planet-popup-title {
     position: relative;
     display: inline-block;
+    flex: 0 0 auto;
     width: max-content;
     max-width: calc(100% + 2px);
     box-sizing: border-box;
@@ -465,11 +463,13 @@
 }
 
 /* =====================================
-   PANEL BODY
+   PANEL BODY — SCROLL FIX
 ===================================== */
 
 #systemInfoBody {
-    max-height: calc(52vh - 65px);
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
     overflow-y: auto;
     padding: 4px 12px 12px;
     color: #e4e8ec;
@@ -536,7 +536,7 @@
 }
 
 /* =====================================
-   POPUP IMAGES
+   POPUP IMAGES — CENTERING FIX
 ===================================== */
 
 .planet-popup-intro {
@@ -560,10 +560,16 @@
     margin-left: 12px;
 }
 
+/* Center the entire image wrapper */
+
 .planet-popup-intro.image-center .planet-popup-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     float: none;
     width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
     margin: 0 auto 12px;
     text-align: center;
 }
@@ -583,7 +589,9 @@
     width: auto;
     max-width: 100%;
     max-height: 145px;
+    height: auto;
     margin: 0 auto;
+    flex: 0 1 auto;
 }
 
 .planet-popup-intro p {
@@ -754,7 +762,6 @@
     }
 
     #systemInfoBody {
-        max-height: calc(45vh - 65px);
         font-size: 12px;
     }
 
@@ -851,8 +858,6 @@ const map = L.map("map", {
     maxBoundsViscosity: 1,
     zoomControl: false
 });
-
-/* Add the single custom-styled zoom control */
 
 L.control.zoom({
     position: "topleft"
@@ -1538,15 +1543,11 @@ systems.forEach(system => {
 
     .addTo(targetLayer)
 
-    /* MARKER CLICK */
-
     .on("click", function() {
 
         selectSystem(system, true);
 
     })
-
-    /* PLANET NAME */
 
     .bindTooltip(
         system.name,
@@ -1574,8 +1575,6 @@ const searchResults =
 let activeSearchIndex = -1;
 let currentSearchResults = [];
 
-/* Hide search results */
-
 function hideSearchResults() {
 
     searchResults.style.display = "none";
@@ -1586,8 +1585,6 @@ function hideSearchResults() {
     currentSearchResults = [];
 
 }
-
-/* Collect searchable names from a system */
 
 function getSystemSearchNames(system) {
 
@@ -1634,8 +1631,6 @@ function getSystemSearchNames(system) {
 
 }
 
-/* Display matching systems */
-
 function updateSearchResults() {
 
     const query =
@@ -1665,8 +1660,6 @@ function updateSearchResults() {
         );
 
     });
-
-    /* Sort matches beginning with the query first */
 
     currentSearchResults.sort((a, b) => {
 
@@ -1723,8 +1716,6 @@ function updateSearchResults() {
 
 }
 
-/* Select a search result */
-
 function selectSearchResult(index) {
 
     const system =
@@ -1739,8 +1730,6 @@ function selectSearchResult(index) {
     selectSystem(system, true);
 
 }
-
-/* Highlight the active result */
 
 function updateActiveSearchResult() {
 
@@ -1758,15 +1747,11 @@ function updateActiveSearchResult() {
 
 }
 
-/* Search as the user types */
-
 planetSearch.addEventListener("input", function() {
 
     updateSearchResults();
 
 });
-
-/* Keyboard navigation and Enter selection */
 
 planetSearch.addEventListener("keydown", function(e) {
 
@@ -1828,8 +1813,6 @@ planetSearch.addEventListener("keydown", function(e) {
     }
 
 });
-
-/* Close results when clicking elsewhere */
 
 document.addEventListener("click", function(e) {
 
@@ -1913,22 +1896,14 @@ const overlayControl = L.control.layers(
    OVERLAY CLICK-ONLY BEHAVIOR
 ===================================== */
 
-/* Remove Leaflet's default container hover listeners */
-
 L.DomEvent.off(overlayControl._container);
-
-/* Find the native Leaflet toggle button */
 
 const overlayToggle =
     overlayControl._container.querySelector(
         ".leaflet-control-layers-toggle"
     );
 
-/* Remove any existing toggle click handler */
-
 L.DomEvent.off(overlayToggle, "click");
-
-/* Recreate the toggle so it opens/closes only on click */
 
 L.DomEvent.on(overlayToggle, "click", function(e) {
 
@@ -1950,8 +1925,6 @@ L.DomEvent.on(overlayToggle, "click", function(e) {
     }
 
 });
-
-/* Prevent clicks inside the control from reaching the map */
 
 L.DomEvent.disableClickPropagation(
     overlayControl._container
@@ -2001,8 +1974,6 @@ const musicButton =
    MUSIC PICKER IN OVERLAY MENU
 ===================================== */
 
-/* Create the picker */
-
 const musicPicker =
     document.createElement("div");
 
@@ -2026,8 +1997,6 @@ musicPicker.innerHTML = `
     </select>
 `;
 
-/* Add the picker to the overlay panel */
-
 const overlayList =
     overlayControl._container.querySelector(
         ".leaflet-control-layers-list"
@@ -2035,12 +2004,8 @@ const overlayList =
 
 overlayList.appendChild(musicPicker);
 
-/* Get the dropdown */
-
 const mapMusicSelect =
     document.getElementById("mapMusicSelect");
-
-/* Set the initial selection */
 
 mapMusicSelect.value = selectedMusic;
 
@@ -2052,8 +2017,6 @@ mapMusicSelect.addEventListener("change", function() {
 
     selectedMusic = this.value;
 
-    /* Change the audio source */
-
     mapMusic.pause();
 
     mapMusic.currentTime = 0;
@@ -2062,8 +2025,6 @@ mapMusicSelect.addEventListener("change", function() {
         musicTracks[selectedMusic];
 
     mapMusic.load();
-
-    /* If music was already playing, start the new track */
 
     if(musicPlaying) {
 
@@ -2144,8 +2105,6 @@ musicButton.addEventListener("click", function() {
 const sfxButton =
     document.getElementById("sfxToggle");
 
-/* Initialize the correct active state */
-
 sfxButton.classList.toggle("enabled", sfxEnabled);
 sfxButton.classList.toggle("disabled", !sfxEnabled);
 
@@ -2153,12 +2112,8 @@ sfxButton.addEventListener("click", function() {
 
     sfxEnabled = !sfxEnabled;
 
-    /* Update button text */
-
     sfxButton.textContent =
         sfxEnabled ? "SFX ON" : "SFX OFF";
-
-    /* Update active/inactive styling */
 
     sfxButton.classList.toggle("enabled", sfxEnabled);
     sfxButton.classList.toggle("disabled", !sfxEnabled);
