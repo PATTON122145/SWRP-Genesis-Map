@@ -1,17 +1,21 @@
 
 /* ============================================================
-   GENESIS GALACTIC MAP - ORGANIC FACTION TERRITORIES
+   GENESIS GALACTIC MAP
+   ORGANIC FACTION TERRITORIES
    ------------------------------------------------------------
-   Generates irregular territory regions around faction-affiliated
-   systems only.
+   Four factions:
+   - Fel Empire
+   - Galactic Alliance
+   - New Jedi Order
+   - One Sith
 
    RULES:
-   1. Neutral systems are protected by an exclusion buffer.
-   2. Rival faction territories are constrained by the halfway
-      boundary between their affiliated systems.
-   3. Each affiliated system generates its own organic region.
-   4. No territory is generated around unaffiliated systems.
-   5. Territories automatically respect the map boundaries.
+   1. Only faction-affiliated systems generate territory.
+   2. Neutral POI coordinates are never enclosed.
+   3. Rival faction borders can meet at their halfway boundary.
+   4. Each affiliated system gets its own organic region.
+   5. Territory respects the galaxy map boundaries.
+   6. The legend uses fixed faction names and colors.
 
    INTEGRATION:
    const territoryLayer = initializeTerritories(map, systems);
@@ -20,55 +24,75 @@
    ============================================================ */
 
 
-/* =========================
-   TERRITORY CONFIGURATION
-   ========================= */
+/* ============================================================
+   1. CONFIGURATION
+   ============================================================ */
 
 const TERRITORY_CONFIG = {
 
     mapWidth: 6000,
     mapHeight: 3375,
 
-    // Maximum possible territory reach, in map pixels.
+    // Maximum territory reach in map pixels.
     influenceRadius: 480,
 
-    // Minimum distance maintained from neutral POI centers.
-    // Increase this to give neutral worlds more breathing room.
-    neutralBuffer: 120,
+    // Desired neutral-world clearance.
+    // The algorithm automatically reduces this if necessary
+    // to avoid eliminating an entire territory.
+    neutralBuffer: 100,
 
-    // Number of points used to construct each organic border.
-    // More points produce smoother shapes.
-    vertexCount: 64,
+    // Number of regular outline points.
+    vertexCount: 96,
 
-    // Controls how much the territory outline varies.
-    // Higher values produce more irregular borders.
-    irregularity: 0.14,
+    // Amount of organic variation.
+    irregularity: 0.09,
 
-    // Base size of each territory relative to its available space.
-    // Values closer to 1 create larger territories.
-    territoryScale: 0.92,
+    // Normal territory size relative to available space.
+    territoryScale: 0.91,
 
+    // Appearance.
     fillOpacity: 0.15,
     borderOpacity: 0.9,
     borderWeight: 2,
 
-    // Colors used by the faction territories.
-    colors: {
-        "Fel Empire": "#888888",
-        "Galactic Alliance": "#4488CC",
-        "New Jedi Order": "#D4AC45",
-        "One Sith": "#A83232"
-    },
-
-    fallbackColor: "#8b8b8b"
+    // Fixed faction names and colors.
+    // These are deliberately not inferred from the database.
+    factions: [
+        {
+            name: "Fel Empire",
+            color: "#888888"
+        },
+        {
+            name: "Galactic Alliance",
+            color: "#4488CC"
+        },
+        {
+            name: "New Jedi Order",
+            color: "#D4AC45"
+        },
+        {
+            name: "One Sith",
+            color: "#A83232"
+        }
+    ]
 };
 
 
-/* =========================
-   FACTION HELPERS
-   ========================= */
+/* ============================================================
+   2. GENERAL HELPERS
+   ============================================================ */
 
-function getTerritoryFactionName(system) {
+function territoryIsValidSystem(system) {
+
+    return (
+        system &&
+        Number.isFinite(Number(system.x)) &&
+        Number.isFinite(Number(system.y))
+    );
+}
+
+
+function territoryGetFaction(system) {
 
     if (!system || !system.affiliation) {
         return null;
@@ -80,64 +104,17 @@ function getTerritoryFactionName(system) {
 }
 
 
-function getTerritoryColor(factionName) {
+function territoryGetFactionConfig(factionName) {
 
     if (!factionName) {
-        return TERRITORY_CONFIG.fallbackColor;
+        return null;
     }
 
-    const matchingFaction = Object.keys(
-        TERRITORY_CONFIG.colors
-    ).find(name =>
-        name.toLowerCase() === factionName.toLowerCase()
-    );
-
-    return matchingFaction
-        ? TERRITORY_CONFIG.colors[matchingFaction]
-        : TERRITORY_CONFIG.fallbackColor;
+    return TERRITORY_CONFIG.factions.find(faction =>
+        faction.name.toLowerCase() === factionName.toLowerCase()
+    ) || null;
 }
 
-
-function isValidTerritorySystem(system) {
-
-    return (
-        system &&
-        Number.isFinite(Number(system.x)) &&
-        Number.isFinite(Number(system.y))
-    );
-}
-
-
-/* =========================
-   DETERMINISTIC SHAPE SEED
-   ========================= */
-
-// Gives each system a consistent shape between page loads.
-
-function getTerritorySeed(system) {
-
-    const source = String(
-        system.name || ""
-    ) + "|" + system.x + "|" + system.y;
-
-    let hash = 0;
-
-    for (let i = 0; i < source.length; i++) {
-
-        hash = (
-            (hash << 5) - hash
-        ) + source.charCodeAt(i);
-
-        hash |= 0;
-    }
-
-    return Math.abs(hash);
-}
-
-
-/* =========================
-   DISTANCE HELPERS
-   ========================= */
 
 function territoryDistance(x1, y1, x2, y2) {
 
@@ -148,14 +125,43 @@ function territoryDistance(x1, y1, x2, y2) {
 }
 
 
-/* =========================
-   MAP EDGE LIMIT
-   ========================= */
+function territoryGetSeed(system) {
 
-// Determines how far a territory can extend in a particular
-// direction before reaching the edge of the galaxy map.
+    const source =
+        String(system.name || "") +
+        "|" + system.x +
+        "|" + system.y;
 
-function getMapEdgeLimit(x, y, dx, dy) {
+    let hash = 0;
+
+    for (let i = 0; i < source.length; i++) {
+
+        hash = ((hash << 5) - hash) + source.charCodeAt(i);
+        hash |= 0;
+    }
+
+    return Math.abs(hash);
+}
+
+
+function territoryNormalizeAngle(angle) {
+
+    const fullCircle = Math.PI * 2;
+
+    return (
+        (angle % fullCircle) + fullCircle
+    ) % fullCircle;
+}
+
+
+/* ============================================================
+   3. MAP EDGE LIMIT
+   ============================================================ */
+
+// Calculates the maximum distance a territory can extend
+// along a particular direction before reaching the map edge.
+
+function territoryGetMapLimit(x, y, dx, dy) {
 
     let limit = Infinity;
 
@@ -191,17 +197,73 @@ function getMapEdgeLimit(x, y, dx, dy) {
 }
 
 
-/* =========================
-   RIVAL FACTION BORDER LIMIT
-   ========================= */
+/* ============================================================
+   4. NEUTRAL WORLD PROTECTION
+   ============================================================ */
 
-// Finds the distance along a direction before crossing the
-// halfway boundary between this system and a rival system.
+// Finds the nearest neutral POI to the affiliated system.
 //
-// This allows rival territories to approach one another and
-// share a border without one swallowing the other's system.
+// The entire territory is kept inside a safe radius that is
+// smaller than the distance to the nearest neutral POI.
+//
+// This is intentionally conservative: it guarantees that
+// neutral POI coordinates remain outside the polygon.
+//
+// Unlike the previous version, a nearby neutral world does
+// NOT cause the entire faction territory to be skipped.
 
-function getRivalBorderLimit(
+function territoryGetNeutralLimit(origin, neutralSystems) {
+
+    let nearestDistance = Infinity;
+
+    for (const neutral of neutralSystems) {
+
+        const distance = territoryDistance(
+            Number(origin.x),
+            Number(origin.y),
+            Number(neutral.x),
+            Number(neutral.y)
+        );
+
+        nearestDistance = Math.min(
+            nearestDistance,
+            distance
+        );
+    }
+
+    if (!Number.isFinite(nearestDistance)) {
+        return TERRITORY_CONFIG.influenceRadius;
+    }
+
+    // Never allow the neutral clearance to consume the
+    // entire distance to a nearby neutral system.
+
+    const clearance = Math.min(
+        TERRITORY_CONFIG.neutralBuffer,
+        nearestDistance * 0.12
+    );
+
+    return Math.max(
+        0,
+        nearestDistance - clearance
+    );
+}
+
+
+/* ============================================================
+   5. RIVAL FACTION BORDER LIMIT
+   ============================================================ */
+
+// Calculates the distance to the halfway boundary between
+// the origin system and a rival faction system.
+//
+// The resulting border is the perpendicular bisector between
+// those two systems.
+//
+// This allows rival faction borders to meet instead of
+// forcing an arbitrary empty gap between them.
+
+function territoryGetRivalLimit(
     origin,
     rival,
     directionX,
@@ -221,8 +283,6 @@ function getRivalBorderLimit(
         directionX * dx +
         directionY * dy;
 
-    // If the rival is behind this direction, it does not
-    // constrain the territory along this ray.
     if (projection <= 0) {
         return Infinity;
     }
@@ -231,99 +291,100 @@ function getRivalBorderLimit(
 }
 
 
-/* =========================
-   NEUTRAL SYSTEM EXCLUSION
-   ========================= */
+/* ============================================================
+   6. TERRITORY ANGLES
+   ============================================================ */
 
-// Finds the first point along a direction where the territory
-// would enter the exclusion buffer around a neutral system.
+// Creates evenly spaced angles and adds exact angles pointing
+// toward rival faction systems.
 //
-// The generated border always stays outside that buffer.
+// Including those exact angles lets opposing territories
+// reach the same midpoint rather than stopping short because
+// of a gap between sampled vertices.
 
-function getNeutralExclusionLimit(
-    origin,
-    neutral,
-    directionX,
-    directionY
-) {
+function territoryGetAngles(origin, rivalSystems) {
 
-    const dx = Number(neutral.x) - Number(origin.x);
-    const dy = Number(neutral.y) - Number(origin.y);
+    const angles = [];
 
-    const distanceSquared = dx * dx + dy * dy;
+    for (
+        let i = 0;
+        i < TERRITORY_CONFIG.vertexCount;
+        i++
+    ) {
 
-    const buffer = TERRITORY_CONFIG.neutralBuffer;
-    const bufferSquared = buffer * buffer;
-
-    // If the neutral exclusion zone already contains the
-    // affiliated system, no safe territory can be generated.
-    if (distanceSquared <= bufferSquared) {
-        return 0;
-    }
-
-    const projection =
-        directionX * dx +
-        directionY * dy;
-
-    // Neutral system is behind this direction.
-    if (projection <= 0) {
-        return Infinity;
-    }
-
-    const perpendicularSquared =
-        distanceSquared -
-        projection * projection;
-
-    // The ray does not intersect the neutral exclusion circle.
-    if (perpendicularSquared >= bufferSquared) {
-        return Infinity;
-    }
-
-    const intersectionDistance =
-        projection -
-        Math.sqrt(
-            bufferSquared - perpendicularSquared
+        angles.push(
+            (Math.PI * 2 * i) /
+            TERRITORY_CONFIG.vertexCount
         );
+    }
 
-    return Math.max(0, intersectionDistance);
+    for (const rival of rivalSystems) {
+
+        const dx = Number(rival.x) - Number(origin.x);
+        const dy = Number(rival.y) - Number(origin.y);
+
+        if (dx === 0 && dy === 0) {
+            continue;
+        }
+
+        angles.push(
+            territoryNormalizeAngle(
+                Math.atan2(dy, dx)
+            )
+        );
+    }
+
+    angles.sort((a, b) => a - b);
+
+    const uniqueAngles = [];
+
+    for (const angle of angles) {
+
+        if (
+            uniqueAngles.length === 0 ||
+            Math.abs(
+                angle - uniqueAngles[uniqueAngles.length - 1]
+            ) > 0.000001
+        ) {
+            uniqueAngles.push(angle);
+        }
+    }
+
+    return uniqueAngles;
 }
 
 
-/* =========================
-   ORGANIC TERRITORY SHAPE
-   ========================= */
+/* ============================================================
+   7. ORGANIC TERRITORY GENERATION
+   ============================================================ */
 
-function generateOrganicTerritory(
-    origin,
-    factionSystems,
-    allSystems
-) {
-
-    const vertices = [];
+function generateOrganicTerritory(origin, allSystems) {
 
     const originX = Number(origin.x);
     const originY = Number(origin.y);
 
-    const seed = getTerritorySeed(origin);
+    const factionName = territoryGetFaction(origin);
 
-    const factionName = getTerritoryFactionName(origin);
+    if (!factionName) {
+        return null;
+    }
 
     const neutralSystems = allSystems.filter(system => {
 
-        if (!isValidTerritorySystem(system)) {
-            return false;
-        }
-
-        return !getTerritoryFactionName(system);
+        return (
+            territoryIsValidSystem(system) &&
+            !territoryGetFaction(system) &&
+            system !== origin
+        );
     });
 
     const rivalSystems = allSystems.filter(system => {
 
-        if (!isValidTerritorySystem(system)) {
+        if (!territoryIsValidSystem(system) || system === origin) {
             return false;
         }
 
-        const otherFaction = getTerritoryFactionName(system);
+        const otherFaction = territoryGetFaction(system);
 
         return (
             otherFaction &&
@@ -332,59 +393,53 @@ function generateOrganicTerritory(
     });
 
 
-    // If a neutral exclusion zone overlaps the affiliated
-    // system itself, a safe territory cannot be generated.
+    // Establish the maximum safe territory radius.
+    // This prevents the polygon from enclosing neutral POIs.
 
-    for (const neutral of neutralSystems) {
-
-        const distance = territoryDistance(
-            originX,
-            originY,
-            Number(neutral.x),
-            Number(neutral.y)
-        );
-
-        if (distance <= TERRITORY_CONFIG.neutralBuffer) {
-
-            console.warn(
-                "[Genesis Territories] Territory skipped:",
-                origin.name,
-                "is too close to neutral system:",
-                neutral.name
-            );
-
-            return null;
-        }
-    }
+    const neutralLimit = territoryGetNeutralLimit(
+        origin,
+        neutralSystems
+    );
 
 
-    // Generate the territory border one angular segment at a time.
+    // Generate regular and rival-facing angles.
 
-    for (
-        let i = 0;
-        i < TERRITORY_CONFIG.vertexCount;
-        i++
-    ) {
+    const angles = territoryGetAngles(
+        origin,
+        rivalSystems
+    );
 
-        const angle =
-            (Math.PI * 2 * i) /
-            TERRITORY_CONFIG.vertexCount;
+
+    const seed = territoryGetSeed(origin);
+
+    const vertices = [];
+
+
+    for (const angle of angles) {
 
         const directionX = Math.cos(angle);
         const directionY = Math.sin(angle);
 
 
-        // Start with the configured maximum territory reach.
+        // Begin with the maximum configured reach.
 
         let maximumDistance =
             TERRITORY_CONFIG.influenceRadius;
 
 
-        // Respect the galaxy map boundaries.
+        // Neutral protection applies in every direction.
 
         maximumDistance = Math.min(
             maximumDistance,
-            getMapEdgeLimit(
+            neutralLimit
+        );
+
+
+        // Respect the map boundaries.
+
+        maximumDistance = Math.min(
+            maximumDistance,
+            territoryGetMapLimit(
                 originX,
                 originY,
                 directionX,
@@ -393,31 +448,14 @@ function generateOrganicTerritory(
         );
 
 
-        // Respect neutral system exclusion zones.
+        // Respect every rival faction's halfway boundary.
 
-        for (const neutral of neutralSystems) {
-
-            const neutralLimit = getNeutralExclusionLimit(
-                origin,
-                neutral,
-                directionX,
-                directionY
-            );
-
-            maximumDistance = Math.min(
-                maximumDistance,
-                neutralLimit
-            );
-        }
-
-
-        // Respect rival faction borders.
-        // These limits are calculated using the halfway point
-        // between affiliated systems.
+        let nearestRivalLimit = Infinity;
+        let nearestRivalAlignment = -1;
 
         for (const rival of rivalSystems) {
 
-            const rivalLimit = getRivalBorderLimit(
+            const rivalLimit = territoryGetRivalLimit(
                 origin,
                 rival,
                 directionX,
@@ -428,11 +466,35 @@ function generateOrganicTerritory(
                 maximumDistance,
                 rivalLimit
             );
+
+
+            // Track how directly this angle faces a rival.
+            // This is used to make opposing borders meet.
+
+            const dx = Number(rival.x) - originX;
+            const dy = Number(rival.y) - originY;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance > 0) {
+
+                const alignment =
+                    (directionX * dx + directionY * dy) /
+                    distance;
+
+                if (
+                    alignment > nearestRivalAlignment &&
+                    alignment > 0
+                ) {
+
+                    nearestRivalAlignment = alignment;
+                    nearestRivalLimit = rivalLimit;
+                }
+            }
         }
 
 
-        // Deterministic organic variation.
-        // The variation never exceeds the safe maximum distance.
+        // Create deterministic organic variation.
 
         const waveOne = Math.sin(
             angle * 3 + seed * 0.013
@@ -447,21 +509,39 @@ function generateOrganicTerritory(
         );
 
         const variation =
-            (waveOne * 0.55) +
-            (waveTwo * 0.30) +
-            (waveThree * 0.15);
+            waveOne * 0.50 +
+            waveTwo * 0.30 +
+            waveThree * 0.20;
 
-        const organicScale =
+
+        let organicScale =
             TERRITORY_CONFIG.territoryScale +
             variation * TERRITORY_CONFIG.irregularity;
 
-        const finalScale = Math.max(
-            0.1,
+
+        // Keep the organic variation within a controlled range.
+
+        organicScale = Math.max(
+            0.78,
             Math.min(1, organicScale)
         );
 
-        const radius =
-            maximumDistance * finalScale;
+
+        // When a vertex points directly toward a rival system,
+        // extend it to the actual midpoint border.
+        //
+        // Both factions calculate this same midpoint, allowing
+        // their territories to meet.
+
+        if (nearestRivalAlignment > 0.999999) {
+            organicScale = 1;
+        }
+
+
+        const radius = Math.max(
+            0,
+            maximumDistance * organicScale
+        );
 
 
         const pointX =
@@ -471,7 +551,7 @@ function generateOrganicTerritory(
             originY + directionY * radius;
 
 
-        // Leaflet CRS.Simple uses [y, x].
+        // Leaflet CRS.Simple coordinates are [y, x].
 
         vertices.push([
             pointY,
@@ -488,9 +568,102 @@ function generateOrganicTerritory(
 }
 
 
-/* =========================
-   TERRITORY LAYER BUILDER
-   ========================= */
+/* ============================================================
+   8. FIXED FACTION LEGEND
+   ============================================================ */
+
+function createTerritoryLegend(map) {
+
+    const legend = L.control({
+        position: "bottomright"
+    });
+
+
+    legend.onAdd = function () {
+
+        const div = L.DomUtil.create(
+            "div",
+            "genesis-territory-legend"
+        );
+
+
+        // Keep the legend above the coordinate HUD.
+        // Adjust this value if your HUD height changes.
+
+        div.style.marginBottom = "105px";
+
+        div.style.background = "rgba(8, 15, 24, 0.95)";
+        div.style.border = "1px solid rgba(142, 187, 216, 0.55)";
+        div.style.borderRadius = "4px";
+        div.style.padding = "10px 12px";
+        div.style.minWidth = "165px";
+        div.style.color = "#d5e6f2";
+        div.style.fontFamily = "Arial, sans-serif";
+        div.style.fontSize = "12px";
+        div.style.boxShadow = "0 2px 8px rgba(0,0,0,0.4)";
+
+
+        let html = `
+            <div style="
+                font-weight: bold;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                font-size: 11px;
+                color: #a5cde5;
+                border-bottom: 1px solid rgba(142,187,216,0.3);
+                padding-bottom: 7px;
+                margin-bottom: 8px;
+            ">
+                Faction Territory
+            </div>
+        `;
+
+
+        // Always show exactly the four intended factions.
+
+        TERRITORY_CONFIG.factions.forEach(faction => {
+
+            html += `
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin: 6px 0;
+                ">
+
+                    <span style="
+                        display: inline-block;
+                        width: 19px;
+                        height: 10px;
+                        flex-shrink: 0;
+                        background: ${faction.color};
+                        border: 1px solid ${faction.color};
+                        opacity: 0.85;
+                    "></span>
+
+                    <span>${faction.name}</span>
+
+                </div>
+            `;
+        });
+
+
+        div.innerHTML = html;
+
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+
+        return div;
+    };
+
+
+    return legend;
+}
+
+
+/* ============================================================
+   9. MAIN INITIALIZATION
+   ============================================================ */
 
 function initializeTerritories(map, systems) {
 
@@ -521,13 +694,14 @@ function initializeTerritories(map, systems) {
     const territoryLayer = L.layerGroup();
 
 
-    // Keep only valid, faction-affiliated systems.
+    // Only systems with valid coordinates and a faction
+    // affiliation are allowed to generate territory.
 
     const affiliatedSystems = systems.filter(system => {
 
         return (
-            isValidTerritorySystem(system) &&
-            getTerritoryFactionName(system)
+            territoryIsValidSystem(system) &&
+            territoryGetFaction(system)
         );
     });
 
@@ -535,165 +709,96 @@ function initializeTerritories(map, systems) {
     if (affiliatedSystems.length === 0) {
 
         console.warn(
-            "[Genesis Territories] No faction-affiliated systems found."
+            "[Genesis Territories] No affiliated systems found."
         );
 
         return territoryLayer;
     }
 
 
-    // Generate one organic territory around each affiliated POI.
-    // Multiple systems belonging to the same faction each receive
-    // their own region.
+    // Build a region around every affiliated system.
 
     affiliatedSystems.forEach(system => {
 
-        const factionName = getTerritoryFactionName(system);
+        const factionName = territoryGetFaction(system);
 
-        const factionSystems = affiliatedSystems.filter(other => {
-
-            const otherFaction = getTerritoryFactionName(other);
-
-            return (
-                otherFaction &&
-                otherFaction.toLowerCase() === factionName.toLowerCase()
-            );
-        });
-
-
-        const territoryCoordinates = generateOrganicTerritory(
-            system,
-            factionSystems,
-            systems
+        const factionConfig = territoryGetFactionConfig(
+            factionName
         );
 
 
-        if (!territoryCoordinates) {
+        // Ignore affiliations that are not in the fixed
+        // faction configuration.
+
+        if (!factionConfig) {
+
+            console.warn(
+                "[Genesis Territories] Unknown faction affiliation:",
+                factionName,
+                "on",
+                system.name
+            );
+
             return;
         }
 
 
-        const factionColor = getTerritoryColor(factionName);
+        const coordinates = generateOrganicTerritory(
+            system,
+            systems
+        );
 
 
-        const territoryPolygon = L.polygon(
-            territoryCoordinates,
+        if (!coordinates) {
+
+            console.warn(
+                "[Genesis Territories] Could not generate territory for:",
+                system.name
+            );
+
+            return;
+        }
+
+
+        const polygon = L.polygon(
+            coordinates,
             {
-                color: factionColor,
-                fillColor: factionColor,
+                color: factionConfig.color,
+                fillColor: factionConfig.color,
 
                 weight: TERRITORY_CONFIG.borderWeight,
                 opacity: TERRITORY_CONFIG.borderOpacity,
                 fillOpacity: TERRITORY_CONFIG.fillOpacity,
 
                 lineJoin: "round",
-                smoothFactor: 1.2,
+                smoothFactor: 1,
 
                 interactive: false
             }
         );
 
 
-        territoryPolygon.addTo(territoryLayer);
-
-    });
+        polygon.addTo(territoryLayer);
 
 
-    /* =========================
-       TERRITORY LEGEND
-       ========================= */
-
-    const legend = L.control({
-        position: "bottomright"
-    });
-
-
-    legend.onAdd = function () {
-
-        const div = L.DomUtil.create(
-            "div",
-            "genesis-territory-legend"
+        console.log(
+            "[Genesis Territories] Created:",
+            factionName,
+            "|",
+            system.name
         );
 
-        const factionNames = [
-            ...new Set(
-                affiliatedSystems.map(system =>
-                    getTerritoryFactionName(system)
-                )
-            )
-        ];
+    });
 
 
-        let html = `
-            <div style="
-                background: rgba(8, 15, 24, 0.94);
-                border: 1px solid rgba(142, 187, 216, 0.55);
-                border-radius: 4px;
-                padding: 10px 12px;
-                min-width: 150px;
-                color: #d5e6f2;
-                font-family: Arial, sans-serif;
-                font-size: 12px;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-            ">
+    /* ========================================================
+       10. LEGEND VISIBILITY
+       ======================================================== */
 
-                <div style="
-                    font-weight: bold;
-                    letter-spacing: 1px;
-                    text-transform: uppercase;
-                    font-size: 11px;
-                    color: #a5cde5;
-                    border-bottom: 1px solid rgba(142,187,216,0.3);
-                    padding-bottom: 6px;
-                    margin-bottom: 7px;
-                ">
-                    Faction Territory
-                </div>
-        `;
-
-
-        factionNames.forEach(factionName => {
-
-            const color = getTerritoryColor(factionName);
-
-            html += `
-                <div style="
-                    display: flex;
-                    align-items: center;
-                    margin: 5px 0;
-                    gap: 8px;
-                ">
-
-                    <span style="
-                        display: inline-block;
-                        width: 17px;
-                        height: 10px;
-                        background: ${color};
-                        opacity: 0.8;
-                        border: 1px solid ${color};
-                    "></span>
-
-                    <span>${factionName}</span>
-
-                </div>
-            `;
-        });
-
-
-        html += `</div>`;
-
-        div.innerHTML = html;
-
-        L.DomEvent.disableClickPropagation(div);
-        L.DomEvent.disableScrollPropagation(div);
-
-        return div;
-    };
-
-
-    // Only show the legend when the territory overlay is enabled.
+    const legend = createTerritoryLegend(map);
 
     let legendVisible = false;
+
 
     territoryLayer.on("add", function () {
 
@@ -716,9 +821,9 @@ function initializeTerritories(map, systems) {
 
 
     console.log(
-        "[Genesis Territories] Generated",
+        "[Genesis Territories] Initialized.",
         territoryLayer.getLayers().length,
-        "organic faction territories."
+        "territories generated."
     );
 
 
@@ -726,6 +831,6 @@ function initializeTerritories(map, systems) {
 }
 
 
-/* =========================
+/* ============================================================
    END OF TERRITORIES.JS
-   ========================= */
+   ============================================================ */
