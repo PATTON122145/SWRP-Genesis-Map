@@ -2,10 +2,10 @@ const hyperlanes = [
     {
         name: "Listehol Run",
         systems: [
-            "Listehol"
-            "Mirial"
-            "Sikurd"
-            "Gigor"
+            "Listehol",
+            "Mirial",
+            "Sikurd",
+            "Gigor",
             "Zygerria"
         ],
         type: "minor",
@@ -15,19 +15,19 @@ const hyperlanes = [
     {
         name: "Shaltin Tunnels",
         systems: [
-            "Mytus VII"
-            "Ulicia"
-            "Atchorb"
-            "D'ian"
-            "Etti System"
-            "Ession"
-            "Kalla VII"
-            "Pondut Station"
-            "Cantonica"
-            "Oslumpex V"
-            "Zygerria"
-            "Ranroon"
-            "Syngia"
+            "Mytus VII",
+            "Ulicia",
+            "Atchorb",
+            "D'ian",
+            "Etti System",
+            "Ession",
+            "Kalla VII",
+            "Pondut Station",
+            "Cantonica",
+            "Oslumpex V",
+            "Zygerria",
+            "Ranroon",
+            "Syngia",
             "Lianna System"
         ],
         type: "minor",
@@ -37,23 +37,23 @@ const hyperlanes = [
     {
         name: "Veragi Trade Route",
         systems: [
-            "Vinsoth"
-            "Salin"
-            "Ciutric"
-            "Corvis Minor System"
-            "Argazda"
-            "Bimmiel"
-            "Birgis"
-            "Seline"
-            "Sernpidal"
-            "Veragi System"
-            "Trassitan"
-            "Equanus"
-            "Dubrillion"
+            "Vinsoth",
+            "Salin",
+            "Ciutric",
+            "Corvis Minor System",
+            "Argazda",
+            "Bimmiel",
+            "Birgis",
+            "Seline",
+            "Sernpidal",
+            "Veragi System",
+            "Trassitan",
+            "Equanus",
+            "Dubrillion",
             "Ahakista",
             "Dantooine",
             "Sinsang",
-            "Anx Minor"
+            "Anx Minor",
             "Ord Trasi"
         ],
         type: "minor",
