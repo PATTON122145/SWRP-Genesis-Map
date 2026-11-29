@@ -136,7 +136,7 @@ const hyperlanes = [
         systems: [
             "Vinsoth",
             "Salin",
-            "Ciutric",
+            "Ciutric IV",
             "Corvis Minor System",
             "Argazda",
             "Bimmiel",
