@@ -2310,6 +2310,8 @@ updatePlanetLabels();
    GALAXY OVERLAY CONTROL
 ===================================== */
 
+const territoryLayer = initializeTerritories(map, systems);
+   
 const overlayLayers = {
 
     "Gridlines": gridOverlayLayer,
@@ -2323,6 +2325,8 @@ const overlayLayers = {
     "Major Hyperlanes": majorHyperlanesLayer,
 
     "Minor Hyperlanes": minorHyperlanesLayer
+   
+    "Faction Territory": territoryLayer
 
 };
 
