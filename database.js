@@ -10494,6 +10494,26 @@ link:
 "https://starwars.fandom.com/wiki/Ord_Varee"
 
 },
+
+{
+
+name:"Ordo",
+
+x:3379,
+
+y:2340,
+
+affiliation:"Mandalorian Clans",
+
+description:
+
+"Homeworld of the Mandalorian clan of the same name, Ordo is a mostly barren desert planet with some vegetation along its equator.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ordo/Legends"
+
+},
     
 {
 
