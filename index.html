@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1694,76 +1695,12 @@ const systemLookup = new Map(
 );
 
 /* =====================================
-   BEZIER CURVE GENERATOR
-===================================== */
-
-// Creates a curved path between two existing systems.
-// The returned coordinates are in Leaflet [y, x] format.
-
-function createHyperlaneCurve(
-    start,
-    end,
-    bend = 0.18,
-    segments = 80
-) {
-
-    const dx = end.x - start.x;
-    const dy = end.y - start.y;
-
-    const distance = Math.hypot(dx, dy);
-
-    // Prevent division by zero if both endpoints overlap.
-    if(distance === 0) {
-        return [
-            [start.y, start.x],
-            [end.y, end.x]
-        ];
-    }
-
-    // Perpendicular direction of the route.
-    const normalX = -dy / distance;
-    const normalY = dx / distance;
-
-    // Bezier control point determines the curve.
-    const controlX =
-        (start.x + end.x) / 2 +
-        normalX * distance * bend;
-
-    const controlY =
-        (start.y + end.y) / 2 +
-        normalY * distance * bend;
-
-    const points = [];
-
-    for(let i = 0; i <= segments; i++) {
-
-        const t = i / segments;
-        const inverseT = 1 - t;
-
-        const x =
-            inverseT * inverseT * start.x +
-            2 * inverseT * t * controlX +
-            t * t * end.x;
-
-        const y =
-            inverseT * inverseT * start.y +
-            2 * inverseT * t * controlY +
-            t * t * end.y;
-
-        points.push([y, x]);
-
-    }
-
-    return points;
-
-}
-
-/* =====================================
    DRAW HYPERLANES
 ===================================== */
 
 // Each route contains an array of system names.
-// Consecutive systems are connected in the order listed.
+// Consecutive systems are connected by straight lines
+// in the order listed.
 
 hyperlanes.forEach(route => {
 
@@ -1813,7 +1750,7 @@ hyperlanes.forEach(route => {
         ? majorHyperlanesLayer
         : minorHyperlanesLayer;
 
-    // Store all curved segments for this route.
+    // Store straight segments for midpoint calculation.
     const routeSegments = [];
 
     // =====================================
@@ -1825,15 +1762,15 @@ hyperlanes.forEach(route => {
         const start = routeSystems[i];
         const end = routeSystems[i + 1];
 
-        const curvePoints = createHyperlaneCurve(
-            start,
-            end,
-            route.bend ?? 0.18
-        );
+        // A straight line consists of only its two endpoints.
+        const linePoints = [
+            [start.y, start.x],
+            [end.y, end.x]
+        ];
 
-        routeSegments.push(curvePoints);
+        routeSegments.push(linePoints);
 
-        L.polyline(curvePoints, {
+        L.polyline(linePoints, {
 
             color: isMajor ? "#8ebbd8" : "#547d96",
 
