@@ -99,7 +99,7 @@ const hyperlanes = [
             "Hijado",
             "Botajef",
             "Harloen",
-            "Bandomeer System"
+            "Bandomeer System",
             "Skorrupon",
             "Corsin",
             "Draria"
