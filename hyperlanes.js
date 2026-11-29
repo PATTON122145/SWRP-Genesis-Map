@@ -1,5 +1,70 @@
 const hyperlanes = [
     {
+        name: "Ansion Spur",
+        systems: [
+            "Keitum",
+            "Ansion System",
+            "Gilatter VIII",
+            "Sinton",
+            "Rago",
+            "Murgo System"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+    
+    {
+        name: "Celanon Spur",
+        systems: [
+            "Dorin",
+            "Myomar",
+            "Vicondor",
+            "Station 88",
+            "Vortex",
+            "Nentan",
+            "Dohu VII",
+            "Qiilura",
+            "Bright Jewel System",
+            "Korvaii",
+            "Ottega System",
+            "Noonar",
+            "Cademimu V",
+            "Agamar",
+            "Shaum Hii",
+            "Vinsoth",
+            "Varkana",
+            "Drackmar",
+            "Botajef"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+    {
+        name: "Entralla Route",
+        systems: [
+            "Endoraan",
+            "Entralla",
+            "Capza",
+            "Yaga Minor",
+            "Ompersan",
+            "Prefsbelt IV",
+            "Borosk",
+            "JanFathal",
+            "Wistril",
+            "Orinda",
+            "Lonnaw",
+            "Obredaan",
+            "Gonmore",
+            "Ord Tessebok",
+            "Yout 12",
+            "Qiilura"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+    
+    {
         name: "Listehol Run",
         systems: [
             "Listehol",
@@ -7,6 +72,38 @@ const hyperlanes = [
             "Sikurd",
             "Gigor",
             "Zygerria"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+    {
+        name: "Overic Griplink",
+        systems: [
+            "Quermia",
+            "Toola",
+            "Florn",
+            "Pakuuni",
+            "Shaylin 18",
+            "Turkana",
+            "Munto Codru",
+            "Reginard",
+            "Ruisto",
+            "Mon Calamari System"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+     {
+        name: "Salin Corridor",
+        systems: [
+            "Botajef",
+            "Phindar",
+            "Gala",
+            "Vjun",
+            "Lucazec",
+            "Columex"
         ],
         type: "minor",
         bend: 0.18
