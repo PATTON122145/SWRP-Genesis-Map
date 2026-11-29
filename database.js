@@ -12930,6 +12930,26 @@ link:
 
 {
 
+name:"Telerath",
+
+x:3213,
+
+y:2273,
+
+image:"https://i.imgur.com/ZJwYsin.png",
+
+description:
+
+"Telerath is a tropical Inner Rim banking world and home of the Telerath Interstellar Banking Initiative.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Telerath/Legends"
+
+},
+
+{
+
 name:"Telaris Cometary Cloud",
 
 x:3989,
