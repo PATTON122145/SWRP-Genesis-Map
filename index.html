@@ -1763,11 +1763,12 @@ function createHyperlaneCurve(
 
 
 
+
 /* =====================================
    DRAW HYPERLANES
 ===================================== */
 
-// Each route can contain any number of systems.
+// Each route contains an array of system names.
 // Consecutive systems are connected in the order listed.
 
 hyperlanes.forEach(route => {
@@ -1830,7 +1831,6 @@ hyperlanes.forEach(route => {
         const start = routeSystems[i];
         const end = routeSystems[i + 1];
 
-        // Generate the curved path between these two systems.
         const curvePoints = createHyperlaneCurve(
             start,
             end,
@@ -1839,7 +1839,6 @@ hyperlanes.forEach(route => {
 
         routeSegments.push(curvePoints);
 
-        // Draw the segment.
         L.polyline(curvePoints, {
 
             color: isMajor ? "#8ebbd8" : "#547d96",
@@ -1858,12 +1857,10 @@ hyperlanes.forEach(route => {
 
     }
 
-
     /* =====================================
        FIND ROUTE MIDPOINT
     ===================================== */
 
-    // Calculate the approximate total length of the route.
     let totalLength = 0;
 
     const segmentLengths = routeSegments.map(points => {
@@ -1885,7 +1882,6 @@ hyperlanes.forEach(route => {
 
     });
 
-    // Find the halfway distance along the entire route.
     const halfwayDistance = totalLength / 2;
 
     let distanceTravelled = 0;
@@ -1920,7 +1916,9 @@ hyperlanes.forEach(route => {
                 ) {
 
                     const remaining =
-                        (targetDistance - currentDistance) / distance;
+                        distance === 0
+                            ? 0
+                            : (targetDistance - currentDistance) / distance;
 
                     midpoint = [
 
@@ -1946,7 +1944,7 @@ hyperlanes.forEach(route => {
 
     }
 
-    // Fallback in case the route has zero total length.
+    // Fallback for routes with zero total length.
     if(!midpoint) {
 
         const middleSegment =
@@ -1957,7 +1955,6 @@ hyperlanes.forEach(route => {
 
     }
 
-
     /* =====================================
        HYPERLANE NAME LABEL
     ===================================== */
@@ -2000,54 +1997,6 @@ hyperlanes.forEach(route => {
     labelMarker.addTo(targetLayer);
 
 });
-
-    /* =====================================
-       HYPERLANE NAME LABEL
-    ===================================== */
-
-    const midpoint =
-        curvePoints[Math.floor(curvePoints.length / 2)];
-
-    // An invisible marker anchors the permanent tooltip.
-    const labelMarker = L.marker(midpoint, {
-
-        interactive: false,
-        keyboard: false,
-
-        icon: L.divIcon({
-
-            className: "hyperlane-label-anchor",
-
-            html: "",
-
-            iconSize: [1, 1],
-
-            iconAnchor: [0, 0]
-
-        })
-
-    });
-
-    labelMarker.bindTooltip(route.name, {
-
-        permanent: true,
-
-        direction: "top",
-
-        offset: [0, -7],
-
-        opacity: 1,
-
-        className: isMajor
-            ? "hyperlane-label major"
-            : "hyperlane-label minor"
-
-    });
-
-    labelMarker.addTo(targetLayer);
-
-});
-
 
 /* =====================================
    GALAXY SEARCH / AUTOCOMPLETE
