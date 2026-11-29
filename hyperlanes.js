@@ -78,6 +78,19 @@ const hyperlanes = [
     },
 
     {
+        name: "Namadii Corridor WIP",
+        systems: [
+            "Namadii",
+            "Ansion System",
+            "Glee Anselm",
+            "Vaced System",
+            "Dorin"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+    {
         name: "Overic Griplink",
         systems: [
             "Quermia",
