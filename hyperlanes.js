@@ -65,6 +65,16 @@ const hyperlanes = [
     },
 
     {
+        name: "Hapan Spine",
+        systems: [
+            "Hapes Cluster",
+            "Taanab"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+    {
         name: "Hydian Way WIP",
         systems: [
             "Bonadan",
@@ -104,6 +114,16 @@ const hyperlanes = [
             "Sikurd",
             "Gigor",
             "Zygerria"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+    {
+        name: "Lorell Route",
+        systems: [
+            "Hapes Cluster",
+            "Zeltros"
         ],
         type: "minor",
         bend: 0.18
@@ -171,6 +191,16 @@ const hyperlanes = [
             "Ranroon",
             "Syngia",
             "Lianna System"
+        ],
+        type: "minor",
+        bend: 0.18
+    },
+
+    {
+        name: "Triellus Trade Route WIP",
+        systems: [
+            "Centares",
+            "Sy Myrth"
         ],
         type: "minor",
         bend: 0.18
