@@ -681,6 +681,39 @@
 }
 
 /* =====================================
+   HYPERLANE LABELS
+===================================== */
+
+.hyperlane-label-anchor {
+    background: none;
+    border: none;
+}
+
+.leaflet-tooltip.hyperlane-label {
+    background: rgba(5,15,25,.92);
+    border: 1px solid rgba(142,187,216,.65);
+    border-radius: 2px;
+    color: #b9d9ec;
+    padding: 3px 7px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: .7px;
+    white-space: nowrap;
+    box-shadow: 0 0 8px rgba(0,195,255,.2);
+}
+
+.leaflet-tooltip.hyperlane-label::before {
+    display: none;
+}
+
+.leaflet-tooltip.hyperlane-label.minor {
+    color: #8ba8ba;
+    border-color: rgba(84,125,150,.55);
+    opacity: .85;
+}
+
+/* =====================================
    GALACTIC GRID
 ===================================== */
 
@@ -830,6 +863,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="database.js"></script>
+<script src="hyperlanes.js"></script>
 
 <script>
 
@@ -1563,6 +1597,210 @@ systems.forEach(system => {
 });
 
 /* =====================================
+   HYPERLANE LAYERS
+===================================== */
+
+// Both route layers are enabled by default.
+// They can be independently toggled in the overlay menu.
+
+const majorHyperlanesLayer = L.layerGroup().addTo(map);
+const minorHyperlanesLayer = L.layerGroup().addTo(map);
+
+
+/* =====================================
+   SYSTEM LOOKUP
+===================================== */
+
+// Uses the existing systems array from database.js.
+// Planet names and coordinates are never duplicated.
+
+const systemLookup = new Map(
+    systems.map(system => [
+        system.name.trim().toLowerCase(),
+        system
+    ])
+);
+
+
+/* =====================================
+   BEZIER CURVE GENERATOR
+===================================== */
+
+// Creates a curved path between two existing systems.
+// The returned coordinates are in Leaflet [y, x] format.
+
+function createHyperlaneCurve(
+    start,
+    end,
+    bend = 0.18,
+    segments = 80
+) {
+
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+
+    const distance = Math.hypot(dx, dy);
+
+    // Prevent division by zero if both endpoints overlap.
+    if(distance === 0) {
+        return [
+            [start.y, start.x],
+            [end.y, end.x]
+        ];
+    }
+
+    // Perpendicular direction of the route.
+    const normalX = -dy / distance;
+    const normalY = dx / distance;
+
+    // Bezier control point determines the curve.
+    const controlX =
+        (start.x + end.x) / 2 +
+        normalX * distance * bend;
+
+    const controlY =
+        (start.y + end.y) / 2 +
+        normalY * distance * bend;
+
+    const points = [];
+
+    for(let i = 0; i <= segments; i++) {
+
+        const t = i / segments;
+        const inverseT = 1 - t;
+
+        const x =
+            inverseT * inverseT * start.x +
+            2 * inverseT * t * controlX +
+            t * t * end.x;
+
+        const y =
+            inverseT * inverseT * start.y +
+            2 * inverseT * t * controlY +
+            t * t * end.y;
+
+        points.push([y, x]);
+
+    }
+
+    return points;
+
+}
+
+
+/* =====================================
+   DRAW HYPERLANES
+===================================== */
+
+hyperlanes.forEach(route => {
+
+    // Find both endpoint systems in database.js.
+    const start = systemLookup.get(
+        route.from.trim().toLowerCase()
+    );
+
+    const end = systemLookup.get(
+        route.to.trim().toLowerCase()
+    );
+
+    // Warn about missing system references.
+    if(!start || !end) {
+
+        console.warn(
+            `Hyperlane "${route.name}" could not find its endpoints.`,
+            {
+                from: route.from,
+                to: route.to,
+                startFound: Boolean(start),
+                endFound: Boolean(end)
+            }
+        );
+
+        return;
+
+    }
+
+    // Generate the curved path using database coordinates.
+    const curvePoints = createHyperlaneCurve(
+        start,
+        end,
+        route.bend ?? 0.18
+    );
+
+    const isMajor = route.type === "major";
+
+    // Choose the appropriate route layer.
+    const targetLayer = isMajor
+        ? majorHyperlanesLayer
+        : minorHyperlanesLayer;
+
+    // Draw the route.
+    L.polyline(curvePoints, {
+
+        color: isMajor ? "#8ebbd8" : "#547d96",
+
+        weight: isMajor ? 3 : 2,
+
+        opacity: isMajor ? 0.9 : 0.65,
+
+        dashArray: isMajor ? null : "7 7",
+
+        smoothFactor: 1,
+
+        interactive: false
+
+    }).addTo(targetLayer);
+
+
+    /* =====================================
+       HYPERLANE NAME LABEL
+    ===================================== */
+
+    const midpoint =
+        curvePoints[Math.floor(curvePoints.length / 2)];
+
+    // An invisible marker anchors the permanent tooltip.
+    const labelMarker = L.marker(midpoint, {
+
+        interactive: false,
+        keyboard: false,
+
+        icon: L.divIcon({
+
+            className: "hyperlane-label-anchor",
+
+            html: "",
+
+            iconSize: [1, 1],
+
+            iconAnchor: [0, 0]
+
+        })
+
+    });
+
+    labelMarker.bindTooltip(route.name, {
+
+        permanent: true,
+
+        direction: "top",
+
+        offset: [0, -7],
+
+        opacity: 1,
+
+        className: isMajor
+            ? "hyperlane-label major"
+            : "hyperlane-label minor"
+
+    });
+
+    labelMarker.addTo(targetLayer);
+
+});
+
+
+/* =====================================
    GALAXY SEARCH / AUTOCOMPLETE
 ===================================== */
 
@@ -1877,9 +2115,16 @@ updatePlanetLabels();
 const overlayLayers = {
 
     "Gridlines": gridOverlayLayer,
+
     "Major Planets": majorPlanetsLayer,
+
     "Standard Planets": standardPlanetsLayer,
-    "Minor Planets": minorPlanetsLayer
+
+    "Minor Planets": minorPlanetsLayer,
+
+    "Major Hyperlanes": majorHyperlanesLayer,
+
+    "Minor Hyperlanes": minorHyperlanesLayer
 
 };
 
