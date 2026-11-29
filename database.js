@@ -12436,6 +12436,24 @@ link:
 "https://starwars.fandom.com/wiki/Skako_Minor"
 
 },
+
+{
+
+name:"Skorrupon",
+
+x:3218,
+
+y:2320,
+
+description:
+
+"Skorrupon is a pale green planet in the Mid Rim. It was the site of several notable battles during the Galactic Civil War.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Skorrupon/Legends"
+
+},
     
 {
 
