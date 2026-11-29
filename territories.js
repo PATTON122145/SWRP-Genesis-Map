@@ -1,191 +1,177 @@
-
 /* =========================================================
-   SWRP GENESIS — FACTION TERRITORIES
-   Version 1.0
-   ========================================================= */
-
-/*
-   REQUIREMENTS:
-   - Leaflet must already be loaded.
-   - The map variable must already exist.
-   - Your system database must already be loaded.
-
-   Initial territorial claims:
-   FE  = Bastion
-   GA  = Coruscant
-   NJO = Yavin 4
-   OS  = Exegol
-*/
+   GENESIS - FACTION TERRITORIES
+   Reads faction ownership directly from database.js
+========================================================= */
 
 const GenesisTerritories = (() => {
 
-    // =============================================
-    // CONFIGURATION
-    // =============================================
-
     const CONFIG = {
-
-        influenceRadius: 260,
-
+        radius: 260,
         boundaryPoints: 48,
-
         irregularity: 0.20,
-
         smoothing: 1,
 
         borderWeight: 2,
-
         fillOpacity: 0.10,
-
         scanlineOpacity: 0.13,
 
         glowOpacity: 0.12,
-
         glowWeight: 9
-
     };
-
-
-    // =============================================
-    // FACTION DEFINITIONS
-    // =============================================
 
     const FACTIONS = {
-
-        FE: {
-            name: "Fel Empire",
-            color: "#92999f",
-            systems: ["Bastion"]
+        "Fel Empire": {
+            id: "fel-empire",
+            color: "#92999f"
         },
-
-        GA: {
-            name: "Galactic Alliance",
-            color: "#75c9f5",
-            systems: ["Coruscant"]
+        "Galactic Alliance": {
+            id: "galactic-alliance",
+            color: "#75c9f5"
         },
-
-        NJO: {
-            name: "New Jedi Order",
-            color: "#e6bd55",
-            systems: ["Yavin System"]
+        "New Jedi Order": {
+            id: "new-jedi-order",
+            color: "#e6bd55"
         },
-
-        OS: {
-            name: "One Sith",
-            color: "#8f2637",
-            systems: ["Exegol"]
+        "One Sith": {
+            id: "one-sith",
+            color: "#8f2637"
         }
-
     };
 
+    const layers = {};
+    let initialized = false;
+    let allVisible = true;
 
-    // =============================================
-    // LEAFLET LAYERS
-    // =============================================
-
-    const territoryLayers = {};
-
-    Object.keys(FACTIONS).forEach(id => {
-
-        territoryLayers[id] = L.layerGroup();
-
-    });
-
-
-    // =============================================
-    // SYSTEM DATABASE LOOKUP
-    // =============================================
+    /* -----------------------------------------------------
+       DATABASE ACCESS
+    ----------------------------------------------------- */
 
     function getSystems() {
-
-        // Accommodates common database variable names.
-        // Adjust this function if your database uses
-        // a different structure.
-
-        if (typeof systems !== "undefined") return systems;
-
-        if (typeof planets !== "undefined") return planets;
-
-        if (typeof systemData !== "undefined") return systemData;
-
-        return [];
-
+        try {
+            return systems;
+        } catch (error) {
+            console.error(
+                "[Genesis Territories] Could not access systems array.",
+                error
+            );
+            return [];
+        }
     }
 
+    /* -----------------------------------------------------
+       DETERMINISTIC RANDOMNESS
+    ----------------------------------------------------- */
 
-    function findSystem(name) {
+    function seededRandom(seed) {
+        let value = seed;
 
-        const database = getSystems();
+        return function () {
+            value = (value * 9301 + 49297) % 233280;
+            return value / 233280;
+        };
+    }
 
-        return database.find(system =>
+    function factionSeed(name) {
+        return name.split("").reduce(
+            (total, character) => total + character.charCodeAt(0),
+            0
+        );
+    }
 
-            system.name &&
-            system.name.toLowerCase() === name.toLowerCase()
+    /* -----------------------------------------------------
+       BOUNDARY GENERATION
+    ----------------------------------------------------- */
 
+    function generateBoundary(system, factionName) {
+        const random = seededRandom(
+            factionSeed(factionName + system.name)
         );
 
-    }
+        const points = [];
+        const centerX = system.x;
+        const centerY = system.y;
 
+        for (let i = 0; i < CONFIG.boundaryPoints; i++) {
+            const angle =
+                (Math.PI * 2 * i) / CONFIG.boundaryPoints;
 
-    function getCoordinates(system) {
+            const variation =
+                1 + (random() * 2 - 1) * CONFIG.irregularity;
 
-        if (!system) return null;
+            const radius = CONFIG.radius * variation;
 
-        if (
-            typeof system.x !== "number" ||
-            typeof system.y !== "number"
-        ) {
-            return null;
+            const x = centerX + Math.cos(angle) * radius;
+            const y = centerY + Math.sin(angle) * radius;
+
+            points.push([y, x]);
         }
 
-        return [system.y, system.x];
-
+        return smoothBoundary(points, CONFIG.smoothing);
     }
 
+    function smoothBoundary(points, iterations) {
+        let result = points;
 
-    // =============================================
-    // SVG SCANLINE PATTERN
-    // =============================================
+        for (let iteration = 0; iteration < iterations; iteration++) {
+            const smoothed = [];
 
-    function createScanlinePattern(id, color) {
+            for (let i = 0; i < result.length; i++) {
+                const current = result[i];
+                const next = result[(i + 1) % result.length];
 
+                smoothed.push([
+                    current[0] * 0.75 + next[0] * 0.25,
+                    current[1] * 0.75 + next[1] * 0.25
+                ]);
+
+                smoothed.push([
+                    current[0] * 0.25 + next[0] * 0.75,
+                    current[1] * 0.25 + next[1] * 0.75
+                ]);
+            }
+
+            result = smoothed;
+        }
+
+        return result;
+    }
+
+    /* -----------------------------------------------------
+       SVG SCANLINE PATTERN
+    ----------------------------------------------------- */
+
+    function createScanlinePattern(faction) {
         const svgNS = "http://www.w3.org/2000/svg";
 
         let svg = document.getElementById(
-            "genesisTerritoryPatterns"
+            "genesis-territory-patterns"
         );
 
         if (!svg) {
-
             svg = document.createElementNS(svgNS, "svg");
-
-            svg.setAttribute("id", "genesisTerritoryPatterns");
-
+            svg.setAttribute("id", "genesis-territory-patterns");
             svg.setAttribute("width", "0");
             svg.setAttribute("height", "0");
 
-            svg.style.position = "absolute";
-            svg.style.pointerEvents = "none";
+            const defs = document.createElementNS(svgNS, "defs");
+            svg.appendChild(defs);
 
             document.body.appendChild(svg);
-
         }
 
-        const patternId = `territory-pattern-${id}`;
+        const defs = svg.querySelector("defs");
+        const patternId = "territory-pattern-" + faction.id;
 
-        if (document.getElementById(patternId)) return;
+        if (document.getElementById(patternId)) {
+            return patternId;
+        }
 
-        const defs = document.createElementNS(svgNS, "defs");
-
-        const pattern = document.createElementNS(
-            svgNS,
-            "pattern"
-        );
+        const pattern = document.createElementNS(svgNS, "pattern");
 
         pattern.setAttribute("id", patternId);
         pattern.setAttribute("patternUnits", "userSpaceOnUse");
-        pattern.setAttribute("width", "12");
-        pattern.setAttribute("height", "12");
+        pattern.setAttribute("width", "10");
+        pattern.setAttribute("height", "10");
         pattern.setAttribute("patternTransform", "rotate(45)");
 
         const line = document.createElementNS(svgNS, "line");
@@ -193,333 +179,205 @@ const GenesisTerritories = (() => {
         line.setAttribute("x1", "0");
         line.setAttribute("y1", "0");
         line.setAttribute("x2", "0");
-        line.setAttribute("y2", "12");
-
-        line.setAttribute("stroke", color);
+        line.setAttribute("y2", "10");
+        line.setAttribute("stroke", faction.color);
         line.setAttribute("stroke-width", "2");
-        line.setAttribute("stroke-opacity", "0.45");
+        line.setAttribute("opacity", "0.55");
 
         pattern.appendChild(line);
         defs.appendChild(pattern);
-        svg.appendChild(defs);
 
+        return patternId;
     }
 
+    /* -----------------------------------------------------
+       TERRITORY LAYERS
+    ----------------------------------------------------- */
 
-    // =============================================
-    // GENERATE IRREGULAR TERRITORY
-    // =============================================
+    function buildFactionTerritory(factionName, factionSystems) {
+        const faction = FACTIONS[factionName];
 
-    function generateBoundary(center, factionId) {
-
-        const points = [];
-
-        const count = CONFIG.boundaryPoints;
-
-        const radius = CONFIG.influenceRadius;
-
-        // Consistent irregularity for each faction.
-        // This prevents the territory from changing
-        // shape every time it is regenerated.
-
-        let seed = factionId
-            .split("")
-            .reduce((sum, char) => sum + char.charCodeAt(0), 0);
-
-        function random() {
-
-            seed = (seed * 9301 + 49297) % 233280;
-
-            return seed / 233280;
-
+        if (!factionSystems.length) {
+            console.warn(
+                "[Genesis Territories] No systems found for:",
+                factionName
+            );
+            return;
         }
 
-        for (let i = 0; i < count; i++) {
+        const group = L.layerGroup();
 
-            const angle = (Math.PI * 2 * i) / count;
-
-            const variation =
-                1 + (random() - 0.5) * CONFIG.irregularity * 2;
-
-            const distance = radius * variation;
-
-            const x = center[1] + Math.cos(angle) * distance;
-
-            const y = center[0] + Math.sin(angle) * distance;
-
-            points.push([y, x]);
-
-        }
-
-        return points;
-
-    }
-
-
-    // =============================================
-    // SMOOTH TERRITORY BOUNDARY
-    // =============================================
-
-    function smoothBoundary(points) {
-
-        let result = points;
-
-        for (let pass = 0; pass < CONFIG.smoothing; pass++) {
-
-            const smoothed = [];
-
-            for (let i = 0; i < result.length; i++) {
-
-                const current = result[i];
-
-                const next = result[(i + 1) % result.length];
-
-                smoothed.push([
-
-                    current[0] * 0.75 + next[0] * 0.25,
-
-                    current[1] * 0.75 + next[1] * 0.25
-
-                ]);
-
-                smoothed.push([
-
-                    current[0] * 0.25 + next[0] * 0.75,
-
-                    current[1] * 0.25 + next[1] * 0.75
-
-                ]);
-
-            }
-
-            result = smoothed;
-
-        }
-
-        return result;
-
-    }
-
-
-    // =============================================
-    // BUILD FACTION TERRITORY
-    // =============================================
-
-    function buildFactionTerritory(id) {
-
-        const faction = FACTIONS[id];
-
-        if (!faction) return;
-
-        const layer = territoryLayers[id];
-
-        layer.clearLayers();
-
-        createScanlinePattern(id, faction.color);
-
-        faction.systems.forEach(systemName => {
-
-            const system = findSystem(systemName);
-
-            if (!system) {
-
-                console.warn(
-                    `[Genesis Territories] System not found: ${systemName}`
-                );
-
-                return;
-
-            }
-
-            const center = getCoordinates(system);
-
-            if (!center) {
-
-                console.warn(
-                    `[Genesis Territories] Invalid coordinates: ${systemName}`
-                );
-
-                return;
-
-            }
-
-            let boundary = generateBoundary(center, id);
-
-            boundary = smoothBoundary(boundary);
-
-            // OUTER GLOW
+        factionSystems.forEach(system => {
+            const boundary = generateBoundary(system, factionName);
+            const patternId = createScanlinePattern(faction);
 
             L.polygon(boundary, {
-
                 color: faction.color,
-
                 weight: CONFIG.glowWeight,
-
                 opacity: CONFIG.glowOpacity,
-
                 fill: false,
-
-                interactive: false,
-
-                smoothFactor: 1.5
-
-            }).addTo(layer);
-
-
-            // MAIN TERRITORY FILL
-
-            L.polygon(boundary, {
-
-                color: faction.color,
-
-                weight: CONFIG.borderWeight,
-
-                opacity: 0.95,
-
-                fillColor: faction.color,
-
-                fillOpacity: CONFIG.fillOpacity,
-
-                interactive: false,
-
-                smoothFactor: 1.5
-
-            }).addTo(layer);
-
-
-            // SCANLINES
-
-            L.polygon(boundary, {
-
-                stroke: false,
-
-                fill: true,
-
-                fillColor: faction.color,
-
-                fillOpacity: CONFIG.scanlineOpacity,
-
-                className: `territory-scanlines territory-${id}`,
-
                 interactive: false
+            }).addTo(group);
 
-            }).addTo(layer);
+            L.polygon(boundary, {
+                color: faction.color,
+                weight: CONFIG.borderWeight,
+                opacity: 0.95,
+                fillColor: faction.color,
+                fillOpacity: CONFIG.fillOpacity,
+                interactive: false
+            }).addTo(group);
 
+            const scanlines = L.polygon(boundary, {
+                color: faction.color,
+                weight: 0,
+                opacity: 0,
+                fillColor: faction.color,
+                fillOpacity: CONFIG.scanlineOpacity,
+                interactive: false
+            }).addTo(group);
+
+            scanlines.on("add", function () {
+                const path = scanlines.getElement();
+
+                if (path) {
+                    path.setAttribute(
+                        "fill",
+                        "url(#" + patternId + ")"
+                    );
+                }
+            });
         });
 
+        layers[faction.id] = group;
+        group.addTo(map);
     }
 
-
-    // =============================================
-    // BUILD ALL TERRITORIES
-    // =============================================
+    /* -----------------------------------------------------
+       BUILD TERRITORIES FROM DATABASE
+    ----------------------------------------------------- */
 
     function buildAll() {
+        const database = getSystems();
 
-        Object.keys(FACTIONS).forEach(id => {
+        if (!database || !database.length) {
+            console.error(
+                "[Genesis Territories] Systems database is empty or unavailable."
+            );
+            return;
+        }
 
-            buildFactionTerritory(id);
+        const grouped = {};
 
+        Object.keys(FACTIONS).forEach(name => {
+            grouped[name] = [];
         });
 
+        database.forEach(system => {
+            if (!system.affiliation) return;
+
+            const factionName = system.affiliation.trim();
+
+            if (grouped[factionName]) {
+                grouped[factionName].push(system);
+            }
+        });
+
+        Object.keys(FACTIONS).forEach(name => {
+            buildFactionTerritory(name, grouped[name]);
+        });
+
+        console.log(
+            "[Genesis Territories] Built territories:",
+            Object.fromEntries(
+                Object.entries(grouped).map(([name, entries]) => [
+                    name,
+                    entries.length
+                ])
+            )
+        );
     }
 
+    /* -----------------------------------------------------
+       VISIBILITY CONTROLS
+    ----------------------------------------------------- */
 
-    // =============================================
-    // VISIBILITY CONTROLS
-    // =============================================
+    function setAllVisible(visible) {
+        allVisible = visible;
+
+        Object.values(layers).forEach(layer => {
+            if (visible) {
+                layer.addTo(map);
+            } else {
+                map.removeLayer(layer);
+            }
+        });
+    }
 
     function setFactionVisible(id, visible) {
-
-        const layer = territoryLayers[id];
+        const layer = layers[id];
 
         if (!layer) return;
 
-        if (visible) {
-
-            if (!map.hasLayer(layer)) {
-
-                layer.addTo(map);
-
-            }
-
+        if (visible && allVisible) {
+            layer.addTo(map);
         } else {
-
             map.removeLayer(layer);
-
         }
-
     }
 
+    function getVisibility() {
+        const state = {};
 
-    function setAllVisible(visible) {
-
-        Object.keys(FACTIONS).forEach(id => {
-
-            setFactionVisible(id, visible);
-
+        Object.entries(layers).forEach(([id, layer]) => {
+            state[id] = map.hasLayer(layer);
         });
 
+        return state;
     }
 
-
-    // =============================================
-    // INITIALIZE
-    // =============================================
+    /* -----------------------------------------------------
+       INITIALIZATION
+    ----------------------------------------------------- */
 
     function initialize() {
+        if (initialized) return;
+
+        if (typeof L === "undefined" || typeof map === "undefined") {
+            console.error(
+                "[Genesis Territories] Leaflet or map is unavailable."
+            );
+            return;
+        }
 
         buildAll();
+        initialized = true;
 
         console.log(
             "[Genesis Territories] Initialized successfully."
         );
-
     }
 
-
-    // =============================================
-    // PUBLIC API
-    // =============================================
-
     return {
-
         initialize,
-
-        rebuild: buildAll,
-
-        setFactionVisible,
-
         setAllVisible,
-
-        factions: FACTIONS,
-
-        layers: territoryLayers
-
+        setFactionVisible,
+        getVisibility,
+        factions: FACTIONS
     };
 
 })();
 
-
-// =============================================
-// INITIALIZE AFTER MAP CREATION
-// =============================================
-
-GenesisTerritories.initialize();
-
-
-// =============================================
-// GLOBAL TOGGLE FUNCTIONS
-// =============================================
+/* ---------------------------------------------------------
+   GLOBAL FUNCTIONS FOR OVERLAY WINDOW CONTROLS
+--------------------------------------------------------- */
 
 function setAllTerritoriesVisible(visible) {
-
     GenesisTerritories.setAllVisible(visible);
-
 }
 
 function setFactionTerritoryVisible(id, visible) {
-
     GenesisTerritories.setFactionVisible(id, visible);
-
 }
+
+GenesisTerritories.initialize();
