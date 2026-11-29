@@ -177,7 +177,7 @@ y:2518,
 
 description:
 
-"",
+"Aefao is a remote world that's changed hands several times since its discovery between 5000 and 1000 BBY. At the start of the Clone Wars, Aefao seceded from the Republic, joining the Confederacy of Independent Systems. At the end of the war, the planet was pardoned by the newly formed Galactic Empire and remained loyal to the Empire even after its defeat in the Galactic Civil War. Aefao resisted the Krayt Empire, backing the Fel Empire-in-Exile as of 137 ABY.",
 
 link:
 
@@ -193,9 +193,11 @@ x:2725,
 
 y:2485,
 
+image:"https://i.imgur.com/KZ2wdIL.png",
+
 description:
 
-"",
+"Aeten II is a volcanic world located within the Dreighton Nebula, renowned for its rich deposits of rare stygium crystals. Its harsh surface is covered by red deserts, active volcanoes, and flowing rivers of lava, attracting mining operations seeking to exploit its valuable resources. During the Clone Wars, the planet became the site of the Battle of Dreighton.",
 
 link:
 
@@ -211,9 +213,12 @@ x:3125,
 
 y:2530,
 
+image:"https://i.imgur.com/qWxojGw.png",
+imagePostion:"center",
+
 description:
 
-"",
+"Agamar is a temperate agriworld in the Lahara sector known for its extensive binka forests, fertile farmland, and rugged natural beauty. Its largely Human population maintains a rural way of life, with most inhabitants working as farmers, merchants, and craftspeople. Though often dismissed as an insignificant backwater, Agamar occupies a position along the Braxant Run and Celanon Spur, making it a valuable strategic location. The world has changed hands between the Republic, Separatists, Empire, and New Republic throughout its history, eventually becoming a stronghold of the Fel Empire.",
 
 link:
 
