@@ -1762,44 +1762,54 @@ function createHyperlaneCurve(
 }
 
 
+
 /* =====================================
    DRAW HYPERLANES
 ===================================== */
 
+// Each route can contain any number of systems.
+// Consecutive systems are connected in the order listed.
+
 hyperlanes.forEach(route => {
 
-    // Find both endpoint systems in database.js.
-    const start = systemLookup.get(
-        route.from.trim().toLowerCase()
-    );
-
-    const end = systemLookup.get(
-        route.to.trim().toLowerCase()
-    );
-
-    // Warn about missing system references.
-    if(!start || !end) {
+    // Make sure the route has at least two systems.
+    if(
+        !Array.isArray(route.systems) ||
+        route.systems.length < 2
+    ) {
 
         console.warn(
-            `Hyperlane "${route.name}" could not find its endpoints.`,
-            {
-                from: route.from,
-                to: route.to,
-                startFound: Boolean(start),
-                endFound: Boolean(end)
-            }
+            `Hyperlane "${route.name}" needs at least two systems in its systems array.`
         );
 
         return;
 
     }
 
-    // Generate the curved path using database coordinates.
-    const curvePoints = createHyperlaneCurve(
-        start,
-        end,
-        route.bend ?? 0.18
+    // Find every system in database.js.
+    const routeSystems = route.systems.map(name => {
+
+        return systemLookup.get(
+            name.trim().toLowerCase()
+        );
+
+    });
+
+    // Check for missing systems.
+    const missingSystems = route.systems.filter(
+        (name, index) => !routeSystems[index]
     );
+
+    if(missingSystems.length > 0) {
+
+        console.warn(
+            `Hyperlane "${route.name}" could not find the following systems:`,
+            missingSystems
+        );
+
+        return;
+
+    }
 
     const isMajor = route.type === "major";
 
@@ -1808,23 +1818,188 @@ hyperlanes.forEach(route => {
         ? majorHyperlanesLayer
         : minorHyperlanesLayer;
 
-    // Draw the route.
-    L.polyline(curvePoints, {
+    // Store all curved segments for this route.
+    const routeSegments = [];
 
-        color: isMajor ? "#8ebbd8" : "#547d96",
+    // =====================================
+    // DRAW EACH CONSECUTIVE SEGMENT
+    // =====================================
 
-        weight: isMajor ? 3 : 2,
+    for(let i = 0; i < routeSystems.length - 1; i++) {
 
-        opacity: isMajor ? 0.9 : 0.65,
+        const start = routeSystems[i];
+        const end = routeSystems[i + 1];
 
-        dashArray: isMajor ? null : "7 7",
+        // Generate the curved path between these two systems.
+        const curvePoints = createHyperlaneCurve(
+            start,
+            end,
+            route.bend ?? 0.18
+        );
 
-        smoothFactor: 1,
+        routeSegments.push(curvePoints);
 
-        interactive: false
+        // Draw the segment.
+        L.polyline(curvePoints, {
 
-    }).addTo(targetLayer);
+            color: isMajor ? "#8ebbd8" : "#547d96",
 
+            weight: isMajor ? 3 : 2,
+
+            opacity: isMajor ? 0.9 : 0.65,
+
+            dashArray: isMajor ? null : "7 7",
+
+            smoothFactor: 1,
+
+            interactive: false
+
+        }).addTo(targetLayer);
+
+    }
+
+
+    /* =====================================
+       FIND ROUTE MIDPOINT
+    ===================================== */
+
+    // Calculate the approximate total length of the route.
+    let totalLength = 0;
+
+    const segmentLengths = routeSegments.map(points => {
+
+        let length = 0;
+
+        for(let i = 1; i < points.length; i++) {
+
+            const dx = points[i][1] - points[i - 1][1];
+            const dy = points[i][0] - points[i - 1][0];
+
+            length += Math.hypot(dx, dy);
+
+        }
+
+        totalLength += length;
+
+        return length;
+
+    });
+
+    // Find the halfway distance along the entire route.
+    const halfwayDistance = totalLength / 2;
+
+    let distanceTravelled = 0;
+    let midpoint = null;
+
+    for(let s = 0; s < routeSegments.length; s++) {
+
+        const points = routeSegments[s];
+        const segmentLength = segmentLengths[s];
+
+        if(
+            distanceTravelled + segmentLength >= halfwayDistance
+        ) {
+
+            const targetDistance =
+                halfwayDistance - distanceTravelled;
+
+            let currentDistance = 0;
+
+            for(let i = 1; i < points.length; i++) {
+
+                const previous = points[i - 1];
+                const current = points[i];
+
+                const dx = current[1] - previous[1];
+                const dy = current[0] - previous[0];
+
+                const distance = Math.hypot(dx, dy);
+
+                if(
+                    currentDistance + distance >= targetDistance
+                ) {
+
+                    const remaining =
+                        (targetDistance - currentDistance) / distance;
+
+                    midpoint = [
+
+                        previous[0] + (current[0] - previous[0]) * remaining,
+
+                        previous[1] + (current[1] - previous[1]) * remaining
+
+                    ];
+
+                    break;
+
+                }
+
+                currentDistance += distance;
+
+            }
+
+            break;
+
+        }
+
+        distanceTravelled += segmentLength;
+
+    }
+
+    // Fallback in case the route has zero total length.
+    if(!midpoint) {
+
+        const middleSegment =
+            routeSegments[Math.floor(routeSegments.length / 2)];
+
+        midpoint =
+            middleSegment[Math.floor(middleSegment.length / 2)];
+
+    }
+
+
+    /* =====================================
+       HYPERLANE NAME LABEL
+    ===================================== */
+
+    const labelMarker = L.marker(midpoint, {
+
+        interactive: false,
+        keyboard: false,
+
+        icon: L.divIcon({
+
+            className: "hyperlane-label-anchor",
+
+            html: "",
+
+            iconSize: [1, 1],
+
+            iconAnchor: [0, 0]
+
+        })
+
+    });
+
+    labelMarker.bindTooltip(route.name, {
+
+        permanent: true,
+
+        direction: "top",
+
+        offset: [0, -7],
+
+        opacity: 1,
+
+        className: isMajor
+            ? "hyperlane-label major"
+            : "hyperlane-label minor"
+
+    });
+
+    labelMarker.addTo(targetLayer);
+
+});
 
     /* =====================================
        HYPERLANE NAME LABEL
