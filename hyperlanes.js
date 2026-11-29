@@ -100,6 +100,9 @@ const hyperlanes = [
             "Botajef",
             "Harloen",
             "Bandomeer System"
+            "Skorrupon",
+            "Corsin",
+            "Draria"
         ],
         type: "major",
         color: "#F59E0B",
