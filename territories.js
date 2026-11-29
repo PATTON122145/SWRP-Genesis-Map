@@ -213,12 +213,12 @@ const GenesisTerritories = (() => {
     function initialize() {
         if (initialized) return;
 
-        if (typeof L === "undefined" || !(map instanceof L.Map)) {
-            console.error(
-                "[Genesis Territories] Leaflet map unavailable."
-            );
-            return;
-        }
+         if (typeof L === "undefined" || !map || typeof map.addLayer !== "function") {
+             console.error(
+                 "[Genesis Territories] Leaflet map unavailable."
+             );
+             return;
+         }
 
         buildAll();
         initialized = true;
