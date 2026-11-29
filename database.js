@@ -5388,6 +5388,26 @@ link:
 "https://starwars.fandom.com/wiki/Fitca_Prime"
 
 },
+
+{
+    
+name:"Flashpoint",
+
+x:3950,
+
+y:2555,
+
+image:"https://i.imgur.com/NdGVCql.png",
+
+description:
+
+"Flashpoint was an airless planet bathed in stellar radiation due to its extremely close proximity to its star. A day lasts just one standard hour.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Flashpoint_(planet)"
+
+},
     
 {
     
@@ -7259,6 +7279,26 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Jazbina/Legends"
+
+},
+
+{
+
+name:"Jebble",
+
+x:3257,
+
+y:2342,
+
+image:"https://i.imgur.com/gKdQRaP.png",
+    
+description:
+
+"One of several resource worlds in the Ojoster sector, Jebble is a frozen mining planet that fell under the Mandalorian Neo-Crusaders' control. Its surface is covered in frozen plains dotted by icy spires.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Jebble"
 
 },
 
@@ -10299,6 +10339,24 @@ link:
 
 {
 
+name:"Okyaab 6",
+
+x:3304,
+
+y:2323,
+
+description:
+
+"Okyaab 6 as a small frontier world and home to the Okyaabi, a peaceful community of farmers and artisans. Despite its low profile, it became a target of the Mandalorian Neo-Crusaders.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Okyaab_6"
+
+},
+
+{
+
 name:"Ompersan",
 
 x:2825,
@@ -12007,6 +12065,25 @@ link:
 
 {
 
+name:"Ryyk Nebula",
+
+x:3307,
+
+y:2298,
+    
+description:
+
+"Ryyk was originally a Neti colony in the Trans-Vulta sector that was destroyed sometime before the Great Sith War when its star went supernova. The remnants formed the Ryyk Nebula.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ryyk_Nebula/Legends"
+
+},
+
+
+{
+
 name:"Saclas",
 
 x:3838,
@@ -12961,6 +13038,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Taris/Legends"
+
+},
+
+{
+
+name:"Tarnith",
+
+x:3288,
+
+y:2346,
+
+description:
+
+"Since the days of the Old Republic, Tarnith has served as a resource planet for the Taris system. Despite the Old Republic's efforts to protect it, Tarnith eventually fell to the Mandalorian Neo-Crusaders.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Tarnith"
 
 },
 
