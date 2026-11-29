@@ -63,6 +63,37 @@ const hyperlanes = [
         type: "minor",
         bend: 0.18
     },
+
+    {
+        name: "Hydian Way WIP",
+        systems: [
+            "Bonadan",
+            "D'ian",
+            "Lythos Nine",
+            "Mall'ordian",
+            "Reltooine",
+            "Cadomai Prime",
+            "Ruuria",
+            "Listehol",
+            "Tantive System",
+            "Doniphon",
+            "Telos IV",
+            "Praadost II",
+            "Pho Ph'eah",
+            "Toprawa",
+            "Simpla-12",
+            "Hynah",
+            "Sorrus",
+            "Feriae System",
+            "Celanon",
+            "Hijado",
+            "Botajef",
+            "Harloen",
+            "Bandomeer System"
+        ],
+        type: "major",
+        bend: 0.18
+    },
     
     {
         name: "Listehol Run",
