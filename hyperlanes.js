@@ -1,4 +1,3 @@
-
 const hyperlanes = [
     {
         name: "Veragi Trade Route",
@@ -21,6 +20,30 @@ const hyperlanes = [
             "Sinsang",
             "Anx Minor"
             "Ord Trasi"
+        ],
+        type: "minor",
+        bend: 0.18
+    }
+];
+
+const hyperlanes = [
+    {
+        name: "Shaltin Tunnels",
+        systems: [
+            "Mytus VII"
+            "Ulicia"
+            "Atchorb"
+            "D'ian"
+            "Etti System"
+            "Ession"
+            "Kalla VII"
+            "Pondut Station"
+            "Cantonica"
+            "Oslumpex V"
+            "Zygerria"
+            "Ranroon"
+            "Syngia"
+            "Lianna System"
         ],
         type: "minor",
         bend: 0.18
