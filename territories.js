@@ -69,6 +69,10 @@ const TERRITORY_CONFIG = {
             color: "#4488CC"
         },
         {
+            name: "Mandalorian Clans",
+            color: "#A8C99A"
+        },
+        {
             name: "New Jedi Order",
             color: "#D4AC45"
         },
