@@ -628,6 +628,26 @@
 }
 
 /* =====================================
+   FACTION AFFILIATION ICONS
+===================================== */
+
+.affiliation-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    vertical-align: middle;
+}
+
+.faction-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex: 0 0 20px;
+    vertical-align: middle;
+}
+
+/* =====================================
    SYSTEM MARKERS
 ===================================== */
 
@@ -1428,6 +1448,60 @@ function buildWikiLink(system) {
 }
 
 /* =====================================
+   FACTION ICON SYSTEM
+===================================== */
+
+// Add faction logos here.
+// Image paths should point to files in the repository's assets folder.
+
+const factionIcons = {
+
+    "Fel Empire":
+        "https://i.imgur.com/NXv3FQb.png"
+
+};
+
+/* =====================================
+   BUILD AFFILIATION DISPLAY
+===================================== */
+
+function buildAffiliation(system) {
+
+    const affiliation =
+        system.affiliation || "Neutral";
+
+    // Find a matching faction, ignoring capitalization.
+    const matchingFaction = Object.keys(factionIcons).find(
+        faction =>
+            faction.toLowerCase() === affiliation.toLowerCase()
+    );
+
+    // If no icon exists, display the affiliation normally.
+    if(!matchingFaction) {
+        return affiliation;
+    }
+
+    const icon = factionIcons[matchingFaction];
+
+    return `
+        <span class="affiliation-display">
+
+            <img
+                class="faction-icon"
+                src="${icon}"
+                alt=""
+                loading="lazy"
+                onerror="this.remove()"
+            >
+
+            <span>${affiliation}</span>
+
+        </span>
+    `;
+
+}
+
+/* =====================================
    BUILD SYSTEM INFORMATION
 ===================================== */
 
@@ -1444,8 +1518,8 @@ function buildSystemInfo(system) {
         ` : ""}
 
         <p>
-            <strong>Affiliation:</strong>
-            ${system.affiliation || "Neutral"}
+           <strong>Affiliation:</strong>
+           ${buildAffiliation(system)}
         </p>
 
         <div class="planet-popup-intro image-${system.image ? getPopupImagePosition(system) : "none"}">
