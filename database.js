@@ -913,7 +913,11 @@ link:
 
     y:2395,
 
-    description:"",
+    image:"https://i.imgur.com/jHEhTnF.png",
+
+    imagePosition:"center",
+
+    description:"The Ansion system is home to six planets, including its namesake Ansion and Gaulix. The former is a world of rolling plains, grassy fields, and wide valleys. Due to the high winds that sweep Ansion's surface, its extension biosphere has adapted to ride the winds or withstand it on the ground.",
 
     worldGroups:[
 
@@ -969,9 +973,11 @@ x:3499,
 
 y:2332,
 
+image:"https://i.imgur.com/HQGCeox.png",
+
 description:
 
-"",
+"Anteevy is a frigid ice world locked in a perpetual winter made significant due to its natural phrik deposits. It was deep in space controlled by Krayt's Empire in 137 ABY.",
 
 link:
 
@@ -989,7 +995,7 @@ y:2658,
 
 description:
 
-"",
+"Anx Minor was situated in the territory of the Pentastar Alignment between 4 ABY and 12 ABY, when it was absorbed by the Imperial Remnant. It remained within the borders of the Imperial Remnant until 17 ABY until forces commanded by New Republic Admiral Gial Ackbar triumphed over a force led by Admiral Gilad Pellaeon of the Imperial Remnant defending the planet.",
 
 link:
 
@@ -2443,11 +2449,58 @@ y:2447,
     
 description:
 
-"",
+"Bronsoon is a trading port in the Gordian Reach founded by ancient Human colonists from the Core.",
 
 link:
 
 "https://starwars.fandom.com/wiki/Bronsoon"
+
+},
+
+{
+    type:"system",
+
+    name:"Bseto System",
+
+    x:3471,
+
+    y:2322,
+
+    description:"The Bseto system is a three-planet system centered around a white dwarf star. Its primary planet, Bseto I, is a rocky desert world.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Bseto I",
+                    link:"https://starwars.fandom.com/wiki/Bseto_I"
+                },
+
+                {
+                    name:"Indikir",
+                    link:"https://starwars.fandom.com/wiki/Indikir"
+                },
+
+                {
+                    name:"Lweilot Asteroid Belt",
+                    link:"https://starwars.fandom.com/wiki/Lweilot_Asteroid_Belt"
+                },
+
+                {
+                    name:"Sarahwiee",
+                    link:"https://starwars.fandom.com/wiki/Sarahwiee"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
 
@@ -2461,7 +2514,7 @@ y:2535,
     
 description:
 
-"",
+"B'trilla is a heavily populated, foggy world in the Back Reach area of the Gordian Reach.",
 
 link:
 
@@ -5696,7 +5749,7 @@ link:
 
     y:2357,
 
-    description:"Gargon is a noted spice production site and was dominated by gangsters. Much of the galaxy's phobium is mined there.",
+    description:"Gargon is a noted spice planet dominated by gangsters. It is also the primary source of most of the galaxy's phobium.",
 
     worldGroups:[
 
@@ -5725,20 +5778,41 @@ link:
 },
     
 {
-    
-name:"Garos IV",
+    type:"system",
 
-x:3486,
+    name:"Garos System",
 
-y:2313,
+    x:3486,
 
-description:
+    y:2313,
 
-"",
+    image:"https://i.imgur.com/2XZ2YPN.png",
 
-link:
+    description:"The Garos system is a six-planet star system in the Mid Rim, located near the Nyarikan Nebula. It contains Sundari, an arid mining world, and Garos VI, a temperate world covered in forests, mountains, and oceans. The two planets have a long history of cyclical rivalry and co-dependency.",
 
-"https://starwars.fandom.com/wiki/Garos_IV"
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Sundari",
+                    link:"https://starwars.fandom.com/wiki/Sundari_(planet)"
+                },
+
+                {
+                    name:"Garos IV",
+                    link:"https://starwars.fandom.com/wiki/Garos_IV"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
@@ -5751,7 +5825,11 @@ link:
 
     y:2545,
 
-    description:"",
+    image:"https://i.imgur.com/EComZ4g.png",
+
+    affiliation:"Fel Empire",
+
+    description:"The Garqi system is a five-orbit star system that notably contains the planets Kalki, Garqi, and Elsho, as well as the Kalki's Brain and Jinathik asteroid belts. During the Clone Wars, Garqi was a Separatist agriworld. The planet later passed hands from the Galactic Empire to the Pentastar Alignment and subsquent Imperial Remnant. As of 137 ABY, it was aligned with the Fel Empire.",
 
     worldGroups:[
 
@@ -5875,7 +5953,7 @@ link:
 
     y:2570,
 
-    description:"",
+    description:"The Generis system was settled by the Rakata as part of their galaxy-spanning Infinite Empire. Following the collapse of their society, scattered temples were all that remained of their time on the system's primary world, Generis. The planet was later settled by a mix of Humans and other species, as was another planet in the system, Atrivis 7.",
 
     worldGroups:[
 
@@ -5910,6 +5988,24 @@ link:
 
 {
 
+name:"Geris VI",
+
+x:3332,
+
+y:2279,
+
+description:
+
+"At some point, Geris VI became one of the first worlds to ban Mandalorian mercenaries—particularly those hired by the planetary government—from drinking in local tapcafs. The Mandalorian drinking song Naasad'guur mhi – Mhi n'ulu was inspired by the ban.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Geris_VI"
+
+},
+
+{
+
 name:"Gibbela",
 
 x:2975,
@@ -5918,7 +6014,7 @@ y:2574,
 
 description:
 
-"",
+"A primitive agricultural planet, Gibbela is the homeworld of the Dazouri, a species of sentient shapeshifters. Due to the ferocious nature of the Dazouri, spacers tend to avoid visiting Gibbela.",
 
 link:
 
@@ -8093,11 +8189,66 @@ y:2647,
     
 description:
 
-"",
+"Kirtania is a blue-green world with a decent amount of cloud cover, boasting varied terrain and climates including arctic, deserts, mountains and plains. It is known for its tropical jungles and woodlands which are full of trees that produce luxury hardwoods",
 
 link:
 
 "https://starwars.fandom.com/wiki/Kirtania"
+
+},
+
+{
+
+name:"Kiva",
+
+x:3426,
+
+y:2256,
+    
+description:
+
+"Kiva is a mountainous desert world that was once the homeworld of the nearly-eradicated Kivans, a species that was targeted by the Galactic Empire as part of Project Starscream.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Kiva"
+
+},
+
+{
+    type:"system",
+
+    name:"Kro'eval System",
+
+    x:3515,
+
+    y:2303,
+
+    description:"The Kro'eval system was positioned on the edge of Separatist space during the Clone Wars, where one of its principal planets, Kromus, became the site of a large-scale battle. Its surface was devastated during a planetary bombardment during the battle.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Kromus",
+                    link:"https://starwars.fandom.com/wiki/Kromus"
+                },
+
+                {
+                    name:"Kromol",
+                    link:"https://starwars.fandom.com/wiki/Kromol"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
@@ -8111,7 +8262,7 @@ y:2115,
 
 description:
 
-"",
+"Klatooine is a desert world in Hutt space and homeworld of the Klatooinians.",
 
 link:
 
