@@ -102,7 +102,7 @@ y:2264,
 
 description:
 
-"",
+"Adin is a planet in the Expansion Region with a population of roughly 500 million. During the time of the New Republic, Adin's dealings were closely watched by the Senate.",
 
 link:
 
@@ -307,9 +307,11 @@ x:3057,
 
 y:2356,
 
+image:"https://i.imgur.com/wp8LjL6.png",
+
 description:
 
-"",
+"Colonized by the M'shinn from Genassa, Agriworld-2079 is one of several vital M'shinni agriworlds, producing a vast array of agricultural products that were shipped throughout the galaxy.",
 
 link:
 
@@ -325,9 +327,13 @@ x:2908,
 
 y:2775,
 
+image:"https://i.imgur.com/7gXUoF0.png",
+
+imagePosition:"center",
+
 description:
 
-"",
+"Ahakista is a remote pleasure planet with an arid landscape situated along the Veragi Trade Route.",
 
 link:
 
