@@ -3834,11 +3834,31 @@ y:2240,
 
 description:
 
-"",
+"Dennogra is a ringed, arid world in the Slice.",
 
 link:
 
 "https://starwars.fandom.com/wiki/Dennogra/Legends"
+
+},
+
+{
+    
+name:"Denova",
+
+x:3306,
+
+y:2339,
+
+image:"https://i.imgur.com/rwUHz8U.png",
+
+description:
+
+"Denova is a planet covered mostly by woods and high peaked mountains. Ancient ruins are noted to be present on the surface though details on them are largely undocumented. It was discovered during the Cold War by the Galactic Republic, who first scouted the world, leading to the discovery of extensive baradium deposits.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Denova"
 
 },
 
@@ -3852,7 +3872,7 @@ y:2436,
 
 description:
 
-"",
+"A leading agricultural world of the Tion Cluster, Derellium is famous locally for its wines.",
 
 link:
 
@@ -5664,6 +5684,43 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Gandolo_IV/Legends"
+
+},
+
+{
+    type:"system",
+
+    name:"Gargon System",
+
+    x:3346,
+
+    y:2357,
+
+    description:"Gargon is a noted spice production site and was dominated by gangsters. Much of the galaxy's phobium is mined there.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Gargon",
+                    link:"https://starwars.fandom.com/wiki/Gargon/Legends"
+                },
+
+                {
+                    name:"Gargon Two",
+                    link:"https://starwars.fandom.com/wiki/Gargon_Two"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
