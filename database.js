@@ -8305,6 +8305,26 @@ link:
 
 {
 
+name:"Krownest",
+
+x:3354,
+
+y:2331,
+
+image:"https://i.imgur.com/YoIWaOP.png",
+    
+description:
+
+"Krownest is a frigid world blanketed in snow and ice. Mountainous terrain and evergreen forests comprised much of Krownest's landscape.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Krownest"
+
+},
+
+{
+
 name:"Krylon",
 
 x:3482,
@@ -8313,7 +8333,7 @@ y:2507,
     
 description:
 
-"",
+"Krylon is the dominant planet of the Pinooran Spur, a polluted, industrial world dominated by Hynese companies.",
 
 link:
 
@@ -9035,6 +9055,26 @@ link:
             worlds:[
 
                 {
+                    name:"Nog",
+                    link:"https://starwars.fandom.com/wiki/Nog"
+                },
+
+                {
+                    name:"Akaan",
+                    link:"https://starwars.fandom.com/wiki/Akaan"
+                },
+
+                {
+                    name:"Tracyn",
+                    link:"https://starwars.fandom.com/wiki/Tracyn"
+                },
+
+                {
+                    name:"Kalevala",
+                    link:"https://starwars.fandom.com/wiki/Kalevala"
+                },
+
+                {
                     name:"Mandalore",
                     link:"https://starwars.fandom.com/wiki/Mandalore/Legends",
 
@@ -9051,6 +9091,26 @@ link:
                         }
 
                     ]
+                },
+
+                {
+                    name:"Mandallia",
+                    link:"https://starwars.fandom.com/wiki/Mandallia"
+                },
+
+                {
+                    name:"Bonagal",
+                    link:"https://starwars.fandom.com/wiki/Bonagal"
+                },
+
+                {
+                    name:"Shukut",
+                    link:"https://starwars.fandom.com/wiki/Shukut/Legends"
+                },
+
+                {
+                    name:"Werda",
+                    link:"https://starwars.fandom.com/wiki/Werda/Legends"
                 }
 
             ]
@@ -12803,6 +12863,44 @@ link:
 "https://starwars.fandom.com/wiki/Stygeon_Prime"
 
 },
+
+{
+
+name:"Suurja",
+
+x:3284,
+
+y:2332,
+
+image:"https://i.imgur.com/QyV0hxL.png",
+
+description:
+
+"Suurja is an agrarian world with a breathable atmosphere.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Suurja"
+
+},
+
+{
+
+name:"Svolten",
+
+x:3740,
+
+y:2684,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Svolten_system/Legends"
+
+},
     
 {
 
@@ -12839,24 +12937,6 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Syngia"
-
-},
-
-{
-
-name:"Svolten",
-
-x:3740,
-
-y:2684,
-
-description:
-
-"",
-
-link:
-
-"https://starwars.fandom.com/wiki/Svolten_system/Legends"
 
 },
     
@@ -13417,7 +13497,7 @@ link:
 
 name:"Thustra",
 
-x:3335,
+x:3317,
 
 y:2270,
 
@@ -15157,6 +15237,26 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Yutusk"
+
+},
+
+{
+
+name:"Zanbar",
+
+x:3404,
+
+y:2362,
+
+image:"https://i.imgur.com/7Hihzi4.png",
+    
+description:
+
+"Zanbar is a swamp moon covered with stretches of marshy plants and flora separated by large, colossal plateaus and mesas",
+
+link:
+
+"https://starwars.fandom.com/wiki/Zanbar/Legends"
 
 },
 
