@@ -4352,6 +4352,24 @@ link:
 "https://starwars.fandom.com/wiki/Draukyze"
 
 },
+
+{
+
+name:"Dravione",
+
+x:3886,
+
+y:2477,
+    
+description:
+
+"Dravione is a bleak world situated at the junction of three hyperspace routes: the Cadinth Run, Desevran Trace, and Indrexu Route. Dravione's surface features a number of jagged mountain peaks exposed to thin, dry, and chilly air.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Dravione"
+
+},
     
 {
     
@@ -7261,13 +7279,13 @@ link:
 
 name:"Jaminere",
 
-x:3886,
+x:3893,
 
-y:2477,
+y:2468,
     
 description:
 
-"",
+"Jaminere is a powerful manufacturing world known for its efficiency. During the Clone Wars, it fell in Separatist space.",
 
 link:
 
