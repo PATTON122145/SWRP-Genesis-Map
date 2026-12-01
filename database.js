@@ -3220,6 +3220,24 @@ link:
 
 {
 
+name:"Clariv",
+
+x:3928,
+
+y:2484,
+
+description:
+
+"Clariv is the site of the bustling Clariv Shipyards. A large portion of the business there is conducted for interests in the nearby Keldrath and Pakuuni sectors.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Clariv"
+
+},
+
+{
+
 name:"Columex",
 
 x:3782,
@@ -7882,9 +7900,9 @@ link:
 
 name:"Kaon",
 
-x:3904,
+x:3927,
 
-y:2492,
+y:2473,
 
 image:"https://i.imgur.com/gSmqLi6.png",
 
