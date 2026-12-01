@@ -9897,11 +9897,29 @@ y:2471,
     
 description:
 
-"",
+"Located at the end of the Perlemian Trade Route, Mossak is an otherwise unremarkable Outer Rim world dotted with mines and scrapped Separatist ships.",
 
 link:
 
 "https://starwars.fandom.com/wiki/Mossak"
+
+},
+
+{
+
+name:"Msst",
+
+x:3444,
+
+y:2287,
+    
+description:
+
+"Msst is a Mid Rim world enshrouded by misty forests and crystal swamps. It is home to mistmakers, a blaster-resistant species that resemble large pink jellyfish.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Msst"
 
 },
 
@@ -9915,7 +9933,7 @@ y:2442,
     
 description:
 
-"",
+"Located along the Pakuuni Drift, Mullan is well known for its placid population and exportation of hearty foodstuffs and simple wines. Mullan managed to escape the long and turbulent history of the Greater Tion, and once served as the capital of the Keldrath sector, which was established by the Galactic Empire.",
 
 link:
 
@@ -12233,13 +12251,13 @@ link:
 
 name:"Rudrig",
 
-x:3926,
+x:2923,
 
-y:2488,
+y:2494,
     
 description:
 
-"",
+"Rudrig is a lush and quiet planet with gray soil and purple grasses. It is home to the University of Rudrig, arguably the Tion Hegemony's best post-secondary school.",
 
 link:
 
@@ -14718,7 +14736,7 @@ y:2358,
     
 description:
 
-"",
+"The Vectinia system is a mostly unexplored system linked via hyperlanes to the Hewett and Tartaglia systems. It is home to an arachnoid species known as Vectinian spiders.",
 
 link:
 
@@ -14727,20 +14745,59 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Velmor",
+    name:"Velm System",
 
-x:3527,
+    x:3527,
 
-y:2264,
-    
-description:
+    y:2264,
 
-"",
+    description:"The Velm system is a six-planet system in the Mid Rim. Its primary world, Velmor, is home to two sentient species: the native insectoid Velmoc and Basic-speaking Human colonists known as Velmorians, although the former were nearly extinct by 3 ABY, making up a scant third of a percent of the population. Velmorian society place a high value on the fine arts, exporting much of their artwork and literature to far-off worlds. Velmor is rich in Velmstone, a mineral substance used in the construction of buildings with a resilience rivalling permacrete.",
 
-link:
+    worldGroups:[
 
-"https://starwars.fandom.com/wiki/Velmor/Legends"
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Zelmaadine",
+                    link:"https://starwars.fandom.com/wiki/Zelmaadine"
+                },
+
+                {
+                    name:"Velmooine",
+                    link:"https://starwars.fandom.com/wiki/Velmooine"
+                },
+
+                {
+                    name:"Velmor",
+                    link:"https://starwars.fandom.com/wiki/Velmor/Legends"
+                },
+
+                {
+                    name:"Veloc",
+                    link:"https://starwars.fandom.com/wiki/Veloc"
+                },
+
+                {
+                    name:"Zeloc",
+                    link:"https://starwars.fandom.com/wiki/Zeloc"
+                },
+
+                {
+                    name:"Veladine",
+                    link:"https://starwars.fandom.com/wiki/Veladine"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
 
@@ -14754,7 +14811,7 @@ y:2071,
     
 description:
 
-"",
+"Descended from early Hapan explorers, the Venans have a tradition of maintaining an independent and isolationist stance in their system, though they occasionally trade with the nearby Hapes Cluster.",
 
 link:
 
