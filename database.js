@@ -7867,10 +7867,14 @@ name:"Kaon",
 x:3904,
 
 y:2492,
+
+image:"https://i.imgur.com/gSmqLi6.png",
+
+imagePosition:"center",
     
 description:
 
-"",
+"Kaon is a hard-to-reach, little-remarked world located in the Back Spiral. Originally, Kaon was a trade hub within Xim's empire. During the Galactic War, Kaon, along with other Tion Hegemony worlds, was the site of a rakghoul plague outbreak.",
 
 link:
 
@@ -12251,7 +12255,7 @@ link:
 
 name:"Rudrig",
 
-x:2923,
+x:3923,
 
 y:2494,
     
