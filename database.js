@@ -13108,13 +13108,33 @@ x:3655,
 
 y:2381,
 
+image:"https://i.imgur.com/AHzo7kb.png",
+
 description:
 
-"",
+"Stygeon Prime, also known simply as Stygeon, is a mountainous, snowy planet with hard blizzard conditions that rendered it nearly devoid of life except for large silicon-based creatures called tibidee.",
 
 link:
 
 "https://starwars.fandom.com/wiki/Stygeon_Prime"
+
+},
+
+{
+
+name:"Surcaris",
+
+x:3342,
+
+y:2265,
+
+description:
+
+"Surcaris is a Mid Rim planet known for little more than being the site of a battle fought by Mandalorian mercenaries under the command of Munin Skirata.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Surcaris"
 
 },
 
@@ -13148,7 +13168,7 @@ y:2684,
 
 description:
 
-"",
+"The Svolten system is an unexplored system located along the Descri Wris hyperlane.",
 
 link:
 
