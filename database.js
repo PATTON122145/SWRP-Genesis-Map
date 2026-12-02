@@ -5061,6 +5061,24 @@ link:
 
 {
     
+name:"Eres III",
+
+x:3650,
+
+y:2345,
+
+description:
+
+"Eres III is a little-known border world covered in plains.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Eres_III"
+
+},
+
+{
+    
 name:"Eridicon IV",
 
 x:4029,
