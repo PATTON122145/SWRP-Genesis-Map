@@ -6347,7 +6347,6 @@ link:
 
                 {
                     name:"Guiteica",
-                    aka:"Kadok III-D",
                     link:"https://starwars.fandom.com/wiki/Guiteica/Legends"
                 },
 
@@ -14382,7 +14381,7 @@ y:2461,
 
 description:
 
-"",
+"Trinovat is a sunny and verdant world known for its agricultural communities and mineral resources. The ancestral homeworld of the three-eyed Trinovate species, the planet supports a modest economy based primarily on small-scale farming and mining. Although relatively obscure in galactic affairs, its position along the Junction-Tierell Loop provides an established connection to neighboring systems and regional commerce.",
 
 link:
 
@@ -14398,9 +14397,11 @@ x:3776,
 
 y:2366,
 
+image:"https://i.imgur.com/mq90L6F.png",
+
 description:
 
-"",
+"Trogan is a temperate world known for its powerful oceanic tides, expansive plateaus, and striking contrasts between lush vegetation and desolate wastelands. Despite its natural beauty, attempts to establish a profitable tourism industry proved unsuccessful, leaving much of the planet's population dependent on subsistence-level economic activity. The system maintained a modest strategic importance during the Galactic Civil War, hosting an Imperial military outpost",
 
 link:
 
@@ -14418,7 +14419,7 @@ y:2620,
 
 description:
 
-"",
+"Troiken is a terrestrial world with an unusual environment resulting from its tidal locking. One hemisphere experiences extreme heat, while the opposite hemisphere remains intensely cold. Consequently, most inhabitable regions are concentrated in a relatively narrow band around the equator. The native Xexto maintain settlements throughout the planet's inhabitable regions. Its economy has historically relied on spice extraction and mining.",
 
 link:
 
