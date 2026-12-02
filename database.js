@@ -19,6 +19,51 @@ link:
 },
 
 {
+    type:"system",
+
+    name:"Aargonar",
+
+    x:3636,
+
+    y:2331,
+
+    image:"https://i.imgur.com/CRNbknx.png",
+
+    imagePosition:"center",
+
+    description:"Aargonar is a sparsely-populated desert planet dotted with rock arches and stone spires. Its home to numerous sarlaccs, which the native sentients revere.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Aargonar",
+                    link:"https://starwars.fandom.com/wiki/Aargonar/Legends",
+
+                    moons:[
+
+                        {
+                            name:"Aargonar 3",
+                            link:"https://starwars.fandom.com/wiki/Aargonar_3"
+                        }
+
+                    ]
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+{
 
 name:"Abafar",
 
@@ -2845,6 +2890,24 @@ link:
 
 {
 
+name:"Casfield 6",
+
+x:3595,
+
+y:2281,
+
+description:
+
+"Casfield 6 is a world in the Tennuutta sector of the Mid Rim, inhabited by the native Offen species. The planet is best remembered for a catastrophic landing disaster in which six starships collided after automated landing systems malfunctioned while receiving navigational codes transmitted in droid language.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Casfield_6"
+
+},
+
+{
+
 name:"Cassander",
 
 x:2920,
@@ -2970,22 +3033,46 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Chad",
-    
-aka:"Chadra",
+    name:"Chad System",
 
-x:3794,
+    x:3794,
 
-y:2357,
+    y:2357,
 
-description:
+    image:"https://i.imgur.com/HzGIfoA.png",
 
-"",
+    description:"Chad is a hot, waterlogged world in the Jospro sector, best known as the homeworld of the diminutive Chadra-Fan species. Vast oceans, steaming bayous, and dense cyperill forests dominate its surface, while frequent hurricanes and violent tidal surges make habitation a constant challenge. Its native inhabitants dwell in modest settlements built high among the trees, adapting their lives to the planet's unpredictable climate",
 
-link:
+    worldGroups:[
 
-"https://starwars.fandom.com/wiki/Chad/Legends"
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Chad",
+                    aka:"Chadra",
+                    link:"https://starwars.fandom.com/wiki/Chad/Legends",
+
+                    moons:[
+
+                        {
+                            name:"Bafwizzy",
+                            link:"https://starwars.fandom.com/wiki/Bafwizzy"
+                        }
+
+                    ]
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
