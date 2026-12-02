@@ -1665,6 +1665,24 @@ link:
 
 {
 
+name:"Bedlam",
+
+x:3399,
+
+y:2282,
+    
+description:
+
+"A mysterious and poorly understood world, Bedlam is associated with unusual phenomena and powerful entities known as the Bedlam Spirits.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Bedlam/Legends"
+
+},
+
+{
+
 name:"Begeren",
 
 x:3720,
@@ -3641,6 +3659,28 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Dactruria_system/Legends"
+
+},
+
+{
+    
+name:"Dagro",
+
+x:3495,
+
+y:2323,
+
+image:"https://i.imgur.com/QYjTw6f.png",
+
+imagePosition:"center",
+
+description:
+
+"Known for its expansive grain-producing plains and established farming communities, Dagro became strategically significant during the Clone Wars when a secret Separatist installation was discovered on the planet.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Dagro"
 
 },
 
@@ -6218,7 +6258,7 @@ y:2890,
 
 description:
 
-"",
+"Once the center of a technologically advanced civilization predating the Galactic Republic, the planet experienced a prolonged period of cultural and technological decline as its ruling Operators increasingly guarded the secrets of their devices. By the Imperial era, much of the world had fallen into ruin, leaving behind abandoned settlements and remnants of technology far beyond contemporary galactic standards. The Gree maintain an isolationist society, with access to their ancestral homeworld traditionally restricted to specially invited visitors.",
 
 link:
 
@@ -6227,40 +6267,100 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Gromas",
+    name:"Gromas",
 
-x:3612,
+    x:3612,
 
-y:2346,
+    y:2346,
 
-description:
+    image:"https://i.imgur.com/dF0WKOu.png",
 
-"",
+    imagePosition:"center",
 
-link:
+    description:"Gromas is a gas giant notable for its 32 multicolored moons, including the "Blood Moon," Gromas 16. Its moons are the large source of phrik.",
 
-"https://starwars.fandom.com/wiki/Gromas/Legends"
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Gromas",
+                    link:"https://starwars.fandom.com/wiki/Gromas/Legends",
+
+                    moons:[
+
+                        {
+                            name:"Gromas 16",
+                            link:"https://starwars.fandom.com/wiki/Gromas_16"
+                        }
+
+                    ]
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
 
 {
+    type:"system",
 
-name:"Guiteica",
+    name:"Tertiary Kadok System",
 
-aka:"Kadok III-D",
+    x:2704,
 
-x:2704,
+    y:2738,
 
-y:2738,
+    description:"The Tertiary Kadok system contains five major planetary bodies, including the ancestral homeworld of the Bitthævrians, Guiteica. A harsh but resource-rich world characterized by extensive forests, mountainous terrain, glaciers, and enormous waterfalls, Guiteica is home to a fiercely independent civilization organized around sixteen continent-based military governments. The system possesses considerable mineral wealth, particularly Bal'ta'ran crystals and valuable metal ores, and has historically been a center of regional conflict between the Bitthævrians and neighboring civilizations.",
 
-description:
+    worldGroups:[
 
-"",
+        {
 
-link:
+            label:"",
 
-"https://starwars.fandom.com/wiki/Guiteica/Legends"
+            worlds:[
+
+                {
+                    name:"Kadok III-A",
+                    link:"https://starwars.fandom.com/wiki/Kadok_III-A"
+                },
+
+                {
+                    name:"Kadok III-B",
+                    link:"https://starwars.fandom.com/wiki/Kadok_III-B"
+                },
+
+                {
+                    name:"Kadok III-C",
+                    link:"https://starwars.fandom.com/wiki/Kadok_III-C"
+                },
+
+                {
+                    name:"Guiteica",
+                    aka:"Kadok III-D",
+                    link:"https://starwars.fandom.com/wiki/Guiteica/Legends"
+                },
+
+                {
+                    name:"Kadok III-E",
+                    link:"https://starwars.fandom.com/wiki/Kadok_III-E"
+                }
+
+            ]
+
+        }
+
+    ]
 
 },
     
@@ -7131,20 +7231,63 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Imdaar",
+    name:"Imdaar",
 
-x:2775,
+    x:2775,
 
-y:2465,
+    y:2465,
+
+    image:"https://i.imgur.com/h8gXgGm.png",
+
+    description:"Imdaar is a planet covered by extensive swamplands, jungles, and low mountain ranges. During the Imperial era, it hosted an Imperial supply base and served as the staging ground for a classified weapons development program. Its moon, Imdaar Alpha, once housed a massive Imperial research and manufacturing complex dedicated to the development of the experimental TIE Phantom starfighter and advanced cloaking technology. The facility was destroyed by Rebel operatives in 3 ABY, devastating much of the moon and bringing the original production program to an end.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Imdaar",
+                    link:"https://starwars.fandom.com/wiki/Imdaar/Legends",
+
+                    moons:[
+
+                        {
+                            name:"Imdaar Alpha",
+                            link:"https://starwars.fandom.com/wiki/Imdaar_Alpha/Legends"
+                        }
+
+                    ]
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+{
+
+name:"Indu San",
+
+x:3608,
+
+y:2357,
 
 description:
 
-"",
+"Indu San is a temperate world with a substantial human population. Its surface is characterized by extensive forests, mountain ranges, open plains, and oceans. Historically governed by the Indu Council, Indu San endured a period of Imperial occupation and popular rebellion before its traditional government was restored with assistance from the New Republic.",
 
 link:
 
-"https://starwars.fandom.com/wiki/Imdaar/Legends"
+"https://starwars.fandom.com/wiki/Indu_San/Legends"
 
 },
 
@@ -7156,9 +7299,13 @@ x:3005,
 
 y:2552,
 
+image:"https://i.imgur.com/bixnYSX.png",
+
+imagePosition:"center",
+
 description:
 
-"",
+"Historically notorious as the home of the Pirates of Iridium, the world became associated with the production and acquisition of rare power gems capable of disrupting starship shielding systems. During the final years of the Galactic Republic, Iridium-based pirates terrorized regional shipping lanes until their organization was defeated by Jedi and Republic Judicial forces in 22 BBY. The system later fell within the territory of the Pentastar Alignment during the early New Republic era.",
 
 link:
 
@@ -13806,6 +13953,45 @@ link:
 },
 
 {
+    type:"system",
+
+    name:"Tierfon System",
+
+    x:3351,
+
+    y:2253,
+
+    image:"https://i.imgur.com/0JhQZVQ.png",
+
+    description:"During the Galactic Civil War, the Tierfon system became an important location for the Rebel Alliance, hosting a concealed starfighter outpost on Tierfon and a safe world on Flitter. Both installations eventually attracted Imperial attention, resulting in the destruction of the Rebel presence on Flitter and the abandonment of Tierfon's launch base.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Tierfon",
+                    link:"https://starwars.fandom.com/wiki/Tierfon/Legends"
+                },
+
+                {
+                    name:"Flitter",
+                    link:"https://starwars.fandom.com/wiki/Flitter_(planet)"
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+{
 
 name:"Tion",
 
@@ -14046,20 +14232,89 @@ link:
 },
     
 {
+    type:"system",
 
-name:"Toydaria",
+    name:"Toydaria System",
 
-x:3779,
+    x:3779,
 
-y:1784,
+    y:1784,
+
+    image:"https://i.imgur.com/YXC6zNi.png",
+
+    description:"The Toydaria System is a binary star system located within Hutt Space in the Mid Rim. It contains six planets: Credquant, Nubisa, Toydaria, Ziux, Far Ziux, and Fii, accompanied by a total of forty-six moons. Two prominent asteroid fields, the Scattering and the Chase, occupy positions between the system's inner planets and beyond its outermost world, respectively. The system is best known for its namesake world, Toydaria, the temperate, swamp-covered homeworld of the Toydarian species. Historically subject to Hutt influence, Toydaria maintained its own feudal monarchy and played an important diplomatic role during the Clone Wars, when its government negotiated with the Galactic Republic over military supply routes through Hutt Space.",
+
+    worldGroups:[
+
+        {
+
+            label:"",
+
+            worlds:[
+
+                {
+                    name:"Credquant",
+                    link:"https://starwars.fandom.com/wiki/Credquant"
+                },
+
+                {
+                    name:"The Scattering (asteroid field)",
+                    link:"https://starwars.fandom.com/wiki/The_Scattering"
+                },
+
+                {
+                    name:"Nubisa",
+                    link:"https://starwars.fandom.com/wiki/Nubisa"
+                },
+
+                {
+                    name:"Toydaria",
+                    link:"https://starwars.fandom.com/wiki/Toydaria/Legends"
+                },
+
+                {
+                    name:"Ziux",
+                    link:"https://starwars.fandom.com/wiki/Ziux"
+                },
+
+                {
+                    name:"Far Ziux",
+                    link:"https://starwars.fandom.com/wiki/Far_Ziux"
+                },
+
+                {
+                    name:"Fii",
+                    link:"https://starwars.fandom.com/wiki/Fii"
+                },
+
+                {
+                    name:"The Chase (asteroid field)",
+                    link:"https://starwars.fandom.com/wiki/The_Chase"
+                }
+
+            ]
+
+        }
+
+    ]
+
+},
+
+{
+
+name:"Trancret",
+
+x:3603,
+
+y:2342,
 
 description:
 
-"",
+"Trancret serves as an important financial and commercial center within a predominantly industrial, agricultural, and mining-oriented region. Its stock exchange historically attracted considerable investment from prospectors and mining interests, particularly following the discovery of valuable phrikite deposits in the neighboring Gromas System. The planet and its surrounding sector experienced significant economic disruption following the Galactic Empire's seizure of Gromas for its classified Dark Trooper Project.",
 
 link:
 
-"https://starwars.fandom.com/wiki/Toydaria/Legends"
+"https://starwars.fandom.com/wiki/Trancret"
 
 },
     
@@ -14073,7 +14328,7 @@ y:2828,
 
 description:
 
-"",
+"Trassitan, historically served as an administrative and judicial outpost of the Veragi sector during the age of the Galactic Republic. During the final years of the Clone Wars, it became associated with intelligence gathering concerning Separatist activity in the region.",
 
 link:
 
