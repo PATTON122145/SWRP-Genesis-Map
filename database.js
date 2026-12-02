@@ -2878,9 +2878,11 @@ x:3394,
 
 y:2173,
 
+image:"https://i.imgur.com/EChUnWR.png",
+
 description:
 
-"",
+"Cartao is a world in the Prackla sector of the Expansion Region, best known as the homeworld of the Cranscoc species. Its settlements include Foulahn City and Navroc City.",
 
 link:
 
@@ -2916,7 +2918,7 @@ y:2534,
 
 description:
 
-"",
+"Cassander is a prominent world in the New Territories of the Outer Rim, serving as the namesake and administrative center of the Cassandran Worlds. Originally settled by colonists led by Esselian explorer Cassander Tadrin, the planet grew into a regional political and commercial hub. Situated along the Braxant Run, Cassander once competed unsuccessfully with Ord Mantell for regional trade before becoming the capital of the Cassander sector under Imperial rule. The world was later conquered by the Yuuzhan Vong during the opening stages of their invasion.",
 
 link:
 
@@ -3823,6 +3825,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Damendine_system/Legends"
+
+},
+
+{
+    
+name:"Daminia",
+
+x:3653,
+
+y:2355,
+
+description:
+
+"Daminia is a desert world first discovered by the Old Republic. It most significant feature is the presence of damind lightsaber crystals.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Daminia"
 
 },
 
@@ -5163,6 +5183,24 @@ link:
         }
 
     ]
+
+},
+
+{
+    
+name:"Euceron",
+
+x:3678,
+
+y:2262,
+
+description:
+
+"Euceron is a Mid Rim world known for its smugglers and illegal activities. The planet hosted the Galactic Games of 26 BBY in its capital city, Eusebus.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Euceron"
 
 },
     
@@ -11048,24 +11086,6 @@ link:
 
 {
 
-name:"Ord Thoden",
-
-x:2757,
-
-y:2740,
-
-description:
-
-"",
-
-link:
-
-"https://starwars.fandom.com/wiki/Ord_Radama/Legends"
-
-},
-
-{
-
 name:"Ord Tessebok",
 
 x:2927,
@@ -11079,6 +11099,42 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Ord_Tessebok"
+
+},
+
+{
+
+name:"Ord Thoden",
+
+x:2757,
+
+y:2740,
+
+description:
+
+"",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ord_Thoden"
+
+},
+
+{
+
+name:"Ord Tiddell",
+
+x:3618,
+
+y:2270,
+
+description:
+
+"Once home to a population of approximately four million, Ord Tiddell suffered a devastating ecological catastrophe in 22 BBY when an infestation of stone mites overwhelmed its settlements. The capital of Lagabee was left in ruins, prompting a mass exodus from the planet and leaving it largely uninhabited.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Ord_Tiddell/Legends"
 
 },
     
@@ -12754,6 +12810,24 @@ description:
 link:
 
 "https://starwars.fandom.com/wiki/Salin"
+
+},
+
+{
+
+name:"Salvara System",
+
+x:3665,
+
+y:2251,
+
+description:
+
+"In 22 BBY, the Salvara system became the site of the Battle of Salvara, where a Republic naval task force under Admiral Kreuge suffered a decisive defeat against Confederate forces. It is otherwise an unexplored system.",
+
+link:
+
+"https://starwars.fandom.com/wiki/Salvara_system/Legends"
 
 },
 
