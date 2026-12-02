@@ -6279,7 +6279,7 @@ link:
 
     imagePosition:"center",
 
-    description:"Gromas is a gas giant notable for its 32 multicolored moons, including the "Blood Moon," Gromas 16. Its moons are the large source of phrik.",
+    description:"Gromas is a gas giant notable for its 32 multicolored moons, including the 'Blood Moon,' Gromas 16. Its moons are the large source of phrik.",
 
     worldGroups:[
 
